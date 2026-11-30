@@ -14,7 +14,7 @@ App({
     cloud.init() // 云端同步：订阅 store 变更（节流自动上传）+ 启动对齐（均静默，不影响游戏本体）
   },
 
-  // 退到后台：节流窗口内未上传的变更立即兑底补传（fire-and-forget）
+  // 退到后台：节流窗口内未上传的变更立即兜底补传（fire-and-forget）
   onHide() {
     cloud.flushUpload()
   },

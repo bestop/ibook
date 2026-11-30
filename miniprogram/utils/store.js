@@ -73,14 +73,30 @@ function notifyChange() {
   })
 }
 
+// 历史版本只有 wrongBook 计数表、没有题目快照（wrongSnaps 为后续引入）：无快照的条目既不能复习
+// 也不能被消灭，只会一直占着错题本计数与「待消灭」名额。加载时顺手清理，仅真的删了东西才落盘一次
+function pruneOrphanWrong(s) {
+  if (!s.wrongBook || !s.wrongSnaps || typeof s.wrongBook !== 'object') return false
+  let removed = false
+  Object.keys(s.wrongBook).forEach(function (qid) {
+    if (!s.wrongSnaps[qid]) {
+      delete s.wrongBook[qid]
+      removed = true
+    }
+  })
+  return removed
+}
+
 function load() {
   if (state) return state
   try {
     const saved = wx.getStorageSync(STORAGE_KEY)
-    state = Object.assign(defaultState(), saved || {})
+    // 非对象（历史脏值/手改 storage）整体丢弃回退默认：Object.assign 展开字符串会生成 0/1/2… 数字键污染 state
+    state = Object.assign(defaultState(), saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {})
   } catch (e) {
     state = defaultState()
   }
+  if (pruneOrphanWrong(state)) save()
   // 跨天重置
   ensureToday()
   return state
@@ -97,7 +113,10 @@ function save() {
 function ensureToday() {
   const s = load()
   const t = todayStr()
-  if (s.todayDate === t) return
+  if (s.todayDate === t) {
+    if (ensurePetFeedDay(s, t)) save()
+    return
+  }
   const keepStreak = s.signInDates.indexOf(todayStr(-1)) >= 0 ? s.streak : 0
   s.todayDate = t
   s.todaySeconds = 0
@@ -105,15 +124,24 @@ function ensureToday() {
   s.dailyDone = { level: false, minutes: false, review: false }
   s.streak = keepStreak
   pruneDayStats(s)
-  // 宠物：跨天结算心情轻度衰减（保底不惩罚）与喂食计数重置
+  // 宠物：跨天结算心情轻度衰减（保底不惩罚）。lastActiveDate 晚于今天（设备时钟回拨/云档时区异常）
+  // 时天数为负，不衰减——只在确实过去了整天时扣，避免「未来日期」被当成隔天惩罚
   if (s.pet) {
-    const days = Math.max(1, daysBetween(s.pet.lastActiveDate, t))
-    s.pet.mood = Math.max(pet.MOOD_MIN, s.pet.mood - days * pet.MOOD_DECAY_PER_DAY)
+    const days = daysBetween(s.pet.lastActiveDate, t)
+    if (days > 0) s.pet.mood = Math.max(pet.MOOD_MIN, s.pet.mood - days * pet.MOOD_DECAY_PER_DAY)
     s.pet.lastActiveDate = t
-    s.pet.feedCount = s.pet.feedDate === t ? s.pet.feedCount : 0
-    s.pet.feedDate = t
   }
+  ensurePetFeedDay(s, t)
   save()
+}
+
+// 每日喂食次数按自然日归零。独立于 ensureToday 的 todayDate 判定：云档恢复/多端对齐后可能出现
+// todayDate 已是今天、feedDate 却停留在昨天的情况，此时跨天分支不会进入，不归零会误判「今日已喂饱」
+function ensurePetFeedDay(s, t) {
+  if (!s.pet || s.pet.feedDate === t) return false
+  s.pet.feedCount = 0
+  s.pet.feedDate = t
+  return true
 }
 
 // 每日时长历史封顶：按日期键从新到旧保留最近 28 天（防长期运行无界增长）
@@ -350,7 +378,8 @@ function recordAnswer(question, correct, isReview) {
 
 function removeWrong(qid) {
   const s = load()
-  if (!(qid in s.wrongBook)) return
+  // 不在错题本时返回空数组（与 refreshAchievements 返回形态一致，调用方可直接 .length/.forEach）
+  if (!(qid in s.wrongBook)) return []
   delete s.wrongBook[qid]
   delete s.wrongSnaps[qid]
   s.clearedTotal += 1
@@ -693,6 +722,9 @@ function replaceState(dirty) {
         .map(function (c) { return c.slice(0, 48) }),
     }
   }
+
+  // 云端档同样可能带孤儿计数（网页端旧档/两端版本错位），与本地 load 同口径清理，保持两表一致
+  pruneOrphanWrong(next)
 
   // 整体替换 + 落盘 + 跨天归一化（昨日档重置今日任务）+ 成就重算（满星关补授星成就）
   state = next

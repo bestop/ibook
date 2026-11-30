@@ -29,6 +29,9 @@ Page({
     combo: 0,
     coinsEarned: 0,
     wrongCount: 0,
+    // 本局实际答对题数（逐题累计；不能用 total - wrongCount 推算——生命耗尽提前结束时，
+    // 未作答的题会被算成答对，结算页「答对题数」虚高）
+    correctCount: 0,
     timeLeft: TIME_PER_QUESTION,
     timePct: 100,
     // 考点锦囊（借鉴聪聪学堂知识讲解卡 + 网页版考点锦囊，两端同构）
@@ -311,8 +314,11 @@ Page({
       const granted = store.grantCombo(5)
       if (granted) comboAchievement = granted
     }
+    let clearedNewly = []
     if (this.mode === 'review' && correct) {
-      store.removeWrong(this.data.question.id)
+      // 消灭错题：返回本次新解锁成就（如 clear10 错题克星），与连击成就一样当场提示，
+      // 否则只能等到下次打开「我的」页才看得到
+      clearedNewly = store.removeWrong(this.data.question.id) || []
     }
 
     this.setData({
@@ -323,6 +329,7 @@ Page({
       coinsEarned: this.data.coinsEarned + coins,
       lives: lives,
       wrongCount: wrongCount,
+      correctCount: correct ? this.data.correctCount + 1 : this.data.correctCount,
       comboAchievement: comboAchievement,
       // 随机反馈标题（答对夸奖/答错安慰，借鉴聪聪学堂 FeedbackPanel）+ 宠物应援
       feedbackTitle: correct ? cheers.praise(combo) : cheers.comfort(),
@@ -340,6 +347,9 @@ Page({
     }
     if (comboAchievement) {
       this.queueToast('🏆 解锁成就：' + comboAchievement.name)
+    }
+    if (clearedNewly.length) {
+      this.queueToast('🏆 解锁成就：' + clearedNewly[0].name)
     }
     // 复习任务达成提示（此前 recordAnswer 返回值未消费，达成无提示）；全部达成时升级为庆祝文案
     if (answerRet && answerRet.allDone) {
@@ -383,9 +393,14 @@ Page({
   },
 
   finish(dead) {
+    // 双击防重：「下一题/查看结果」在末题被快速连点两次时会两次进入结算，
+    // 金币/关卡进度/宠物经验会重复入账；redirectTo 之前先占位，二次调用直接忽略
+    if (this._finishing) return
+    this._finishing = true
     this.stopTimer()
     this.disarmExitGuard()
-    const correctCount = this.data.total - this.data.wrongCount
+    // 实际答对数：逐题累计（生命耗尽提前结束时未作答的题不算答对，与网页版 correctCount 同构）
+    const correctCount = this.data.correctCount
     let stars = 0
     let levelBonus = 0
     let taskCoins = 0

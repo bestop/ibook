@@ -30,8 +30,10 @@ Page({
         nameMap[sub.id] = (sub.grade || '') + (sub.name || '')
       })
     }
-    const items = Object.keys(s.wrongBook)
-      .map(function (qid) {
+    // srsSortList 返回「到期在前 + 未到期补位」的新数组（不原地排序）：
+    // 必须接收返回值，否则列表停留在 Object.keys 的插入序，「容易忘的排最前」形同虚设
+    const items = quiz.srsSortList(
+      Object.keys(s.wrongBook).map(function (qid) {
         const snap = s.wrongSnaps[qid]
         const sid = snap ? snap.subjectId : ''
         const nextAt = (snap && snap.nextReviewAt) || ''
@@ -55,8 +57,9 @@ Page({
           _lastWrongAt: snap && snap.lastWrongAt ? snap.lastWrongAt : '',
           _count: s.wrongBook[qid],
         }
-      })
-    quiz.srsSortList(items, today)
+      }),
+      today
+    )
     items.forEach(function (it) {
       delete it._box
       delete it._nextReviewAt
@@ -65,11 +68,9 @@ Page({
     })
     // 薄弱考点 Top3：聚合 tag 频次（对标聪聪学堂掌握度闭环，数据真实来自错题本）
     const tagMap = {}
-    let tagMax = 0
     items.forEach(function (it) {
       if (!it.tag) return
       tagMap[it.tag] = (tagMap[it.tag] || 0) + 1
-      if (tagMap[it.tag] > tagMax) tagMax = tagMap[it.tag]
     })
     const weakTags = Object.keys(tagMap)
       .map(function (tag) { return { tag: tag, n: tagMap[tag] } })

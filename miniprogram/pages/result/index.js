@@ -80,7 +80,7 @@ Page({
     const extra = evs.length > 2 ? '\n…还有 ' + (evs.length - 2) + ' 条好消息' : ''
     const that = this
     this._timers.push(setTimeout(function () {
-      if (!that._timers) return // 页面已卸载（定时器被清理）：事件留在队列由宠物页兑底
+      if (!that._timers) return // 页面已卸载（定时器被清理）：事件留在队列由宠物页兜底
       sfx.coin()
       wx.showModal({
         title: '🎉 宠物快讯',

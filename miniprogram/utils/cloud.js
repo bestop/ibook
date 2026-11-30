@@ -7,6 +7,8 @@
 //   - 启动对齐：有令牌时拉取云端档 —— 云端无档 → 首次上传本机；
 //     云端 savedAt 较新（晚于本机最近一次成功上传）→ 其他设备推过新档 → 拉取应用；
 //     否则本机即最新，不动。savedAt 由服务端生成，双端免时钟偏差；
+//     对齐完成前（aligning 哨兵）本机变更一律不抢先上传，只记账待对齐结束后补传——
+//     否则冷启动首屏 ensureToday 落盘会先于拉取把（可能过时的）本机档推上云，覆盖其他设备的新档；
 //   - 所有网络失败均静默降级：云同步永远不影响游戏本体与本地进度。
 // 扫码登录（confirmQrLogin）是「网页端微信扫码登录」的小程序侧确认通道，见 pages/web-login。
 const api = require('./api')
@@ -19,6 +21,7 @@ const UPLOAD_MIN_INTERVAL = 45 * 1000
 
 let tokenCache = null
 let applying = false // 恢复应用期间 store 变更不回环上传
+let aligning = false // 启动对齐期间（拉取判定前）store 变更只记账不上传，对齐结束后统一补传
 let lastTryAt = 0 // 最近一次自动上传尝试时刻（含失败，防网络差时高频重试）
 let pendingTrailing = false // 节流窗口内仍有未上传的变更
 let trailingTimer = null
@@ -105,12 +108,23 @@ function tryUpload() {
       pendingTrailing = false
       return true
     })
-    .catch(() => false) // 静默：失败后由下一次变更/尾随定时器/手动按钮重试
+    .catch(() => {
+      // 失败保留「有待上传变更」标记：下一次变更 / onHide 兜底 flush 会再试，
+      // 不让这批变更因为一次网络抖动在本设备上无声丢失（静默，不提示）
+      pendingTrailing = true
+      return false
+    })
 }
 
 // store 变更回调（store.save() 落盘后触发）：节流自动上传
 function noteChange() {
   if (applying) return
+  // 启动对齐未完成：先记账不上传，待 alignOnLaunch 判定（拉取/推送/不动）结束后统一补传，
+  // 保证「其他设备推过新档」时本机不会抢先用旧档覆盖云端
+  if (aligning) {
+    pendingTrailing = true
+    return
+  }
   if (!getToken() && !user.getUser()) return // 未登录且无身份：完全静默
   const now = Date.now()
   const wait = UPLOAD_MIN_INTERVAL - (now - lastTryAt)
@@ -128,7 +142,7 @@ function noteChange() {
 
 // app onHide 兜底：把节流窗口内未上传的变更立即补传（fire-and-forget）
 function flushUpload() {
-  if (applying) return
+  if (applying || aligning) return // 对齐中不抢跑，变更已记账，对齐结束后补传
   if (!getToken() || !pendingTrailing) return
   tryUpload()
 }
@@ -190,6 +204,14 @@ function confirmQrLogin(qrToken) {
 function logout() {
   const t = getToken()
   clearToken()
+  // 节流态一并复位：退出前排队中的尾随补传定时器不再属于任何会话，取消掉避免下次登录后
+  // 拿旧会话的待传标记立即触发一次上传；lastTryAt 归零让新会话的首次变更能立即上传
+  if (trailingTimer) {
+    clearTimeout(trailingTimer)
+    trailingTimer = null
+  }
+  pendingTrailing = false
+  lastTryAt = 0
   try {
     // 旧版本曾落盘统一账号资料缓存（tx-cloud-profile-v1），界面化能力下线后顺手清理残留
     wx.removeStorageSync('tx-cloud-profile-v1')
@@ -200,7 +222,16 @@ function logout() {
 // app onLaunch 调用一次：订阅 store 变更 + 启动对齐（均静默）
 function init() {
   store.onChange(noteChange)
-  alignOnLaunch()
+  // 对齐期间落盘的变更只记账不上传；对齐结束后若确有待传变更且具备上传条件（有令牌或已登录身份），
+  // 统一补传一次（见下方结局判定）
+  aligning = true
+  alignOnLaunch().then(function (action) {
+    aligning = false
+    // 'pushed'（云端无档，首推已携带本机全部变更）与 'pulled'（本机已被云端档整体替换，
+    // 对齐前记的账已失效）两种结局不再补传；'in-sync'/'error'/'off' 按待传标记照常补传
+    if (action === 'pushed' || action === 'pulled') pendingTrailing = false
+    if (pendingTrailing && (getToken() || user.getUser())) tryUpload()
+  })
 }
 
 // 导出面 = 自动同步编排（app.js）+ 扫码登录确认（web-login 页）+ 最小内部复用；

@@ -132,9 +132,24 @@ function saveProfile(input) {
   if (!cur) return null
   const nickname = String((input && input.nickname) || '').trim().slice(0, NICK_MAX)
   if (!nickname) return cur
-  cur.profile = { nickname: nickname, avatar: String((input && input.avatar) || '') }
+  const prevAvatar = cur.profile ? cur.profile.avatar : ''
+  const nextAvatar = String((input && input.avatar) || '')
+  cur.profile = { nickname: nickname, avatar: nextAvatar }
   writeUser(cur)
+  removeSavedAvatar(prevAvatar, nextAvatar)
   return readUser()
+}
+
+// 旧头像若是已持久化的用户文件（chooseAvatar 临时路径经 persistAvatar 落盘），换新后删除：
+// 用户文件空间有 10MB 上限，每次换头像都 saveFile 一个新文件会一直堆积。
+// 只删「以用户目录开头且与新头像不同」的路径；临时路径/网络路径/删除失败一律忽略
+function removeSavedAvatar(prev, next) {
+  if (!prev || typeof prev !== 'string' || prev === next) return
+  try {
+    const root = wx.env && wx.env.USER_DATA_PATH
+    if (!root || prev.indexOf(root) !== 0) return
+    wx.getFileSystemManager().removeSavedFile({ filePath: prev, fail() {} })
+  } catch (e) {}
 }
 
 // chooseAvatar 返回的是临时路径（可能被微信回收），持久化为用户文件；

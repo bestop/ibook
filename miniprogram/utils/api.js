@@ -123,6 +123,11 @@ function getBank(subjectId, manifestVersion) {
     } catch (e) {}
     request('/api/mp/bank?subject=' + encodeURIComponent(subjectId))
       .then((bank) => {
+        // 响应形态校验：units 非数组视为坏数据（不落缓存、不进页面），否则地图页 bank.units.some /
+        // 组卷 bank.units.find 会直接 TypeError 白屏；统一转为可展示的错误文案
+        if (!bank || typeof bank !== 'object' || !Array.isArray(bank.units)) {
+          throw new Error('题库数据异常，请稍后重试')
+        }
         try {
           wx.setStorageSync(key, { version: bank.version, units: bank.units })
         } catch (e) {

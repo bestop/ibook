@@ -53,7 +53,7 @@
         <view
           wx:for="{{options}}"
           wx:key="*this"
-          class="option {{answered && item === question.options[question.answer] ? 'option-correct' : ''}} {{answered && picked === index && !isCorrect ? 'option-wrong' : ''}} {{answered && picked !== index && item !== question.options[question.answer] ? 'option-dim' : ''}}"
+          class="option {{answered && index === question.answer ? 'option-correct' : ''}} {{answered && picked === index && !isCorrect ? 'option-wrong' : ''}} {{answered && picked !== index && index !== question.answer ? 'option-dim' : ''}}"
           data-idx="{{index}}"
           bindtap="pick"
         >

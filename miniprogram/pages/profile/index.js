@@ -1,5 +1,5 @@
 // 我的：微信登录用户卡、签到、每日任务、学习统计、成就墙、重置进度
-// （云端同步全自动后台运行：变更节流上传 + 启动对齐 + onHide 兑底，无任何界面入口，见 utils/cloud.js）
+// （云端同步全自动后台运行：变更节流上传 + 启动对齐 + onHide 兜底，无任何界面入口，见 utils/cloud.js）
 const store = require('../../utils/store')
 const sfx = require('../../utils/sfx')
 const week = require('../../utils/week')
