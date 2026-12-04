@@ -1,8 +1,11 @@
 // 小程序端数据源：科目/关卡清单（manifest）
 // 小程序启动时拉取本接口，获得全部科目元信息与内容版本号（version）。
-// 题目内容变化（新教材/改题）会随重新构建改变 version，小程序据此增量同步题库。
+// 题目内容变化（新教材/改题/扩题）会随重新构建改变 version，小程序据此增量同步题库：
+// 全库 version 之外，每个科目另带自己的 version（与 /api/mp/bank 返回的同源同值），
+// 小程序按「科目级」比对缓存，任一科目扩题只重拉该科目。
 import { NextResponse } from 'next/server'
 import { createHash } from 'crypto'
+import { bankVersionOf } from '@/lib/bank-version'
 import { SUBJECTS } from '@/lib/questions'
 
 export const dynamic = 'force-static' // 构建时预渲染，Vercel CDN 直出
@@ -20,6 +23,7 @@ export function GET() {
     emoji: s.emoji,
     theme: s.theme,
     tagline: s.tagline,
+    version: bankVersionOf(s), // 科目级题库内容版本（与 /api/mp/bank 同源同值）
     levelCount: s.units.length,
     units: s.units.map((u) => ({
       id: u.id,
