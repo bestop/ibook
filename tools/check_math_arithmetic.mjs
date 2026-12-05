@@ -7,6 +7,7 @@ import path from 'path'
 const FILES = [
   'bank-math', 'bank-math5rj', 'bank-math5bs', 'bank-math5sj',
   'bank-math4', 'bank-math4rj', 'bank-math4bs', 'bank-math4sj',
+  'bank-math3', 'bank-math3rj', 'bank-math3bs', 'bank-math3sj',
 ]
 const ROOT = path.resolve(import.meta.dirname, '..')
 
