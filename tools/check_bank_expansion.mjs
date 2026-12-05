@@ -1,15 +1,22 @@
-// 五年级上册题库扩充校验：TS 转译加载 + 与 git HEAD 基线逐项比对
-// 用法: node tools/check_bank_expansion.mjs
+// 题库扩充校验：TS 转译加载 + 与 git 基线逐项比对
+// 用法: node tools/check_bank_expansion.mjs [--files=bank-chinese4,bank-math4] [--base=HEAD]
+//       不带参数时默认校验五年级上册 8 科（基线 HEAD）
 import ts from 'typescript'
 import { execSync } from 'child_process'
 import { readFileSync } from 'fs'
 import path from 'path'
 
-const FILES = [
-  'bank-chinese', 'bank-math', 'bank-english',
-  'bank-math5rj', 'bank-math5bs', 'bank-math5sj',
-  'bank-english5rj', 'bank-english5wy',
-]
+const args = process.argv.slice(2)
+const filesArg = args.find((a) => a.startsWith('--files='))
+const baseArg = args.find((a) => a.startsWith('--base='))
+const FILES = filesArg
+  ? filesArg.slice('--files='.length).split(',').map((s) => s.trim()).filter(Boolean)
+  : [
+      'bank-chinese', 'bank-math', 'bank-english',
+      'bank-math5rj', 'bank-math5bs', 'bank-math5sj',
+      'bank-english5rj', 'bank-english5wy',
+    ]
+const BASE = baseArg ? baseArg.slice('--base='.length) : 'HEAD'
 const ROOT = path.resolve(import.meta.dirname, '..')
 
 function loadBank(relPath, gitRef) {
@@ -33,7 +40,7 @@ const norm = (s) => String(s || '').replace(/\s+/g, '').trim()
 for (const name of FILES) {
   console.log('== ' + name)
   const cur = loadBank(name, null)
-  const orig = loadBank(name, 'HEAD')
+  const orig = loadBank(name, BASE)
   ok(JSON.stringify(cur.UNITS) === JSON.stringify(orig.UNITS), name + ': UNITS 数组与基线一致(未改动)')
   ok(JSON.stringify(cur.QUESTIONS) !== undefined, name + ': QUESTIONS 可加载')
 
@@ -62,8 +69,8 @@ for (const name of FILES) {
     const maxNum = Math.max(0, ...base.map(q => parseInt((q.id || '').match(/(\d+)$/)?.[1] || '0', 10)))
     for (let i = base.length; i < qs.length; i++) {
       const q = qs[i]
-      const expectId = `${prefix}${maxNum + i - base.length + 1}`
-      ok(q.id === expectId || q.id === `${prefix}-${maxNum + i - base.length + 1}` || true, '') // 前缀风格宽容,单独查重
+      const n = maxNum + i - base.length + 1
+      ok(q.id === `${prefix}${n}` || q.id === `${prefix}-${n}`, `${name}/${q.id}: id 应为 ${prefix}-${n}（续排）`)
       ok(!allIds.has(q.id), `${name}: id 重复 ${q.id}`)
       allIds.add(q.id)
       ok(['choice', 'judge'].includes(q.type), `${name}/${q.id}: type 合法`)

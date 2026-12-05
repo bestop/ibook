@@ -4,7 +4,10 @@ import ts from 'typescript'
 import { readFileSync } from 'fs'
 import path from 'path'
 
-const FILES = ['bank-math', 'bank-math5rj', 'bank-math5bs', 'bank-math5sj']
+const FILES = [
+  'bank-math', 'bank-math5rj', 'bank-math5bs', 'bank-math5sj',
+  'bank-math4', 'bank-math4rj', 'bank-math4bs', 'bank-math4sj',
+]
 const ROOT = path.resolve(import.meta.dirname, '..')
 
 function loadBank(name) {
