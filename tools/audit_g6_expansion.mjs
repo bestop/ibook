@@ -1,0 +1,42 @@
+// 六上扩题质量审计：新题的 choice 答案下标分布、judge 对错均衡、题干长度抽查
+import ts from 'typescript'
+import { execSync } from 'child_process'
+import { readFileSync } from 'fs'
+import path from 'path'
+
+const FILES = ['bank-chinese6', 'bank-chinese54', 'bank-math6', 'bank-math54', 'bank-math6bs', 'bank-math6sj', 'bank-english6', 'bank-english6rj', 'bank-english6wy']
+const BASE = 'HEAD'
+const ROOT = path.resolve(import.meta.dirname, '..')
+
+function loadBank(relPath, gitRef) {
+  const src = gitRef
+    ? execSync(`git show ${gitRef}:src/lib/${relPath}.ts`, { cwd: ROOT, encoding: 'utf8' })
+    : readFileSync(path.join(ROOT, 'src/lib', relPath + '.ts'), 'utf8')
+  const js = ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText
+  return new Function('exports', 'module', 'require', js + '\nreturn exports')({}, {}, () => ({}))
+}
+
+let warn = 0
+for (const name of FILES) {
+  const cur = loadBank(name, null)
+  const orig = loadBank(name, BASE)
+  const idxAll = { 0: 0, 1: 0, 2: 0, 3: 0 }
+  let jRight = 0, jWrong = 0
+  let longest = ''
+  for (const [uid, qs] of Object.entries(cur.QUESTIONS)) {
+    const base = orig.QUESTIONS[uid] || []
+    const news = qs.slice(base.length)
+    for (const q of news) {
+      if (q.type === 'choice') idxAll[q.answer]++
+      else (q.answer === 0 ? jRight++ : jWrong++)
+      if (q.q.length > longest.length) longest = `${uid}/${q.id}: ${q.q}`
+    }
+  }
+  const total = Object.values(idxAll).reduce((a, b) => a + b, 0)
+  const pct = Object.values(idxAll).map((v) => Math.round((v / total) * 100))
+  console.log(`${name}: choice 答案下标 ${JSON.stringify(idxAll)} (${pct.join('/')}%) | judge 对${jRight}/错${jWrong} | 最长题干 ${longest.length} 字`)
+  if (idxAll[0] / total > 0.5) { warn++; console.log(`  ! 答案下标 0 占比过高`) }
+  if (jRight === 0 || jWrong === 0) { warn++; console.log('  ! judge 全对或全错') }
+}
+console.log(warn ? `审计警告 ${warn} 项` : '审计全部通过：答案下标分散、judge 对错均衡')
+process.exit(warn ? 1 : 0)
