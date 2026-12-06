@@ -6,7 +6,10 @@ import ts from 'typescript'
 import { readFileSync } from 'fs'
 import path from 'path'
 
-const FILES = ['bank-math6rjb', 'bank-math54b', 'bank-math6bsb', 'bank-math6sjb']
+const filesArg = process.argv.slice(2).find((a) => a.startsWith('--files='))
+const FILES = filesArg
+  ? filesArg.slice('--files='.length).split(',').map((s) => s.trim()).filter(Boolean)
+  : ['bank-math6rjb', 'bank-math54b', 'bank-math6bsb', 'bank-math6sjb']
 const ROOT = path.resolve(import.meta.dirname, '..')
 
 function loadBank(name) {

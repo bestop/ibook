@@ -4,8 +4,12 @@ import { execSync } from 'child_process'
 import { readFileSync } from 'fs'
 import path from 'path'
 
-const FILES = ['bank-chinese6b', 'bank-chinese54b', 'bank-math6rjb', 'bank-math54b', 'bank-math6bsb', 'bank-math6sjb', 'bank-english6b', 'bank-english6rjb', 'bank-english6wyb']
-const BASE = 'HEAD'
+const filesArg = process.argv.slice(2).find((a) => a.startsWith('--files='))
+const FILES = filesArg
+  ? filesArg.slice('--files='.length).split(',').map((s) => s.trim()).filter(Boolean)
+  : ['bank-chinese6b', 'bank-chinese54b', 'bank-math6rjb', 'bank-math54b', 'bank-math6bsb', 'bank-math6sjb', 'bank-english6b', 'bank-english6rjb', 'bank-english6wyb']
+const baseArg = process.argv.slice(2).find((a) => a.startsWith('--base='))
+const BASE = baseArg ? baseArg.slice('--base='.length) : 'HEAD'
 const ROOT = path.resolve(import.meta.dirname, '..')
 
 function loadBank(relPath, gitRef) {

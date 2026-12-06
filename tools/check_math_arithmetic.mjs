@@ -4,15 +4,18 @@ import ts from 'typescript'
 import { readFileSync } from 'fs'
 import path from 'path'
 
-const FILES = [
-  'bank-math', 'bank-math5rj', 'bank-math5bs', 'bank-math5sj',
-  'bank-math4', 'bank-math4rj', 'bank-math4bs', 'bank-math4sj',
-  'bank-math3', 'bank-math3rj', 'bank-math3bs', 'bank-math3sj',
-  'bank-math2', 'bank-math2rj', 'bank-math2bs', 'bank-math2sj',
-  'bank-math1', 'bank-math1rj', 'bank-math1bs', 'bank-math1sj',
-  'bank-math1b', 'bank-math1rjb', 'bank-math1bsb', 'bank-math1sjb',
-  'bank-math6', 'bank-math54', 'bank-math6bs', 'bank-math6sj',
-]
+const filesArg = process.argv.slice(2).find((a) => a.startsWith('--files='))
+const FILES = filesArg
+  ? filesArg.slice('--files='.length).split(',').map((s) => s.trim()).filter(Boolean)
+  : [
+      'bank-math', 'bank-math5rj', 'bank-math5bs', 'bank-math5sj',
+      'bank-math4', 'bank-math4rj', 'bank-math4bs', 'bank-math4sj',
+      'bank-math3', 'bank-math3rj', 'bank-math3bs', 'bank-math3sj',
+      'bank-math2', 'bank-math2rj', 'bank-math2bs', 'bank-math2sj',
+      'bank-math1', 'bank-math1rj', 'bank-math1bs', 'bank-math1sj',
+      'bank-math1b', 'bank-math1rjb', 'bank-math1bsb', 'bank-math1sjb',
+      'bank-math6', 'bank-math54', 'bank-math6bs', 'bank-math6sj',
+    ]
 const ROOT = path.resolve(import.meta.dirname, '..')
 
 function loadBank(name) {
