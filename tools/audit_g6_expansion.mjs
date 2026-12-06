@@ -1,10 +1,10 @@
-// 六上扩题质量审计：新题的 choice 答案下标分布、judge 对错均衡、题干长度抽查
+// 六下扩题质量审计：新题的 choice 答案下标分布、judge 对错均衡、题干长度抽查
 import ts from 'typescript'
 import { execSync } from 'child_process'
 import { readFileSync } from 'fs'
 import path from 'path'
 
-const FILES = ['bank-chinese6', 'bank-chinese54', 'bank-math6', 'bank-math54', 'bank-math6bs', 'bank-math6sj', 'bank-english6', 'bank-english6rj', 'bank-english6wy']
+const FILES = ['bank-chinese6b', 'bank-chinese54b', 'bank-math6rjb', 'bank-math54b', 'bank-math6bsb', 'bank-math6sjb', 'bank-english6b', 'bank-english6rjb', 'bank-english6wyb']
 const BASE = 'HEAD'
 const ROOT = path.resolve(import.meta.dirname, '..')
 
@@ -33,6 +33,7 @@ for (const name of FILES) {
     }
   }
   const total = Object.values(idxAll).reduce((a, b) => a + b, 0)
+  if (total === 0) { console.log(`${name}: （尚无新题，跳过）`); continue }
   const pct = Object.values(idxAll).map((v) => Math.round((v / total) * 100))
   console.log(`${name}: choice 答案下标 ${JSON.stringify(idxAll)} (${pct.join('/')}%) | judge 对${jRight}/错${jWrong} | 最长题干 ${longest.length} 字`)
   if (idxAll[0] / total > 0.5) { warn++; console.log(`  ! 答案下标 0 占比过高`) }
