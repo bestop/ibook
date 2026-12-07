@@ -26,6 +26,18 @@ export interface AdminSession {
   role: AdminRole
 }
 
+// ---------- 数据库未就绪识别 ----------
+
+// 识别「该数据库还没准备好管理后台」类错误：连不上库（P1001/P1002）或 AdminUser 表/列缺失
+// （P2021/P2022，线上最常见原因：代码已部署但未对该库执行 prisma db push + seed）。
+// 识别出来后登录入口返回 503 + 明确提示，而不是把 500 伪装成「用户名或密码错误」。
+export function dbNotReady(e: unknown): boolean {
+  const code = (e as { code?: string } | null)?.code || ''
+  if (code === 'P1001' || code === 'P1002' || code === 'P2021' || code === 'P2022') return true
+  const msg = e instanceof Error ? e.message : String(e)
+  return /does not exist in the current database|Can't reach database server/i.test(msg)
+}
+
 // ---------- 会话签发与校验 ----------
 
 function secret(): string {
@@ -77,10 +89,18 @@ function parseSessionValue(value: string | undefined): { id: string; u: string; 
 }
 
 // 从请求读会话（异步：比对库内 sessVersion，改密/退出后旧 Cookie 即刻失效）
+// 库未就绪时视为未登录（返回 null）而非抛错：其余 /api/admin/* 因此退化为 401，
+// 登录入口统一给出 503 + 初始化提示，页面不会白屏 500。
 export async function adminSession(req: NextRequest): Promise<AdminSession | null> {
   const p = parseSessionValue(req.cookies.get(ADMIN_COOKIE)?.value)
   if (!p) return null
-  const row = await db.adminUser.findUnique({ where: { id: p.id }, select: { username: true, role: true, sessVersion: true } })
+  let row: { username: string; role: string; sessVersion: number } | null
+  try {
+    row = await db.adminUser.findUnique({ where: { id: p.id }, select: { username: true, role: true, sessVersion: true } })
+  } catch (e) {
+    if (dbNotReady(e)) return null
+    throw e
+  }
   if (!row || row.sessVersion !== p.sv) return null
   return { id: p.id, username: row.username, role: row.role === 'admin' ? 'admin' : 'staff' }
 }

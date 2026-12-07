@@ -204,7 +204,17 @@ function LoginView({ onOk }: { onOk: (s: Session, mustChange: boolean) => void }
       })
       onOk({ username: r.username, role: r.role }, !!r.mustChange)
     } catch (e2) {
-      setErr(e2 instanceof ApiErr && e2.status === 400 ? '请输入合法的用户名与密码（6-32 位）' : '用户名或密码错误')
+      // 401 才是「凭据不对」；503=服务端库未初始化（表缺失/连不上）、其余=服务异常、
+      // fetch 网络层失败（非 ApiErr）=服务不在线——都不能误报成「用户名或密码错误」
+      if (e2 instanceof ApiErr) {
+        if (e2.status === 400) setErr('请输入合法的用户名与密码（6-32 位）')
+        else if (e2.status === 401) setErr('用户名或密码错误')
+        else if (e2.status === 503)
+          setErr('服务端管理后台尚未初始化：请对生产数据库执行 prisma db push 建表，再运行 prisma/seed.mjs 播种初始管理员（admin），完成后重试')
+        else setErr('服务异常，请稍后重试')
+      } else {
+        setErr('无法连接服务端，请确认部署已上线后重试')
+      }
     } finally {
       setBusy(false)
     }
