@@ -487,6 +487,17 @@ export default function UserDialog({ open, onOpenChange }: { open: boolean; onOp
             </div>
           </>
         )}
+        {/* 管理后台入口（运营侧，独立账号体系 /admin，与游戏账号无关） */}
+        <div className="mt-3 border-t border-dashed border-gray-200 pt-2 text-center">
+          <a
+            href="/admin"
+            target="_blank"
+            rel="noreferrer"
+            className="text-xs font-bold text-gray-400 hover:text-sky-600 hover:underline"
+          >
+            🛡️ 管理后台
+          </a>
+        </div>
       </DialogContent>
     </Dialog>
   )

@@ -112,3 +112,22 @@ model CloudSave {
   platform String   @default("mp")
   savedAt  DateTime @default(now()) @updatedAt
 }
+
+// ── 管理后台（运营侧账号，与玩家 Player 分表隔离，无外键关联）──────────────────
+// 初始管理员由 `prisma db seed` 播种（用户名 admin，首登强制改密）；
+// 密码哈希复用 Player 的 scrypt 格式 s2$<salt>$<key>（cloud-server.hashPassword）。
+// 会话：HMAC 签名 httpOnly Cookie（src/lib/admin-server.ts）+ sessVersion 吊销位：
+// Cookie 本身无状态，退出/改密时递增 sessVersion 使已签发会话全部失效（每请求查一次 AdminUser 校验）。
+model AdminUser {
+  id           String    @id @default(cuid())
+  username     String    @unique
+  nickname     String?
+  passwordHash String
+  role         String    @default("staff") // admin（可管管理员与用户）| staff（仅管用户）
+  mustChange   Boolean   @default(false) // 初始密码首登强制修改
+  sessVersion  Int       @default(0) // 会话版本：退出登录/改密时递增，使已签发会话全部失效（防 Cookie 被拷后无法吊销）
+  createdAt    DateTime  @default(now())
+  lastLoginAt  DateTime?
+
+  @@index([role])
+}

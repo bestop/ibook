@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 服务器一键初始化（ibook 网页端/服务端，PostgreSQL/Neon 版）：生成 .env → 安装依赖 → 建 5 张表 → 构建
+# 服务器一键初始化（ibook 网页端/服务端，PostgreSQL/Neon 版）：生成 .env → 安装依赖 → 建 6 张表 → 播种初始管理员 → 构建
 # 用法：在服务器仓库根目录执行  bash deploy/setup-server.sh
 #   - 数据库需提前建好 Neon 项目（neon.tech 免费层即可），把 Pooled / Direct 两条连接串按提示粘贴
 #   - .env 已存在时默认沿用（回车跳过），需重配可删除 .env 后重跑或选 r
@@ -51,11 +51,18 @@ if [ ! -f .env ]; then
   read -r -p "小程序 AppSecret []: " WX_SECRET_IN
   say "扫码小程序码版本：release=已发布线上版（默认）/ trial=体验版调试"
   ask "WX_QR_ENV_VERSION" "release" QR_ENV_IN
+  say "管理后台会话密钥：随机 32 字节 hex（回车=自动生成）；泄露=任何人可伪造管理员登录"
+  ADMIN_SECRET_GEN=$(od -An -tx1 -N32 /dev/urandom 2>/dev/null | tr -d ' \n')
+  ask "ADMIN_SESSION_SECRET" "${ADMIN_SECRET_GEN:-change-me-random-32byte-hex}" ADMIN_SECRET_IN
+  say "初始管理员密码：播种 admin 账号用（6-32 位；回车=admin123456，首登强制改密）"
+  ask "ADMIN_INITIAL_PASSWORD" "admin123456" ADMIN_PW_IN
 
   sed -i "s|^DATABASE_URL=.*|DATABASE_URL=${DB_URL}|" .env
   sed -i "s|^DIRECT_URL=.*|DIRECT_URL=${DB_DIRECT}|" .env
   sed -i "s|^WX_APPID=.*|WX_APPID=${WX_APPID_IN}|" .env
   sed -i "s|^WX_SECRET=.*|WX_SECRET=${WX_SECRET_IN}|" .env
+  sed -i "s|^ADMIN_SESSION_SECRET=.*|ADMIN_SESSION_SECRET=${ADMIN_SECRET_IN}|" .env
+  sed -i "s|^# ADMIN_INITIAL_PASSWORD=.*|ADMIN_INITIAL_PASSWORD=${ADMIN_PW_IN}|" .env
   # 模板中该变量默认处于注释态，仅在用户显式选择了非默认值时启用
   if [ "${QR_ENV_IN}" != "release" ]; then
     sed -i "s|^# WX_QR_ENV_VERSION=.*|WX_QR_ENV_VERSION=${QR_ENV_IN}|" .env
@@ -71,10 +78,20 @@ if [ ! -f .env ]; then
   fi
 fi
 
+# 旧 .env 升级路径：已有部署重跑本脚本时，若 .env 缺管理后台会话密钥则自动补齐（新配置流程已包含）
+if [ -f .env ] && ! grep -q '^ADMIN_SESSION_SECRET=' .env; then
+  ADMIN_SECRET_GEN=$(od -An -tx1 -N32 /dev/urandom 2>/dev/null | tr -d ' \n')
+  printf '\n# 管理后台（/admin）会话签名密钥（自动生成；泄露=任何人可伪造管理员登录）\nADMIN_SESSION_SECRET=%s\n' "${ADMIN_SECRET_GEN:-change-me-random-32byte-hex}" >> .env
+  chmod 600 .env
+  say "${C_Y}✓ 已为现有 .env 追加自动生成的 ADMIN_SESSION_SECRET${C_0}"
+fi
+
 say "${C_B}—— bun install（首次较慢）——${C_0}"
 bun install || die "bun install 失败"
 say "${C_B}—— 建表 db:push（幂等，可重复执行）——${C_0}"
 bun run db:push || die "建表失败：检查两条连接串是否贴对（DIRECT_URL 需为 UNPOOLED 串）"
+say "${C_B}—— 播种初始管理员（幂等：已有 admin 则跳过，绝不覆盖已改密码）——${C_0}"
+bun prisma/seed.mjs || die "播种失败：/admin 无法登录（检查 DATABASE_URL 与 ADMIN_INITIAL_PASSWORD）"
 say "${C_B}—— next build（1-3 分钟）——${C_0}"
 bun run build || die "构建失败"
 
@@ -86,6 +103,9 @@ say "或按你的进程管理重启：pm2 restart ... / systemctl restart ..."
 say ""
 say "验证扫码通道（应返回 JSON 且含 token/qrUrl，503=进程未读到 .env）："
 say "  curl -X POST http://127.0.0.1:3000/api/web/qr/create"
+say ""
+say "验证管理后台：浏览器打开 https://你的域名/admin"
+say "  初始账号 admin（密码为播种时设定值，首登强制改密）；登录后即可管理用户与管理员"
 say ""
 say "${C_Y}两个微信侧前置条件：${C_0}"
 say "  1) 小程序码默认指向已发布版本（需发布含 pages/web-login 的新版小程序）；调试期 .env 设 WX_QR_ENV_VERSION=trial"
