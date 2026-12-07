@@ -1807,10 +1807,24 @@ function prepare(q: Question): { question: Question; options: string[]; answer: 
   }
 }
 
-// 生成一次闯关的题目序列（选项也打乱，judge 保持顺序）
+// 生成一次闯关的题目序列（选项也打乱，judge 保持顺序）。
+// 题池超过 10 题（扩题后每单元 20 题）时按题型分层抽样：judge 额按池内占比四舍五入
+// （扩题口径每单元 14 choice + 6 judge → 每卷恒 7 choice + 3 judge）；纯随机抽会让
+// 判断题在 0~6 道间波动（约 31% 的卷子判断题不足 3 道），偏离扩题设计节奏。
+// 抽样后整体再洗一次，choice/judge 交错出现；题池 ≤ 10 题（旧版小单元）保持原序全出。
+// 与小程序端 utils/quiz.js buildLevelQuestions 同构
 export function buildLevelQuestions(subjectId: SubjectId, unitId: string): { question: Question; options: string[]; answer: number }[] {
   const pool = getSubject(subjectId).questions[unitId] || []
-  const picked = pool.length <= QUESTIONS_PER_LEVEL ? pool : shuffle(pool).slice(0, QUESTIONS_PER_LEVEL)
+  let picked: Question[]
+  if (pool.length <= QUESTIONS_PER_LEVEL) {
+    picked = pool
+  } else {
+    const judges = pool.filter((q) => q.type === 'judge')
+    const choices = pool.filter((q) => q.type !== 'judge')
+    const nJudge = Math.min(judges.length, Math.max(0, Math.round((QUESTIONS_PER_LEVEL * judges.length) / pool.length)))
+    picked = [...shuffle(choices).slice(0, QUESTIONS_PER_LEVEL - nJudge), ...shuffle(judges).slice(0, nJudge)]
+    picked = shuffle(picked)
+  }
   return picked.map(prepare)
 }
 
