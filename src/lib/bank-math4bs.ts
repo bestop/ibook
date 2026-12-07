@@ -220,7 +220,7 @@ export const QUESTIONS: Record<string, Question[]> = {
     { id: 'kd6-5', type: 'choice', q: '3600÷600 = ?', options: ['6', '60', '600', '36'], answer: 0, explain: '同时划去两个 0：36÷6=6，商不变。', tag: '商不变' },
     { id: 'kd6-6', type: 'choice', q: '已知路程和时间，求速度的公式是？', options: ['速度 = 路程 ÷ 时间', '速度 = 路程 × 时间', '速度 = 时间 ÷ 路程', '速度 = 路程 + 时间'], answer: 0, explain: '速度 = 路程÷时间；反过来，路程 = 速度×时间。', tag: '速度' },
     { id: 'kd6-7', type: 'choice', q: '「千米/时」读作？', options: ['千米每小时', '每千米小时', '小时千米', '千米小时'], answer: 0, explain: '斜线读「每」：千米/时就是每小时行多少千米。', tag: '速度单位' },
-    { id: 'kd6-8', type: 'choice', q: '816÷48 = ?', options: ['17', '16', '18', '170'], answer: 0, explain: '48 看作 50 试商 1：816÷48=17，验算 48×17=816 ✓。', tag: '除法竖式' },
+    { id: 'kd6-8', type: 'choice', q: '816÷48 = ?', options: ['17', '16', '18', '170'], answer: 0, explain: '48 看作 50 试商 1：816÷48=17，验算 48×17=816。', tag: '除法竖式' },
     { id: 'kd6-9', type: 'judge', q: '43÷5=8……3，余数 3 必须比除数 5 小。', options: ['√ 对', '✗ 错'], answer: 0, explain: '对！余数一定要比除数小，不然还能再分一次。', tag: '余数' },
     { id: 'kd6-10', type: 'judge', q: '被除数不变，除数越大，商越小。', options: ['√ 对', '✗ 错'], answer: 0, explain: '对！分的东西一样，分的份数越多，每份越少。', tag: '除法性质' },
     { id: 'kd6-11', type: 'choice', q: '630÷70 = ?', options: ['90', '9', '7', '70'], answer: 1, explain: '想：70×9=630，所以 630÷70=9；也可以同时划去一个 0，算 63÷7。', tag: '整十数除法' },

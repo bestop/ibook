@@ -212,7 +212,7 @@ export const QUESTIONS: Record<string, Question[]> = {
   zq5: [
     { id: 'zq5-1', type: 'choice', q: '三角形有（　）条边、（　）个角。', options: ['3 条边、3 个角', '4 条边、4 个角', '3 条边、4 个角', '2 条边、3 个角'], answer: 0, explain: '三角形由三条线段围成，有三条边、三个角、三个顶点。', tag: '三角形认识' },
     { id: 'zq5-2', type: 'choice', q: '三角形最著名的力学特性是什么？', options: ['稳定性', '会滚动', '会变形', '能伸缩'], answer: 0, explain: '用力拉三角形框架，形状不变——这就是稳定性，自行车架就用它。', tag: '三角形特性' },
-    { id: 'zq5-3', type: 'choice', q: '下面哪组线段能围成三角形？', options: ['3cm、4cm、5cm', '1cm、2cm、7cm', '2cm、3cm、6cm', '1cm、1cm、3cm'], answer: 0, explain: '任意两边之和大于第三边：3 + 4 > 5 ✓。其他每组都有两边之和不超过第三边。', tag: '三边关系' },
+    { id: 'zq5-3', type: 'choice', q: '下面哪组线段能围成三角形？', options: ['3cm、4cm、5cm', '1cm、2cm、7cm', '2cm、3cm、6cm', '1cm、1cm、3cm'], answer: 0, explain: '任意两边之和大于第三边：3 + 4 > 5。其他每组都有两边之和不超过第三边。', tag: '三边关系' },
     { id: 'zq5-4', type: 'judge', q: '三角形任意两边的和大于第三边。', options: ['√ 对', '✗ 错'], answer: 0, explain: '对！"任意"两个字很重要——每一组都要满足才行。', tag: '三边关系' },
     { id: 'zq5-5', type: 'choice', q: '三个角都是锐角的三角形叫什么？', options: ['锐角三角形', '直角三角形', '钝角三角形', '等边三角形'], answer: 0, explain: '按角分类：三个角都小于 90°，是锐角三角形。', tag: '三角形分类' },
     { id: 'zq5-6', type: 'choice', q: '有一个角是直角的三角形叫什么？', options: ['直角三角形', '锐角三角形', '钝角三角形', '等腰三角形'], answer: 0, explain: '只要有一个角是 90°，就是直角三角形。', tag: '三角形分类' },
