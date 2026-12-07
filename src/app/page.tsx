@@ -20,6 +20,10 @@ import AchievementsView from '@/components/game/achievements-view'
 import RewardShop from '@/components/game/reward-shop'
 import PetView from '@/components/game/pet-view'
 import TextbookPicker from '@/components/game/textbook-picker'
+import AnalyticsView from '@/components/game/analytics-view'
+import KmapView from '@/components/game/kmap-view'
+import VariantView from '@/components/game/variant-view'
+import type { VariantEntry } from '@/components/game/variant-view'
 import { getSubject, buildLevelQuestions, buildDailyQuestions } from '@/lib/questions'
 import type { SubjectId } from '@/lib/questions'
 import { ACHIEVEMENTS, useGame, totalStars } from '@/lib/game'
@@ -52,6 +56,10 @@ type View =
   | { name: 'wrongbook' }
   | { name: 'achievements' }
   | { name: 'rewards' }
+  // 学习中心三板块（Task 38 与小程序同构移植）
+  | { name: 'analytics' }
+  | { name: 'kmap' }
+  | { name: 'variant'; entry: VariantEntry }
 
 export default function Home() {
   const hydrated = useHydrated()
@@ -150,6 +158,26 @@ export default function Home() {
     setView({ name: 'quiz', mode: 'review', title: '错题大作战', emoji: '📕', items })
   }, [])
 
+  // 学习中心三板块入口（Task 38）：学情分析 / 知识地图 / 举一反三
+  const openAnalytics = useCallback(() => setView({ name: 'analytics' }), [])
+  const openKmap = useCallback(() => setView({ name: 'kmap' }), [])
+  const openWrongbook = useCallback(() => setView({ name: 'wrongbook' }), [])
+  const openVariant = useCallback((entry: VariantEntry) => setView({ name: 'variant', entry }), [])
+  // 知识地图「同步练习」：先切科目再进关（避免 startLevel 闭包依赖旧 subject 状态）
+  const startLevelFor = useCallback((subjectId: SubjectId, unitId: string) => {
+    const subjectData = getSubject(subjectId)
+    const unit = subjectData.units.find((u) => u.id === unitId)
+    setSubject(subjectId)
+    setView({
+      name: 'quiz',
+      mode: 'level',
+      levelId: unitId,
+      title: `${unit?.name}·${unit?.title}` || '',
+      emoji: subjectData.emoji,
+      items: buildLevelQuestions(subjectId, unitId),
+    })
+  }, [])
+
   const handleFinish = useCallback((result: QuizResult, mode: QuizMode, levelId?: string) => {
     setView({ name: 'result', mode, levelId, result })
   }, [])
@@ -202,7 +230,6 @@ export default function Home() {
   }
 
   const showTabBar = view.name === 'home' || view.name === 'map' || view.name === 'pet' || view.name === 'wrongbook' || view.name === 'achievements' || view.name === 'rewards'
-
   const tabs = [
     { key: 'home', label: '科目', emoji: '🏠', tone: 'sky' },
     { key: 'map', label: '闯关地图', emoji: '🏰', tone: 'violet' },
@@ -311,7 +338,15 @@ export default function Home() {
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.25 }}
           >
-            {view.name === 'home' && <HomeView onSelectSubject={selectSubject} />}
+            {view.name === 'home' && (
+              <HomeView
+                onSelectSubject={selectSubject}
+                onOpenAnalytics={openAnalytics}
+                onOpenKmap={openKmap}
+                onOpenWrongbook={openWrongbook}
+                onOpenVariant={() => openVariant({})}
+              />
+            )}
             {view.name === 'map' && (
               <MapView subject={subject} onStartLevel={startLevel} onStartDaily={startDaily} onBackHome={() => setView({ name: 'home' })} />
             )}
@@ -335,10 +370,33 @@ export default function Home() {
                 onHome={() => setView({ name: 'map' })}
               />
             )}
-            {view.name === 'wrongbook' && <WrongBook onStartReview={startReview} onBack={() => setView({ name: 'home' })} />}
+            {view.name === 'wrongbook' && (
+              <WrongBook
+                onStartReview={startReview}
+                onOpenVariant={(qid) => openVariant({ qid })}
+                onBack={() => setView({ name: 'home' })}
+              />
+            )}
             {view.name === 'achievements' && <AchievementsView />}
             {view.name === 'rewards' && <RewardShop />}
             {view.name === 'pet' && <PetView />}
+            {view.name === 'analytics' && (
+              <AnalyticsView
+                onGoHome={() => setView({ name: 'home' })}
+                onGoWrongbook={openWrongbook}
+                onOpenVariant={openVariant}
+                onOpenKmap={openKmap}
+              />
+            )}
+            {view.name === 'kmap' && <KmapView onStartLevel={startLevelFor} onGoHome={() => setView({ name: 'home' })} />}
+            {view.name === 'variant' && (
+              <VariantView
+                entry={view.entry}
+                onGoWrongbook={openWrongbook}
+                onGoHome={() => setView({ name: 'home' })}
+                onBack={() => setView({ name: 'home' })}
+              />
+            )}
           </motion.div>
         </AnimatePresence>
       </main>

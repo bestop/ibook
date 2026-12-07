@@ -6,10 +6,13 @@ import { Button } from '@/components/ui/button'
 import { ALL_QUESTIONS, shuffle, subjectOfQuestion } from '@/lib/questions'
 import { useGame, todayStr, srsBoxOf } from '@/lib/game'
 import { sfx } from '@/lib/sound'
+import { CAUSE_OPTIONS } from '@/lib/insight'
+import { toast } from '@/hooks/use-toast'
 import type { QuizItem } from './quiz-view'
 
 interface WrongBookProps {
   onStartReview: (items: QuizItem[]) => void
+  onOpenVariant: (qid: string) => void
   onBack: () => void
 }
 
@@ -66,11 +69,13 @@ const SUBJECT_BADGE = {
   english6rj: 'bg-violet-100 text-violet-700',
 } as const
 
-export default function WrongBook({ onStartReview, onBack }: WrongBookProps) {
+export default function WrongBook({ onStartReview, onOpenVariant, onBack }: WrongBookProps) {
   const wrongBook = useGame((s) => s.wrongBook)
   const wrongLastAt = useGame((s) => s.wrongLastAt)
   const wrongBox = useGame((s) => s.wrongBox || {})
   const wrongNextAt = useGame((s) => s.wrongNextAt || {})
+  const wrongCause = useGame((s) => s.wrongCause || {})
+  const markWrongCause = useGame((s) => s.markWrongCause)
   const today = todayStr()
 
   // SRS 间隔调度排序（借鉴聪聪学堂 srs.ts Leitner 3 盒，与小程序 quiz.srsSortList 同构）：
@@ -209,6 +214,7 @@ export default function WrongBook({ onStartReview, onBack }: WrongBookProps) {
         {wrongQuestions.map(({ q, count, nextAt }, i) => {
           const subj = subjectOfQuestion(q.id)
           const due = !nextAt || nextAt <= today
+          const causeNow = wrongCause[q.id]
           return (
             <motion.div
               key={q.id}
@@ -235,10 +241,40 @@ export default function WrongBook({ onStartReview, onBack }: WrongBookProps) {
                 )}
               </div>
               <p className="text-[15px] font-bold leading-relaxed text-gray-800">{q.q}</p>
+              {/* 错因标记：四类选一个，学情分析「错因分布」聚合用（与小程序 wrongbook 同构） */}
+              <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] font-black text-gray-400">错因</span>
+                {CAUSE_OPTIONS.map((c) => (
+                  <button
+                    key={c.id}
+                    onClick={() => {
+                      sfx.click()
+                      if (markWrongCause(q.id, c.id)) toast({ title: `已标记错因：${c.name}` })
+                    }}
+                    className={`rounded-full px-2.5 py-1 text-[11px] font-black transition-transform active:scale-90 ${
+                      causeNow === c.id ? 'text-white shadow-sm' : 'bg-gray-100 text-gray-500'
+                    }`}
+                    style={causeNow === c.id ? { background: c.color } : undefined}
+                  >
+                    {c.name}
+                  </button>
+                ))}
+              </div>
               <p className="mt-2 rounded-xl bg-emerald-50 px-3 py-2 text-sm font-bold text-emerald-700">
                 ✅ 正确答案：{q.options[q.answer]}
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-gray-500">💡 {q.explain}</p>
+              <div className="mt-2.5 flex items-center justify-end">
+                <button
+                  onClick={() => {
+                    sfx.click()
+                    onOpenVariant(q.id)
+                  }}
+                  className="rounded-full bg-violet-100 px-3.5 py-1.5 text-xs font-black text-violet-700 transition-transform active:scale-90"
+                >
+                  🔬 举一反三
+                </button>
+              </div>
             </motion.div>
           )
         })}

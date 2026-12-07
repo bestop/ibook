@@ -20,6 +20,10 @@ import IconChip, { type IconTone } from '@/components/game/icon-chip'
 
 interface HomeViewProps {
   onSelectSubject: (subjectId: SubjectId) => void
+  onOpenAnalytics: () => void
+  onOpenKmap: () => void
+  onOpenWrongbook: () => void
+  onOpenVariant: () => void
 }
 
 const THEME = {
@@ -237,7 +241,7 @@ function FilterPill({ emoji, label, children, title }: { emoji: string; label: s
   )
 }
 
-export default function HomeView({ onSelectSubject }: HomeViewProps) {
+export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap, onOpenWrongbook, onOpenVariant }: HomeViewProps) {
   const levels = useGame((s) => s.levels)
   const coins = useGame((s) => s.coins)
   const streak = useGame((s) => s.streak)
@@ -399,6 +403,47 @@ export default function HomeView({ onSelectSubject }: HomeViewProps) {
               🎉 今日任务全部达成，太棒了！
             </div>
           )}
+        </motion.section>
+
+        {/* 学习中心（与小程序首页 hub 同构，Task 38）：学情分析 / 知识地图 / 智能复习 / 举一反三 */}
+        <motion.section
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.08 }}
+          className="mt-4 rounded-3xl border-2 border-[#e5e5e5] bg-white/90 p-4 dl-shadow-lift"
+        >
+          <div className="mb-3 flex items-center gap-2">
+            <span className="text-xl leading-none">📚</span>
+            <h2 className="text-sm font-black text-[#3c3c3c] sm:text-base">学习中心</h2>
+            <span className="text-[11px] font-bold text-gray-400">四个小帮手，学习更清楚</span>
+          </div>
+          <div className="grid grid-cols-2 gap-2.5">
+            {(
+              [
+                { emoji: '📊', name: '学情分析', desc: '正确率与趋势', onClick: onOpenAnalytics, tone: 'bg-sky-50 text-sky-700 ring-sky-200' },
+                { emoji: '🗺️', name: '知识地图', desc: '找到薄弱点', onClick: onOpenKmap, tone: 'bg-emerald-50 text-emerald-700 ring-emerald-200' },
+                { emoji: '🧠', name: '智能复习', desc: '间隔复习计划', onClick: onOpenWrongbook, tone: 'bg-rose-50 text-rose-700 ring-rose-200' },
+                { emoji: '🔬', name: '举一反三', desc: '一道错题练三题', onClick: onOpenVariant, tone: 'bg-violet-50 text-violet-700 ring-violet-200' },
+              ] as const
+            ).map((it) => (
+              <motion.button
+                key={it.name}
+                whileTap={{ scale: 0.96 }}
+                onClick={() => {
+                  sfx.click()
+                  it.onClick()
+                }}
+                className={`flex items-center gap-2.5 rounded-2xl p-3 text-left ring-2 ${it.tone}`}
+              >
+                <span className="text-2xl leading-none">{it.emoji}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-black text-[#3c3c3c]">{it.name}</span>
+                  <span className="block text-[11px] font-bold text-gray-400">{it.desc}</span>
+                </span>
+                <span className="text-lg font-black text-gray-300">›</span>
+              </motion.button>
+            ))}
+          </div>
         </motion.section>
 
         {/* 筛选药丸（参考图）：年级 / 上下册 / 版本 */}

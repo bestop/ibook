@@ -20,7 +20,7 @@
 import { ALL_QUESTIONS, SUBJECTS } from '@/lib/questions'
 import type { Question, SubjectId } from '@/lib/questions'
 import { useGame, srsBoxOf } from '@/lib/game'
-import type { GameState } from '@/lib/game'
+import type { GameState, WrongCauseId } from '@/lib/game'
 
 const TOKEN_KEY = 'tx-cloud-token-v1'
 const PROFILE_KEY = 'tx-cloud-profile-v1'
@@ -310,6 +310,7 @@ interface SnapEntry {
   count: number
   box: number
   nextReviewAt: string
+  cause?: string // 错因四分类（calc/read/concept/other）：小程序 wrongSnaps.cause 同名直拷，两端互通
 }
 
 // qid → 题目与归属科目/单元（懒构建一次；网页端题库常驻内存）
@@ -345,6 +346,7 @@ export function toCanonical(s: GameState): { v: number; platform: 'web'; savedAt
       count: s.wrongBook[qid] || 1,
       box: srsBoxOf(s.wrongBox[qid]),
       nextReviewAt: s.wrongNextAt[qid] || '',
+      ...(s.wrongCause?.[qid] ? { cause: s.wrongCause[qid] } : {}),
     }
   })
   return {
@@ -372,6 +374,10 @@ export function toCanonical(s: GameState): { v: number; platform: 'web'; savedAt
       pet: s.pet,
       petEvents: [], // 事件队列为瞬态弹窗，不上云
       dayStats: s.dayStats,
+      // 学情分析数据源（Task 38 起入云端档，与小程序同名字段直拷互通；旧版小程序拉取时
+      // 会自动保留本机学情数据不被清空，见小程序 cloud.js applyCloudPayload 的合并逻辑）
+      dayAccuracy: s.dayAccuracy || {},
+      kpStats: s.kpStats || {},
     },
   }
 }
@@ -408,6 +414,7 @@ export function applyCanonical(payload: CloudSavePayload): boolean {
   const wrongLastAt: Record<string, string> = {}
   const wrongBox: Record<string, number> = {}
   const wrongNextAt: Record<string, string> = {}
+  const wrongCause: Record<string, WrongCauseId> = {}
   const snaps = recOr(st.wrongSnaps)
   Object.keys(snaps)
     .slice(0, 400)
@@ -420,6 +427,10 @@ export function applyCanonical(payload: CloudSavePayload): boolean {
       const box = intOr(sn.box, 1, 3)
       wrongBox[qid] = box === 2 || box === 3 ? box : 1
       wrongNextAt[qid] = dateOr(sn.nextReviewAt, today)
+      // 错因（小程序同名字段）：不在四分类白名单则丢弃
+      if (sn.cause && ['calc', 'read', 'concept', 'other'].includes(String(sn.cause))) {
+        wrongCause[qid] = sn.cause as WrongCauseId
+      }
     })
 
   // 关卡进度：`科目:关卡` → { stars, completed, plays }
@@ -498,6 +509,40 @@ export function applyCanonical(payload: CloudSavePayload): boolean {
     }))
     .filter((r) => r.id)
 
+  // 学情统计（Task 38 起两端互通）：dayAccuracy 日期键消毒保尾 28 天；kpStats 考点封顶 300
+  const dayAccuracy: GameState['dayAccuracy'] = {}
+  const daRaw = recOr(st.dayAccuracy)
+  Object.keys(daRaw)
+    .filter((k) => DATE_RE.test(k))
+    .sort()
+    .slice(-28)
+    .forEach((k) => {
+      const d = recOr(daRaw[k])
+      const sub: Record<string, { c: number; w: number }> = {}
+      const sRaw = recOr(d.s)
+      Object.keys(sRaw)
+        .slice(0, 200)
+        .forEach((sid) => {
+          const e = recOr(sRaw[sid])
+          sub[sid.slice(0, 16)] = { c: intOr(e.c, 0, 99999), w: intOr(e.w, 0, 99999) }
+        })
+      dayAccuracy[k] = { c: intOr(d.c, 0, 99999), w: intOr(d.w, 0, 99999), s: sub }
+    })
+  const kpStats: GameState['kpStats'] = {}
+  const kpRaw = recOr(st.kpStats)
+  Object.keys(kpRaw)
+    .slice(0, 300)
+    .forEach((tag) => {
+      if (typeof tag !== 'string' || !tag || tag.length > 32) return
+      const k = recOr(kpRaw[tag])
+      kpStats[tag] = {
+        c: intOr(k.c, 0, 99999),
+        w: intOr(k.w, 0, 99999),
+        s: strOr(k.s, '', 16),
+        u: strOr(k.u, '', 32),
+      }
+    })
+
   const dd = recOr(st.dailyDone)
 
   useGame.setState({
@@ -514,7 +559,7 @@ export function applyCanonical(payload: CloudSavePayload): boolean {
     todaySeconds: intOr(st.todaySeconds, 0),
     todayDate: dateOr(st.todayDate, today),
     todayReviewCorrect: intOr(st.todayReviewCorrect, 0, 999),
-    dailyDone: { level: dd.level === true, minutes: dd.minutes === true, review: dd.review === true },
+    dailyDone: { level: dd.level === true, minutes: dd.minutes === true, review: dd.review === true, variant: dd.variant === true },
     totalCorrect: intOr(st.totalCorrect, 0),
     totalWrong: intOr(st.totalWrong, 0),
     clearedTotal: intOr(st.clearedTotal, 0),
@@ -523,6 +568,9 @@ export function applyCanonical(payload: CloudSavePayload): boolean {
     pet,
     petEvents: [], // 瞬态弹窗队列不随云档恢复
     dayStats,
+    wrongCause,
+    dayAccuracy,
+    kpStats,
   })
   useGame.getState().ensureToday() // 跨天归一化（todayDate 不是今天时重置今日任务）
   return true

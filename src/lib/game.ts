@@ -2,7 +2,7 @@
 
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { SUBJECTS } from '@/lib/questions'
+import { SUBJECTS, findQuestionById } from '@/lib/questions'
 import type { SubjectId, PublisherKey } from '@/lib/questions'
 import { petLevelOf, MOOD_DECAY_PER_DAY, MOOD_MIN, MOOD_MAX, FEED_COST, FEED_MOOD, FEED_DAILY_LIMIT, PET_EXP, STORY_UNLOCK_LEVELS } from '@/lib/pet'
 import type { PetKind, PetState, PetEvent } from '@/lib/pet'
@@ -24,7 +24,28 @@ export interface DailyDone {
   level: boolean // 完成 1 次闯关
   minutes: boolean // 玩满 20 分钟
   review: boolean // 复习 5 道错题
+  variant: boolean // 完成一次举一反三（与小程序 dailyDone.variant 同构；旧档无此键按 false 处理）
 }
+
+// 学情分析数据源（与小程序 store.dayAccuracy/kpStats 同构，Task 38 移植）：
+// dayAccuracy['YYYY-MM-DD'] = { c, w, s: { subjectId: { c, w } } }，保尾 28 天；
+// kpStats[考点] = { c, w, s: subjectId, u: unitId }，封顶 300 个考点（低频旧考点让位）；
+// wrongCause[questionId] = 错因四分类（calc/read/concept/other，学情页错因分布数据源）
+export interface DayAccuracyEntry {
+  c: number
+  w: number
+  s: Record<string, { c: number; w: number }>
+}
+export type DayAccuracy = Record<string, DayAccuracyEntry>
+export interface KpStat {
+  c: number
+  w: number
+  s: string
+  u: string
+}
+export type KpStats = Record<string, KpStat>
+export type WrongCauseId = 'calc' | 'read' | 'concept' | 'other'
+export const WRONG_CAUSES: WrongCauseId[] = ['calc', 'read', 'concept', 'other']
 
 export interface GameState {
   // 资源
@@ -52,6 +73,10 @@ export interface GameState {
   dayStats: Record<string, number>
   todayReviewCorrect: number // 今日复习答对数
   dailyDone: DailyDone
+  // 学情分析数据源（Task 38 移植，与小程序同构；旧档无此字段由默认值合并，无需迁移）
+  dayAccuracy: DayAccuracy
+  kpStats: KpStats
+  wrongCause: Record<string, WrongCauseId>
   totalCorrect: number
   totalWrong: number
   clearedTotal: number // 累计复习消灭的错题数
@@ -73,6 +98,12 @@ export interface GameState {
   addTodaySeconds: (n: number) => void
   finishLevel: (levelId: string, stars: number) => void
   recordAnswer: (qid: string, correct: boolean, isReview?: boolean) => void
+  // 举一反三等「只练不计错」场景：只进学情统计，不写错题本、不动 SRS 盒位（与小程序同构）
+  recordPracticeAnswer: (meta: { subjectId: string; unitId: string; tag: string }, correct: boolean) => void
+  // 完成一次举一反三：每日任务 variant 首次达成 +10 金币；每答对 1 题另得 5 金币（最多 3 题）
+  finishVariant: (correctCount: number) => { coins: number; taskDone: boolean; newly: string[] }
+  // 错因标记：给当前错题本中的题打 calc/read/concept/other 四类标签（学情分析聚合用）
+  markWrongCause: (qid: string, cause: WrongCauseId) => boolean
   removeWrong: (qid: string) => void
   grantCombo: (combo: number) => void
   markAchievementsSeen: () => void
@@ -237,9 +268,76 @@ interface Rewards {
   level: number
   minutes: number
   review: number
+  variant: number
 }
 
-export const TASK_REWARDS: Rewards = { level: 20, minutes: 30, review: 10 }
+export const TASK_REWARDS: Rewards = { level: 20, minutes: 30, review: 10, variant: 10 }
+
+// 学情统计容量上限（与小程序同款，Task 38）
+const DAY_ACCURACY_LIMIT = 28
+const KP_STATS_LIMIT = 300
+
+// 每日正确率历史保尾：按日期键从新到旧保留最近 28 天（防无界增长，与小程序同款）
+function pruneDayAccuracy(stats: Record<string, DayAccuracyEntry>): Record<string, DayAccuracyEntry> {
+  const keys = Object.keys(stats).sort().reverse()
+  if (keys.length <= DAY_ACCURACY_LIMIT) return stats
+  const capped: Record<string, DayAccuracyEntry> = {}
+  keys.slice(0, DAY_ACCURACY_LIMIT).forEach((k) => {
+    capped[k] = stats[k]
+  })
+  return capped
+}
+
+// 考点统计封顶：超过 300 个考点时按作答次数从少到多淘汰（低频旧考点让位给新考点，与小程序同款）
+function pruneKpStats(stats: Record<string, KpStat>): Record<string, KpStat> {
+  const keys = Object.keys(stats)
+  if (keys.length <= KP_STATS_LIMIT) return stats
+  const sorted = [...keys].sort((a, b) => {
+    const ka = stats[a] || { c: 0, w: 0, s: '', u: '' }
+    const kb = stats[b] || { c: 0, w: 0, s: '', u: '' }
+    return ka.c + ka.w - (kb.c + kb.w)
+  })
+  const capped: Record<string, KpStat> = {}
+  sorted.slice(keys.length - KP_STATS_LIMIT).forEach((k) => {
+    capped[k] = stats[k]
+  })
+  return capped
+}
+
+// 学情分析数据源：按日 / 按学科 / 按考点累计作答次数（只增不删，随封顶策略控体积）。
+// 与小程序 recordLearnStats 同构：q 传 findQuestionById 反查展开后的元数据（含 tag）
+function recordLearnStats(
+  s: { todayDate: string; dayAccuracy?: DayAccuracy; kpStats?: KpStats },
+  q: { subjectId: string; unitId: string; tag: string } | null,
+  correct: boolean
+): { dayAccuracy: DayAccuracy; kpStats: KpStats } {
+  const t = s.todayDate || todayStr()
+  const prevDay = s.dayAccuracy?.[t] || { c: 0, w: 0, s: {} }
+  const day: DayAccuracyEntry = {
+    c: prevDay.c + (correct ? 1 : 0),
+    w: prevDay.w + (correct ? 0 : 1),
+    s: { ...(prevDay.s || {}) },
+  }
+  const sid = q && q.subjectId ? q.subjectId : ''
+  if (sid) {
+    const sub = day.s[sid] || { c: 0, w: 0 }
+    if (correct) sub.c += 1
+    else sub.w += 1
+    day.s[sid] = sub
+  }
+  const dayAccuracy: DayAccuracy = { ...(s.dayAccuracy || {}), [t]: day }
+  const kpStats: KpStats = { ...(s.kpStats || {}) }
+  const tag = q && q.tag
+  if (tag) {
+    const kp = kpStats[tag] || { c: 0, w: 0, s: sid, u: (q && q.unitId) || '' }
+    if (correct) kp.c += 1
+    else kp.w += 1
+    if (sid) kp.s = sid
+    if (q && q.unitId) kp.u = q.unitId
+    kpStats[tag] = kp
+  }
+  return { dayAccuracy: pruneDayAccuracy(dayAccuracy), kpStats: pruneKpStats(kpStats) }
+}
 
 function grantAchievements(state: GameState): Partial<GameState> | null {
   const newly: string[] = []
@@ -263,6 +361,9 @@ export const useGame = create<GameState>()(
       wrongLastAt: {},
       wrongBox: {},
       wrongNextAt: {},
+      wrongCause: {},
+      dayAccuracy: {},
+      kpStats: {},
       achievements: [],
       unseenAchievements: [],
       signInDates: [],
@@ -270,7 +371,7 @@ export const useGame = create<GameState>()(
       todaySeconds: 0,
       todayDate: todayStr(),
       todayReviewCorrect: 0,
-      dailyDone: { level: false, minutes: false, review: false },
+      dailyDone: { level: false, minutes: false, review: false, variant: false },
       dayStats: {},
       totalCorrect: 0,
       totalWrong: 0,
@@ -356,7 +457,7 @@ export const useGame = create<GameState>()(
           todayDate: t,
           todaySeconds: 0,
           todayReviewCorrect: 0,
-          dailyDone: { level: false, minutes: false, review: false },
+          dailyDone: { level: false, minutes: false, review: false, variant: false },
           streak: keepStreak,
           dayStats: pruneDayStats(s.dayStats && typeof s.dayStats === 'object' ? s.dayStats : {}),
         }
@@ -438,12 +539,14 @@ export const useGame = create<GameState>()(
         const wrongLastAt = { ...(s.wrongLastAt || {}) }
         const wrongBox = { ...(s.wrongBox || {}) }
         const wrongNextAt = { ...(s.wrongNextAt || {}) }
+        const wrongCause = { ...(s.wrongCause || {}) }
         if (!correct) {
           wrongBook[qid] = (wrongBook[qid] || 0) + 1
           wrongLastAt[qid] = todayStr()
           // SRS 间隔调度：答错（任意模式）→ 回盒 1、今日到期（镜像参考 reviewSrsEntry 答错分支）
           wrongBox[qid] = 1
           wrongNextAt[qid] = todayStr()
+          // 错因标记保留：同一题再次答错不丢失已标记错因（比小程序快照全量重建更友好）
         } else if (!isReview && wrongBook[qid] !== undefined) {
           // SRS 间隔调度：非复习模式答对错题本中的题 → 盒位晋升、复习推迟
           // （在间隔里又答对了，说明记得住，集中复习往后缓一缓；再答错会回到盒 1）
@@ -452,11 +555,20 @@ export const useGame = create<GameState>()(
           wrongBox[qid] = promote.box
           wrongNextAt[qid] = datePlusDays(promote.days)
         }
+        const meta = findQuestionById(qid)
+        const learn = recordLearnStats(
+          s,
+          meta ? { subjectId: meta.subjectId, unitId: meta.unitId, tag: meta.q.tag } : null,
+          correct
+        )
         const patch: Partial<GameState> = {
           wrongBook,
           wrongLastAt,
           wrongBox,
           wrongNextAt,
+          wrongCause,
+          dayAccuracy: learn.dayAccuracy,
+          kpStats: learn.kpStats,
           totalCorrect: s.totalCorrect + (correct ? 1 : 0),
           totalWrong: s.totalWrong + (correct ? 0 : 1),
         }
@@ -472,6 +584,44 @@ export const useGame = create<GameState>()(
         set({ ...patch, ...(extra ? { achievements: extra.achievements, unseenAchievements: extra.unseenAchievements } : {}) })
       },
 
+      // 举一反三等「只练不计错」场景：只进学情统计，不写错题本、不动 SRS 盒位（与小程序 recordPracticeAnswer 同构）
+      recordPracticeAnswer: (meta, correct) => {
+        get().ensureToday()
+        const s = get()
+        const learn = recordLearnStats(s, meta, correct)
+        set({ dayAccuracy: learn.dayAccuracy, kpStats: learn.kpStats })
+      },
+
+      // 完成一次举一反三：每日任务 variant 首次达成 +10 金币；每答对 1 题另得 5 金币（最多 3 题，与小程序 finishVariant 同构）
+      finishVariant: (correctCount) => {
+        get().ensureToday()
+        const s = get()
+        const n = Math.max(0, Math.min(3, Number(correctCount) || 0))
+        let coins = n * 5
+        let taskDone = false
+        const patch: Partial<GameState> = {}
+        if (!s.dailyDone.variant) {
+          patch.dailyDone = { ...s.dailyDone, variant: true }
+          coins += TASK_REWARDS.variant
+          taskDone = true
+        }
+        if (coins > 0) patch.coins = s.coins + coins
+        const merged = { ...s, ...patch }
+        const extra = grantAchievements(merged)
+        set({ ...patch, ...(extra ? { achievements: extra.achievements, unseenAchievements: extra.unseenAchievements } : {}) })
+        if (coins > 0) get().grantPetExp(10) // 完成变式训练宠物经验
+        return { coins, taskDone, newly: extra ? (extra.achievements || []).filter((id) => !s.achievements.includes(id)) : [] }
+      },
+
+      // 错因标记：给当前错题本中的题打 calc/read/concept/other 四类标签（学情分析聚合用，与小程序 markWrongCause 同构）
+      markWrongCause: (qid, cause) => {
+        const s = get()
+        if (!(qid in (s.wrongBook || {}))) return false
+        if (!WRONG_CAUSES.includes(cause)) return false
+        set({ wrongCause: { ...(s.wrongCause || {}), [qid]: cause } })
+        return true
+      },
+
       removeWrong: (qid) => {
         const s = get()
         const wrongBook = { ...s.wrongBook }
@@ -483,6 +633,8 @@ export const useGame = create<GameState>()(
         delete wrongBox[qid]
         const wrongNextAt = { ...(s.wrongNextAt || {}) }
         delete wrongNextAt[qid]
+        const wrongCause = { ...(s.wrongCause || {}) }
+        delete wrongCause[qid]
         const clearedTotal = s.clearedTotal + 1
         const extra = grantAchievements({ ...s, wrongBook, clearedTotal })
         set({
@@ -490,6 +642,7 @@ export const useGame = create<GameState>()(
           wrongLastAt,
           wrongBox,
           wrongNextAt,
+          wrongCause,
           clearedTotal,
           ...(extra ? { achievements: extra.achievements, unseenAchievements: extra.unseenAchievements } : {}),
         })
@@ -560,13 +713,16 @@ export const useGame = create<GameState>()(
           wrongLastAt: {},
           wrongBox: {},
           wrongNextAt: {},
+          wrongCause: {},
+          dayAccuracy: {},
+          kpStats: {},
           achievements: [],
           unseenAchievements: [],
           signInDates: [],
           streak: 0,
           todaySeconds: 0,
           todayReviewCorrect: 0,
-          dailyDone: { level: false, minutes: false, review: false },
+          dailyDone: { level: false, minutes: false, review: false, variant: false },
           dayStats: {},
           totalCorrect: 0,
           totalWrong: 0,
@@ -577,7 +733,7 @@ export const useGame = create<GameState>()(
           petEvents: [],
         }),
     }),
-    { name: 'study-game-v3' } // v3：多科目架构，进度键为 `科目:关卡`；新增科目/礼物屋字段由默认值合并，无需迁移旧存档
+    { name: 'study-game-v3' } // v3：多科目架构，进度键为 `科目:关卡`；新增科目/礼物屋/学情统计字段由默认值合并，无需迁移旧存档
   )
 )
 

@@ -1783,6 +1783,21 @@ export function subjectOfQuestion(qid: string): Subject {
   return best
 }
 
+// qid → 题目 + 归属科目/单元（懒构建一次索引；网页端题库常驻内存）。
+// 学情统计（kpStats/dayAccuracy）、举一反三快照合成与云端 wrongSnaps 合成共用此索引。
+let qidIndex: Map<string, { q: Question; subjectId: SubjectId; unitId: string }> | null = null
+export function findQuestionById(qid: string): { q: Question; subjectId: SubjectId; unitId: string } | null {
+  if (!qidIndex) {
+    qidIndex = new Map()
+    for (const s of SUBJECTS) {
+      for (const [unitId, qs] of Object.entries(s.questions)) {
+        for (const q of qs) qidIndex.set(q.id, { q, subjectId: s.id, unitId })
+      }
+    }
+  }
+  return qidIndex.get(qid) || null
+}
+
 export const QUESTIONS_PER_LEVEL = 10
 export const TIME_PER_QUESTION = 40 // 每题倒计时（秒）
 export const LIVES = 3 // 生命值
