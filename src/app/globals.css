@@ -54,11 +54,11 @@ html {
   background-attachment: fixed;
 }
 
-/* 参考图同构首页横幅：浅天蓝渐变 + 柔和内光（与深海蓝侧栏成套，Task 42），右上装饰由组件层承担 */
+/* 参考图同构首页横幅：浅珊瑚橘渐变 + 柔和内光（与珊瑚橙侧栏成套，Task 42），右上装饰由组件层承担 */
 .home-banner {
   background:
     radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.55) 0, rgba(255, 255, 255, 0) 34%),
-    linear-gradient(115deg, #edf4fb 0%, #dfebf7 52%, #ccdef2 100%);
+    linear-gradient(115deg, #fff3e9 0%, #ffe7d4 52%, #ffd9bd 100%);
 }
 
 /* 简洁高级白卡：细边 + 柔影（替代彩边硬描边，首页与列表卡通用） */

@@ -270,7 +270,7 @@ function BannerRound({ emoji, label, onClick }: { emoji: string; label: string; 
       }}
       aria-label={label}
       title={label}
-      className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-lg shadow-[0_3px_10px_rgba(36,70,110,0.16)] ring-1 ring-white/70 transition-colors hover:bg-white"
+      className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-lg shadow-[0_3px_10px_rgba(178,78,26,0.16)] ring-1 ring-white/70 transition-colors hover:bg-white"
     >
       {emoji}
     </motion.button>
@@ -347,9 +347,9 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
         <motion.section
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="home-banner relative overflow-hidden rounded-[1.75rem] border border-sky-900/[0.07] p-5 shadow-[0_14px_34px_rgba(36,70,110,0.13)] sm:p-6"
+          className="home-banner relative overflow-hidden rounded-[1.75rem] border border-orange-900/[0.08] p-5 shadow-[0_14px_34px_rgba(178,78,26,0.14)] sm:p-6"
         >
-          {/* 右上角装饰（海洋冒险主题：云朵与小帆船，与深海蓝侧栏同氛围） */}
+          {/* 右上角装饰（阳光海岛主题：云朵与小帆船，与珊瑚橙侧栏同氛围） */}
           <span aria-hidden className="pointer-events-none absolute right-2 top-2 select-none text-2xl opacity-80">☁️</span>
           <span aria-hidden className="pointer-events-none absolute bottom-3 left-[42%] select-none text-xl opacity-60">⛵</span>
 
@@ -364,10 +364,10 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
               <div className="flex items-center gap-2.5">
                 <IconChip tone="sky" size="lg" round>🏝️</IconChip>
                 <div className="min-w-0">
-                  <h1 className="truncate text-2xl font-black tracking-tight text-[#243b55] sm:text-3xl">
+                  <h1 className="truncate text-2xl font-black tracking-tight text-[#8a3d10] sm:text-3xl">
                     嗨，{user?.nickname ?? '小岛民'}
                   </h1>
-                  <p className="mt-1 truncate text-xs font-bold text-sky-900/60 sm:text-sm">
+                  <p className="mt-1 truncate text-xs font-bold text-orange-900/55 sm:text-sm">
                     {pet ? `每一次努力，都陪 ${pet.name} 一起成长` : '每一座小岛，都藏着新惊喜'}
                   </p>
                 </div>
@@ -380,7 +380,7 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
                   <motion.div
                     animate={{ y: [0, -6, 0] }}
                     transition={{ repeat: Infinity, duration: 3.2, ease: 'easeInOut' }}
-                    className="drop-shadow-[0_10px_14px_rgba(36,70,110,0.24)]"
+                    className="drop-shadow-[0_10px_14px_rgba(178,78,26,0.25)]"
                   >
                     <PetAvatar kind={pet.kind} stage={petStageIndexOf(petProg.level)} size={92} />
                   </motion.div>
@@ -390,7 +390,7 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
                     transition={{ delay: 0.25 }}
                     className="absolute -left-32 top-3 hidden sm:block"
                   >
-                    <div className="relative rounded-2xl bg-white px-3.5 py-2 text-xs font-black text-[#2c4a68] shadow-[0_6px_18px_rgba(36,70,110,0.16)]">
+                    <div className="relative rounded-2xl bg-white px-3.5 py-2 text-xs font-black text-[#9a4a16] shadow-[0_6px_18px_rgba(178,78,26,0.18)]">
                       {pet.name}陪你一起学习！
                       <span className="absolute -right-1.5 top-1/2 h-3 w-3 -translate-y-1/2 rotate-45 rounded-[2px] bg-white" />
                     </div>
@@ -400,7 +400,7 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
                 <motion.span
                   animate={{ y: [0, -8, 0] }}
                   transition={{ repeat: Infinity, duration: 3.4, ease: 'easeInOut' }}
-                  className="block text-[64px] leading-none drop-shadow-[0_10px_14px_rgba(36,70,110,0.22)] sm:text-[76px]"
+                  className="block text-[64px] leading-none drop-shadow-[0_10px_14px_rgba(178,78,26,0.24)] sm:text-[76px]"
                 >
                   🏝️
                 </motion.span>
@@ -537,7 +537,7 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
               <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-black text-amber-600 ring-1 ring-amber-100" title="金币可在礼物屋兑换奖励">🪙 {coins}</span>
               <button
                 onClick={() => { sfx.click(); onOpenGifts() }}
-                className="rounded-full bg-[#2c517c] px-3.5 py-1.5 text-xs font-black text-white shadow-[0_3px_0_0_rgba(28,52,84,0.5)] transition-transform active:translate-y-[2px] active:shadow-none"
+                className="rounded-full bg-[#dd5210] px-3.5 py-1.5 text-xs font-black text-white shadow-[0_3px_0_0_rgba(150,55,8,0.5)] transition-transform active:translate-y-[2px] active:shadow-none"
               >
                 去礼物屋 ›
               </button>
@@ -572,7 +572,7 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
             <h2 className="text-base font-black text-[#2f3e35]">我的学习徽章</h2>
             <button
               onClick={() => { sfx.click(); onOpenAchievements() }}
-              className="ml-auto rounded-full bg-[#2c517c] px-3.5 py-1.5 text-xs font-black text-white shadow-[0_3px_0_0_rgba(28,52,84,0.5)] transition-transform active:translate-y-[2px] active:shadow-none"
+              className="ml-auto rounded-full bg-[#dd5210] px-3.5 py-1.5 text-xs font-black text-white shadow-[0_3px_0_0_rgba(150,55,8,0.5)] transition-transform active:translate-y-[2px] active:shadow-none"
             >
               成就墙 ›
             </button>

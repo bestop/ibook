@@ -4,8 +4,9 @@
  * 左侧导航栏（Task 39 网页版布局改版，参考家长提供的 App 布局截图）
  * 桌面端（≥lg）固定在左侧：用户卡 + 模块导航 + 底部萌宠装饰，白字、
  * 激活项浅色圆角胶囊，与截图同构；窄屏不渲染（底部标签栏接管，移动端习惯不变）。
- * Task 42：底色由深绿换为深海蓝渐变——奶油纸底 + 金色点缀 + 多邻国绿主按钮的
- * 暖冷互补更耐看，「海洋冒险」主题贴合品牌（冒险岛），简洁高级且保留童趣细节。
+ * Task 42：底色由深绿换为珊瑚橙渐变（用户反馈深海蓝偏沉，要活泼轻快）——
+ * 奶油纸底与橙色同属暖色族自然相融，绿色保留为动作色、金色保留为奖励色，
+ * 阳光海岛气质贴合品牌（冒险岛），简洁高级且保留童趣细节。
  * 菜单只挂真实板块：参考图中的「AI学习助手」暂无独立板块、「智能复习」已内含在
  * 智能错题本（SRS 复习计划）中，均不放假入口。
  */
@@ -55,7 +56,7 @@ export default function SideNav({ active, onNavigate, wrongCount, user, onOpenAc
   const gradeLabel = GRADE_LABELS[textbook.gradeNum] ?? `${textbook.gradeNum}年级`
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col bg-gradient-to-b from-[#2c517c] via-[#25456c] to-[#1c3454] text-white shadow-xl lg:flex">
+    <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col bg-gradient-to-b from-[#ff8b4d] via-[#f76e28] to-[#e85c15] text-white shadow-xl lg:flex">
       {/* 用户卡（点击打开账号与云端同步） */}
       <button
         onClick={() => {
@@ -72,7 +73,7 @@ export default function SideNav({ active, onNavigate, wrongCount, user, onOpenAc
           <span className="block truncate text-sm font-black leading-tight">
             {user?.nickname ?? '小冒险家'}
           </span>
-          <span className="mt-1 inline-flex items-center rounded-full bg-amber-300 px-2 py-0.5 text-[11px] font-black text-amber-900">
+          <span className="mt-1 inline-flex items-center rounded-full bg-white px-2 py-0.5 text-[11px] font-black text-orange-700">
             {gradeLabel} ▾
           </span>
         </span>
@@ -102,7 +103,7 @@ export default function SideNav({ active, onNavigate, wrongCount, user, onOpenAc
                   {wrongCount > 99 ? '99+' : wrongCount}
                 </span>
               )}
-              {isActive && <span className="absolute right-2 h-1.5 w-1.5 rounded-full bg-[#facc15]" />}
+              {isActive && <span className="absolute right-2 h-1.5 w-1.5 rounded-full bg-white" />}
             </button>
           )
         })}
