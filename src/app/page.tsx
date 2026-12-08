@@ -239,12 +239,12 @@ export default function Home() {
 
   if (!hydrated) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-amber-50 to-orange-100">
+      <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-[#f3f1e8] to-[#eee9db]">
         <div className="flex flex-col items-center gap-3">
           <motion.span animate={{ scale: [1, 1.2, 1] }} transition={{ repeat: Infinity, duration: 1.2 }} className="inline-flex">
             <IconChip tone="sky" size="xl" round>🏝️</IconChip>
           </motion.span>
-          <p className="font-black text-orange-500">童学冒险岛加载中…</p>
+          <p className="font-black text-emerald-700">童学冒险岛加载中…</p>
         </div>
       </div>
     )
@@ -380,6 +380,9 @@ export default function Home() {
                 onOpenKmap={openKmap}
                 onOpenWrongbook={openWrongbook}
                 onOpenVariant={() => openVariant({})}
+                onOpenPet={() => setView({ name: 'pet' })}
+                onOpenAchievements={() => setView({ name: 'achievements' })}
+                user={sideUser}
               />
             )}
             {view.name === 'map' && (

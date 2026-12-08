@@ -24,6 +24,17 @@ const GRADE_OPTIONS: { num: number; open: boolean }[] = [
 
 export type PubOptionKey = 'all' | 'rj' | 'rj54' | 'she' | 'bs' | 'sj' | 'wy'
 
+// 版本短标签（首页筛选药丸 / 知识地图 tab 徽标共用，Task 41 统一到此处避免重复定义）
+export const SHORT_PUB_LABEL: Record<PubOptionKey, string> = {
+  all: '全部版本',
+  rj: '人教版',
+  rj54: '统编五四',
+  she: '沪教版',
+  bs: '北师大版',
+  sj: '苏教版',
+  wy: '外研版',
+}
+
 // 一～五年级：语文统编（人教社）；数学分沪教版、人教版、北师大版、苏教版四个版本；英语另有外研版（一年级起点）
 const BASE_PUBLISHER_OPTIONS: { key: PubOptionKey; label: string }[] = [
   { key: 'all', label: '全部版本' },
