@@ -279,7 +279,7 @@ export default function Home() {
       {/* 顶部资源栏 */}
       {view.name !== 'quiz' && (
         <header className="sticky top-0 z-40 border-b-2 border-[#e5e5e5] bg-white/85 backdrop-blur">
-          <div className="mx-auto flex w-full max-w-2xl items-center justify-between gap-1 px-1.5 py-2.5 sm:px-2">
+          <div className={`mx-auto flex w-full items-center justify-between gap-1 px-3 py-2.5 sm:px-5 ${view.name === 'home' ? 'max-w-5xl lg:px-6' : 'max-w-2xl'}`}>
             <div className="flex items-center gap-1.5">
               <IconChip tone="sky" size="sm" round>🏝️</IconChip>
               <h1 className="hidden text-lg font-black tracking-tight text-[#3c3c3c] sm:block">童学冒险岛</h1>
@@ -382,6 +382,7 @@ export default function Home() {
                 onOpenVariant={() => openVariant({})}
                 onOpenPet={() => setView({ name: 'pet' })}
                 onOpenAchievements={() => setView({ name: 'achievements' })}
+                onOpenGifts={() => setView({ name: 'rewards' })}
                 user={sideUser}
               />
             )}

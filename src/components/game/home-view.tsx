@@ -16,7 +16,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { SUBJECTS, subjectsFor } from '@/lib/questions'
 import type { SubjectId } from '@/lib/questions'
-import { useGame, subjectStats, totalStars, DAILY_GOAL_SECONDS, TASK_REWARDS } from '@/lib/game'
+import { useGame, subjectStats, totalStars, DAILY_GOAL_SECONDS, TASK_REWARDS, DEFAULT_REWARDS, ACHIEVEMENTS } from '@/lib/game'
 import type { TextbookChoice } from '@/lib/game'
 import { petLevelProgress, petStageIndexOf, PET_STAGES } from '@/lib/pet'
 import { sfx } from '@/lib/sound'
@@ -34,8 +34,12 @@ interface HomeViewProps {
   onOpenVariant: () => void
   onOpenPet: () => void
   onOpenAchievements: () => void
+  onOpenGifts: () => void
   user: { avatar: string; nickname: string } | null
 }
+
+// 首页徽章预览行：取成就清单前 5 项（定义序为难度递增的早期成就，孩子看得见够得着）
+const HOME_BADGES = ACHIEVEMENTS.slice(0, 5)
 
 const THEME = {
   orange: {
@@ -266,17 +270,18 @@ function BannerRound({ emoji, label, onClick }: { emoji: string; label: string; 
       }}
       aria-label={label}
       title={label}
-      className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-lg shadow-[0_3px_10px_rgba(47,94,53,0.14)] ring-1 ring-white/70 transition-colors hover:bg-white"
+      className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-lg shadow-[0_3px_10px_rgba(36,70,110,0.16)] ring-1 ring-white/70 transition-colors hover:bg-white"
     >
       {emoji}
     </motion.button>
   )
 }
 
-export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap, onOpenWrongbook, onOpenVariant, onOpenPet, onOpenAchievements, user }: HomeViewProps) {
+export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap, onOpenWrongbook, onOpenVariant, onOpenPet, onOpenAchievements, onOpenGifts, user }: HomeViewProps) {
   const levels = useGame((s) => s.levels)
   const coins = useGame((s) => s.coins)
   const streak = useGame((s) => s.streak)
+  const achievements = useGame((s) => s.achievements)
   const todaySeconds = useGame((s) => s.todaySeconds)
   const todayReviewCorrect = useGame((s) => s.todayReviewCorrect)
   const dailyDone = useGame((s) => s.dailyDone)
@@ -336,17 +341,17 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
   }
 
   return (
-    <div className="relative mx-auto w-full max-w-3xl px-3 pb-24 pt-4 sm:px-5 sm:pt-6">
+    <div className="relative mx-auto w-full max-w-5xl px-3 pb-24 pt-4 sm:px-5 sm:pt-6 lg:px-6">
       <div className="relative z-10">
         {/* 顶部横幅（参考图同构）：问候 + 陪伴副标题 + 右上圆钮 + 宠物气泡 */}
         <motion.section
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="home-banner relative overflow-hidden rounded-[1.75rem] border border-emerald-900/[0.06] p-5 shadow-[0_14px_34px_rgba(47,94,53,0.12)] sm:p-6"
+          className="home-banner relative overflow-hidden rounded-[1.75rem] border border-sky-900/[0.07] p-5 shadow-[0_14px_34px_rgba(36,70,110,0.13)] sm:p-6"
         >
-          {/* 右上角装饰叶（参考图横幅角落的叶子） */}
-          <span aria-hidden className="pointer-events-none absolute right-2 top-2 select-none text-2xl opacity-70">🌿</span>
-          <span aria-hidden className="pointer-events-none absolute bottom-3 left-[42%] select-none text-xl opacity-50">🍃</span>
+          {/* 右上角装饰（海洋冒险主题：云朵与小帆船，与深海蓝侧栏同氛围） */}
+          <span aria-hidden className="pointer-events-none absolute right-2 top-2 select-none text-2xl opacity-80">☁️</span>
+          <span aria-hidden className="pointer-events-none absolute bottom-3 left-[42%] select-none text-xl opacity-60">⛵</span>
 
           {/* 右上圆钮：成就墙 / 分享 */}
           <div className="absolute right-4 top-4 flex gap-2 sm:right-5 sm:top-5">
@@ -357,12 +362,12 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
           <div className="flex items-start gap-3">
             <div className="min-w-0 flex-1 pt-1">
               <div className="flex items-center gap-2.5">
-                <IconChip tone="green" size="lg" round>🏝️</IconChip>
+                <IconChip tone="sky" size="lg" round>🏝️</IconChip>
                 <div className="min-w-0">
-                  <h1 className="truncate text-2xl font-black tracking-tight text-[#28402f] sm:text-3xl">
+                  <h1 className="truncate text-2xl font-black tracking-tight text-[#243b55] sm:text-3xl">
                     嗨，{user?.nickname ?? '小岛民'}
                   </h1>
-                  <p className="mt-1 truncate text-xs font-bold text-emerald-800/70 sm:text-sm">
+                  <p className="mt-1 truncate text-xs font-bold text-sky-900/60 sm:text-sm">
                     {pet ? `每一次努力，都陪 ${pet.name} 一起成长` : '每一座小岛，都藏着新惊喜'}
                   </p>
                 </div>
@@ -375,7 +380,7 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
                   <motion.div
                     animate={{ y: [0, -6, 0] }}
                     transition={{ repeat: Infinity, duration: 3.2, ease: 'easeInOut' }}
-                    className="drop-shadow-[0_10px_14px_rgba(47,94,53,0.22)]"
+                    className="drop-shadow-[0_10px_14px_rgba(36,70,110,0.24)]"
                   >
                     <PetAvatar kind={pet.kind} stage={petStageIndexOf(petProg.level)} size={92} />
                   </motion.div>
@@ -385,7 +390,7 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
                     transition={{ delay: 0.25 }}
                     className="absolute -left-32 top-3 hidden sm:block"
                   >
-                    <div className="relative rounded-2xl bg-white px-3.5 py-2 text-xs font-black text-emerald-800 shadow-[0_6px_18px_rgba(47,94,53,0.14)]">
+                    <div className="relative rounded-2xl bg-white px-3.5 py-2 text-xs font-black text-[#2c4a68] shadow-[0_6px_18px_rgba(36,70,110,0.16)]">
                       {pet.name}陪你一起学习！
                       <span className="absolute -right-1.5 top-1/2 h-3 w-3 -translate-y-1/2 rotate-45 rounded-[2px] bg-white" />
                     </div>
@@ -395,7 +400,7 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
                 <motion.span
                   animate={{ y: [0, -8, 0] }}
                   transition={{ repeat: Infinity, duration: 3.4, ease: 'easeInOut' }}
-                  className="block text-[64px] leading-none drop-shadow-[0_10px_14px_rgba(47,94,53,0.2)] sm:text-[76px]"
+                  className="block text-[64px] leading-none drop-shadow-[0_10px_14px_rgba(36,70,110,0.22)] sm:text-[76px]"
                 >
                   🏝️
                 </motion.span>
@@ -517,11 +522,87 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
           )}
         </motion.section>
 
-        {/* 学习中心（与小程序首页 hub 同构）：学情分析 / 知识地图 / 智能复习 / 举一反三 */}
+        {/* 积分商城（参考图同构：礼物屋精选三瓦片 + 金币余额 + 去礼物屋入口） */}
         <motion.section
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.11 }}
+          className="home-card mt-4 rounded-[1.75rem] p-4 sm:p-5"
+        >
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            <IconChip tone="amber" size="md">🎁</IconChip>
+            <h2 className="text-base font-black text-[#2f3e35]">积分商城</h2>
+            <span className="hidden text-[11px] font-bold text-gray-400 sm:block">攒金币，换心愿礼物</span>
+            <span className="ml-auto flex items-center gap-2">
+              <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-black text-amber-600 ring-1 ring-amber-100" title="金币可在礼物屋兑换奖励">🪙 {coins}</span>
+              <button
+                onClick={() => { sfx.click(); onOpenGifts() }}
+                className="rounded-full bg-[#2c517c] px-3.5 py-1.5 text-xs font-black text-white shadow-[0_3px_0_0_rgba(28,52,84,0.5)] transition-transform active:translate-y-[2px] active:shadow-none"
+              >
+                去礼物屋 ›
+              </button>
+            </span>
+          </div>
+          <div className="grid grid-cols-3 gap-2.5">
+            {DEFAULT_REWARDS.slice(0, 3).map((r) => (
+              <motion.button
+                key={r.id}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => { sfx.click(); onOpenGifts() }}
+                title={r.desc}
+                className="rounded-2xl bg-[#f8f7f2] px-2 py-3.5 text-center transition-colors hover:bg-[#f3f1e8]"
+              >
+                <span className="block text-3xl leading-none">{r.emoji}</span>
+                <span className="mt-1.5 block truncate text-xs font-black text-[#2f3e35]">{r.name}</span>
+                <span className="mt-0.5 block text-[11px] font-black text-amber-600">{r.cost} 金币</span>
+              </motion.button>
+            ))}
+          </div>
+        </motion.section>
+
+        {/* 我的学习徽章（参考图同构：成就预览行 + 成就墙入口） */}
+        <motion.section
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.13 }}
+          className="home-card mt-4 rounded-[1.75rem] p-4 sm:p-5"
+        >
+          <div className="mb-3 flex items-center gap-2">
+            <IconChip tone="amber" size="md">🏅</IconChip>
+            <h2 className="text-base font-black text-[#2f3e35]">我的学习徽章</h2>
+            <button
+              onClick={() => { sfx.click(); onOpenAchievements() }}
+              className="ml-auto rounded-full bg-[#2c517c] px-3.5 py-1.5 text-xs font-black text-white shadow-[0_3px_0_0_rgba(28,52,84,0.5)] transition-transform active:translate-y-[2px] active:shadow-none"
+            >
+              成就墙 ›
+            </button>
+          </div>
+          <div className="grid grid-cols-5 gap-2">
+            {HOME_BADGES.map((a) => {
+              const got = achievements.includes(a.id)
+              return (
+                <div key={a.id} className="flex flex-col items-center gap-1.5" title={`${a.name} · ${a.desc}`}>
+                  <span
+                    className={`flex h-14 w-14 items-center justify-center rounded-full text-2xl ring-2 transition-all ${
+                      got
+                        ? 'bg-gradient-to-br from-amber-300 to-amber-500 ring-amber-200/80 shadow-[0_4px_10px_rgba(217,119,6,0.28)]'
+                        : 'bg-[#f1efe7] text-gray-400 opacity-70 ring-[#e5e2d6] grayscale'
+                    }`}
+                  >
+                    {a.emoji}
+                  </span>
+                  <span className={`truncate text-center text-[11px] font-black ${got ? 'text-[#2f3e35]' : 'text-gray-400'}`}>{a.name}</span>
+                </div>
+              )
+            })}
+          </div>
+        </motion.section>
+
+        {/* 学习中心（与小程序首页 hub 同构）：学情分析 / 知识地图 / 智能复习 / 举一反三 */}
+        <motion.section
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15 }}
           className="home-card mt-4 rounded-[1.75rem] p-4 sm:p-5"
         >
           <div className="mb-3 flex items-center gap-2">
@@ -529,7 +610,7 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
             <h2 className="text-base font-black text-[#2f3e35]">学习中心</h2>
             <span className="text-[11px] font-bold text-gray-400">四个小帮手，学习更清楚</span>
           </div>
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
             {(
               [
                 { emoji: '📊', name: '学情分析', desc: '正确率与趋势', onClick: onOpenAnalytics, tone: 'bg-sky-50 text-sky-700' },
