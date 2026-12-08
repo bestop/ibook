@@ -27,13 +27,16 @@ import type { VariantEntry } from '@/components/game/variant-view'
 import { getSubject, buildLevelQuestions, buildDailyQuestions } from '@/lib/questions'
 import type { SubjectId } from '@/lib/questions'
 import { ACHIEVEMENTS, useGame, totalStars } from '@/lib/game'
-import { petStageIndexOf, petStageOf, PET_STAGES } from '@/lib/pet'
+import { petLevelProgress, petStageIndexOf, petStageOf, PET_STAGES } from '@/lib/pet'
 import type { PetEvent } from '@/lib/pet'
 import PetAvatar from '@/components/game/pet-avatar'
 import { PET_STORIES, STORY_BOOK_TITLE } from '@/lib/pet-stories'
 import { sfx, subscribeSound, getSoundSnapshot, loadSoundPref, setSoundEnabled } from '@/lib/sound'
 import UserDialog from '@/components/game/user-dialog'
 import IconChip from '@/components/game/icon-chip'
+import SideNav from '@/components/game/side-nav'
+import type { SideNavKey } from '@/components/game/side-nav'
+import SettingsView from '@/components/game/settings-view'
 import { alignCloud, cloudProfile, getCloudUISnapshot, startAutoSync, subscribeCloudUI } from '@/lib/cloud'
 import { toast } from '@/hooks/use-toast'
 
@@ -60,6 +63,8 @@ type View =
   | { name: 'analytics' }
   | { name: 'kmap' }
   | { name: 'variant'; entry: VariantEntry }
+  // 偏好设置（Task 39：顶栏既有设置项的聚合页，对应参考截图侧边栏菜单）
+  | { name: 'settings' }
 
 export default function Home() {
   const hydrated = useHydrated()
@@ -79,6 +84,7 @@ export default function Home() {
   const petEvents = useGame((s) => s.petEvents)
   const dismissPetEvent = useGame((s) => s.dismissPetEvent)
   const pet = useGame((s) => s.pet)
+  const textbook = useGame((s) => s.textbook)
   const [petEvent, setPetEvent] = useState<PetEvent | null>(null)
 
   // 宠物事件（升级/剧情解锁）逐条弹出：队列里有事件且当前无弹窗时取出第一条
@@ -117,9 +123,13 @@ export default function Home() {
   useSyncExternalStore(subscribeCloudUI, getCloudUISnapshot, () => '')
   const cloudUser = hydrated ? cloudProfile() : null
   const [userOpen, setUserOpen] = useState(false)
+  // 侧边栏用户卡数据（未登录显示通用形象）
+  const sideUser = cloudUser ? { avatar: cloudUser.avatarEmoji || '🙂', nickname: cloudUser.nickname || '小冒险家' } : null
 
   const stars = totalStars(levels)
   const wrongCount = Object.keys(wrongBook).length
+  // 侧边栏底部萌宠阶段（未领养时 null 显示爪印）
+  const petStage = pet ? petStageIndexOf(petLevelProgress(pet.exp).level) : null
 
   const selectSubject = useCallback((id: SubjectId) => {
     setSubject(id)
@@ -163,6 +173,17 @@ export default function Home() {
   const openKmap = useCallback(() => setView({ name: 'kmap' }), [])
   const openWrongbook = useCallback(() => setView({ name: 'wrongbook' }), [])
   const openVariant = useCallback((entry: VariantEntry) => setView({ name: 'variant', entry }), [])
+  // 侧边栏导航（Task 39）：举一反三需要 entry 载荷，其余直接切视图
+  const navigateSide = useCallback(
+    (key: SideNavKey) => {
+      if (key === 'variant') {
+        openVariant({})
+        return
+      }
+      setView({ name: key } as View)
+    },
+    [openVariant]
+  )
   // 知识地图「同步练习」：先切科目再进关（避免 startLevel 闭包依赖旧 subject 状态）
   const startLevelFor = useCallback((subjectId: SubjectId, unitId: string) => {
     const subjectData = getSubject(subjectId)
@@ -240,7 +261,21 @@ export default function Home() {
   ] as const
 
   return (
-    <div className="dl-paper flex min-h-screen flex-col">
+    <div className="dl-paper flex min-h-screen">
+      {/* 左侧导航栏（Task 39 参考截图布局：桌面端常驻，窄屏由底部标签栏接管；答题页保持沉浸） */}
+      {view.name !== 'quiz' && (
+        <SideNav
+          active={view.name}
+          onNavigate={navigateSide}
+          wrongCount={wrongCount}
+          user={sideUser}
+          onOpenAccount={() => setUserOpen(true)}
+          petKind={pet?.kind ?? null}
+          petStage={petStage}
+        />
+      )}
+
+      <div className={`flex min-h-screen w-full flex-1 flex-col ${view.name !== 'quiz' ? 'lg:pl-60' : ''}`}>
       {/* 顶部资源栏 */}
       {view.name !== 'quiz' && (
         <header className="sticky top-0 z-40 border-b-2 border-[#e5e5e5] bg-white/85 backdrop-blur">
@@ -380,6 +415,14 @@ export default function Home() {
             {view.name === 'achievements' && <AchievementsView />}
             {view.name === 'rewards' && <RewardShop />}
             {view.name === 'pet' && <PetView />}
+            {view.name === 'settings' && (
+              <SettingsView
+                soundOn={soundOn}
+                onToggleSound={toggleSound}
+                onOpenGuide={() => setGuideOpen(true)}
+                onOpenAccount={() => setUserOpen(true)}
+              />
+            )}
             {view.name === 'analytics' && (
               <AnalyticsView
                 onGoHome={() => setView({ name: 'home' })}
@@ -401,10 +444,10 @@ export default function Home() {
         </AnimatePresence>
       </main>
 
-      {/* 底部导航 */}
+      {/* 底部导航（窄屏；桌面端由左侧导航栏接管） */}
       {showTabBar && (
         <nav
-          className="sticky bottom-0 z-40 border-t-2 border-[#e5e5e5] bg-white/95 backdrop-blur"
+          className="sticky bottom-0 z-40 border-t-2 border-[#e5e5e5] bg-white/95 backdrop-blur lg:hidden"
           style={{ paddingBottom: 'max(0.25rem, env(safe-area-inset-bottom))' }}
         >
           <div className="mx-auto grid w-full max-w-2xl grid-cols-6">
@@ -439,6 +482,7 @@ export default function Home() {
           </div>
         </nav>
       )}
+      </div>
 
       {/* 账号与云端同步对话框（微信扫码/账号密码登录 / 资料与同步状态） */}
       <UserDialog open={userOpen} onOpenChange={setUserOpen} />
