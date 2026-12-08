@@ -7,11 +7,20 @@
 import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 import { SUBJECTS, getSubject } from '@/lib/questions'
 import type { Subject, SubjectId } from '@/lib/questions'
 import { isUnitUnlocked, useGame } from '@/lib/game'
 import { sfx } from '@/lib/sound'
 import { buildKmap, kmapRecommend, subjectsForTextbook } from '@/lib/insight'
+import { groupVersionsBySubject, pickPreferredSubject } from '@/lib/kmap-tab'
+import { SHORT_PUB_LABEL } from '@/components/game/textbook-picker'
+import type { PubOptionKey } from '@/components/game/textbook-picker'
 
 interface KmapViewProps {
   onStartLevel: (subjectId: SubjectId, unitId: string) => void
@@ -28,24 +37,26 @@ const UNIT_TONE = {
 
 export default function KmapView({ onStartLevel, onGoHome }: KmapViewProps) {
   const textbook = useGame((s) => s.textbook)
+  const setTextbook = useGame((s) => s.setTextbook)
   const kpStats = useGame((s) => s.kpStats || {})
   const levels = useGame((s) => s.levels)
+  const dayAccuracy = useGame((s) => s.dayAccuracy || {})
 
-  // 学科标签：同一学科多出版社版本按学科名去重，取第一个版本（与小程序 init 同构）
+  // 学科标签：同一学科多出版社版本按学科名归并；「全部版本」下按记忆式默认选版本
+  // （Task 41：最近在玩 dayAccuracy → 练得最多 plays → 清单默认，纯函数见 lib/kmap-tab.ts）；
+  // 选了具体版本时组内仅一项，行为与旧逻辑一致
   const subjects = useMemo(() => {
     const all = subjectsForTextbook(SUBJECTS, textbook)
-    const seen: Record<string, boolean> = {}
-    const tabs: Subject[] = []
-    for (const sub of all) {
-      if (seen[sub.name]) continue
-      seen[sub.name] = true
-      tabs.push(sub)
-    }
-    return tabs
-  }, [textbook])
+    return groupVersionsBySubject(all).map((g) => pickPreferredSubject(g.versions, dayAccuracy, levels))
+  }, [textbook, dayAccuracy, levels])
+
+  // 每个学科 tab 对应的多版本组（tab 徽标与版本切换菜单的数据源，与 subjects 同序）
+  const versionGroups = useMemo(() => groupVersionsBySubject(subjectsForTextbook(SUBJECTS, textbook)), [textbook])
 
   const [activeIndex, setActiveIndex] = useState(0)
   const active = subjects[Math.min(Math.max(0, activeIndex), subjects.length - 1)]
+  const activeGroup = versionGroups[Math.min(Math.max(0, activeIndex), versionGroups.length - 1)]
+  const canSwitchVersion = textbook.publisher === 'all' && !!activeGroup && activeGroup.versions.length > 1
 
   const data = useMemo(() => {
     if (!active) return null
@@ -136,23 +147,65 @@ export default function KmapView({ onStartLevel, onGoHome }: KmapViewProps) {
         </div>
       </div>
 
-      {/* 学科标签 */}
+      {/* 学科标签（多版本学科带版本徽标，点徽标直接弹出版本切换） */}
       {subjects.length > 1 && (
         <div className="mb-3 flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {subjects.map((s, i) => (
-            <button
-              key={s.id}
-              onClick={() => {
-                sfx.click()
-                setActiveIndex(i)
-              }}
-              className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-black transition-all ${
-                i === activeIndex ? 'bg-[#58cc02] text-white shadow-[0_2px_0_0_#58a700]' : 'bg-white text-gray-500 ring-2 ring-gray-200'
-              }`}
-            >
-              {s.emoji} {s.name}
-            </button>
-          ))}
+          {subjects.map((s, i) => {
+            const group = versionGroups[i]
+            const showBadge = textbook.publisher === 'all' && !!group && group.versions.length > 1
+            const isActive = i === activeIndex
+            return (
+              <div
+                key={s.id}
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => {
+                  if (!isActive) {
+                    sfx.click()
+                    setActiveIndex(i)
+                  }
+                }}
+                className={`flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full py-1.5 pl-3.5 pr-2 text-sm font-black transition-all ${
+                  isActive
+                    ? 'bg-[#58cc02] text-white shadow-[0_2px_0_0_#58a700]'
+                    : 'bg-white text-gray-500 ring-2 ring-gray-200'
+                }`}
+              >
+                <span className="whitespace-nowrap">{s.emoji} {s.name}</span>
+                {showBadge && (
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <button
+                        onClick={(e) => e.stopPropagation()}
+                        title={`当前版本：${SHORT_PUB_LABEL[s.publisherKey as PubOptionKey] ?? ''}，点击切换`}
+                        className={`rounded-full px-1.5 py-0.5 text-[10px] font-black transition-colors ${
+                          isActive
+                            ? 'bg-white/85 text-emerald-700 hover:bg-white'
+                            : 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100 hover:bg-emerald-100'
+                        }`}
+                      >
+                        {SHORT_PUB_LABEL[s.publisherKey as PubOptionKey] ?? '版本'} ▾
+                      </button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="center" className="w-40 rounded-2xl">
+                      {group!.versions.map((v) => (
+                        <DropdownMenuItem
+                          key={v.id}
+                          onClick={() => {
+                            sfx.click()
+                            setTextbook({ ...textbook, publisher: v.publisherKey as PubOptionKey })
+                          }}
+                        >
+                          {v.publisherKey === textbook.publisher ? '✓ ' : ''}
+                          {SHORT_PUB_LABEL[v.publisherKey as PubOptionKey] ?? v.publisher}
+                        </DropdownMenuItem>
+                      ))}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                )}
+              </div>
+            )
+          })}
         </div>
       )}
 
@@ -160,9 +213,13 @@ export default function KmapView({ onStartLevel, onGoHome }: KmapViewProps) {
       <div className="mb-3 rounded-3xl border-2 border-gray-200 bg-white p-4">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-sm font-black text-[#3c3c3c]">
+            <p className="flex flex-wrap items-center gap-1.5 text-sm font-black text-[#3c3c3c]">
               {active.grade}
               {active.name}
+              <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-black text-emerald-600 ring-1 ring-emerald-100">
+                {SHORT_PUB_LABEL[active.publisherKey as PubOptionKey] ?? active.publisher}
+              </span>
+              {canSwitchVersion && <span className="text-[10px] font-bold text-gray-400">· 点 tab 徽标可切换版本</span>}
             </p>
             <p className="mt-0.5 text-[11px] font-bold text-gray-400">
               已通关 {data.completedUnits}/{data.units.length} 单元 · 掌握 {data.masteredCount}/{data.totalTags} 个考点
