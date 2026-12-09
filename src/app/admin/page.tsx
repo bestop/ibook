@@ -655,7 +655,7 @@ function UsersTab({ onChanged, onUnauthorized }: { onChanged: () => void; onUnau
               <div className="space-y-4 text-sm">
                 <div className="grid grid-cols-2 gap-3 rounded-2xl bg-gray-50 p-3">
                   <div className="flex items-center gap-2">
-                    <span className="text-lg">{detail.profile.avatarEmoji || '🙂'}</span>
+                    <span className="text-lg">{detail.profile.avatarEmoji || '🧒'}</span>
                     <div>
                       <p className="text-xs text-gray-400">头像/昵称</p>
                       <p className="font-bold">{detail.profile.nickname || '—'}</p>

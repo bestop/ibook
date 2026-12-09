@@ -123,8 +123,8 @@ export default function Home() {
   useSyncExternalStore(subscribeCloudUI, getCloudUISnapshot, () => '')
   const cloudUser = hydrated ? cloudProfile() : null
   const [userOpen, setUserOpen] = useState(false)
-  // 侧边栏用户卡数据（未登录显示通用形象）
-  const sideUser = cloudUser ? { avatar: cloudUser.avatarEmoji || '🙂', nickname: cloudUser.nickname || '小冒险家' } : null
+  // 侧边栏用户卡数据（未设头像显示通用小朋友形象）
+  const sideUser = cloudUser ? { avatar: cloudUser.avatarEmoji || '🧒', nickname: cloudUser.nickname || '小冒险家' } : null
 
   const stars = totalStars(levels)
   const wrongCount = Object.keys(wrongBook).length
@@ -318,7 +318,7 @@ export default function Home() {
                 title="账号与云端同步"
                 className="dl-sticker shrink-0 max-w-[6rem] truncate rounded-full px-1.5 py-1 text-xs font-black text-[#3c3c3c] transition-transform active:scale-90 sm:px-2"
               >
-                {cloudUser ? `${cloudUser.avatarEmoji || '🙂'} ${cloudUser.nickname || '我的账号'}` : '🙂 登录'}
+                {cloudUser ? `${cloudUser.avatarEmoji || '🧒'} ${cloudUser.nickname || '我的账号'}` : '🧒 登录'}
               </button>
               <Dialog open={guideOpen} onOpenChange={setGuideOpen}>
                 <DialogTrigger asChild>

@@ -30,8 +30,8 @@ import {
   type CloudProfile,
 } from '@/lib/cloud'
 
-// 11 个：单行排满弹窗内容区（11×36px + 10×6px 间距 = 456px ≤ 464px），去掉重复的笑脸 😃
-const AVATARS = ['🙂', '🐱', '🐶', '🐼', '🦊', '🐸', '🐵', '🦁', '🌟', '🚀', '🏝️']
+// 11 个：单行排满弹窗内容区（11×36px + 10×6px 间距 = 456px ≤ 464px）；首位为通用小朋友形象，与侧栏默认头像一致
+const AVATARS = ['🧒', '🐱', '🐶', '🐼', '🦊', '🐸', '🐵', '🦁', '🌟', '🚀', '🏝️']
 
 function useCloudUI(): void {
   // 快照必须是稳定值（昵称|lastpush），随登录态/资料/同步时间变化触发重渲染；
@@ -188,7 +188,7 @@ export default function UserDialog({ open, onOpenChange }: { open: boolean; onOp
 
   const showLogin = !profile || switching
   // 选中态基准：点击后未保存时用本地选择，否则用已保存头像（点击立即高亮，不再“无反应”）
-  const currentEmoji = emoji || (profile?.avatarEmoji || '🙂')
+  const currentEmoji = emoji || (profile?.avatarEmoji || '🧒')
 
   const afterAuth = async (p: { nickname: string }) => {
     const r = await alignCloud()

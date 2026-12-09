@@ -67,7 +67,7 @@ export default function SideNav({ active, onNavigate, wrongCount, user, onOpenAc
         title="账号与云端同步"
       >
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-2xl">
-          {user?.avatar ?? '🙂'}
+          {user?.avatar ?? '🧒'}
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm font-black leading-tight">
