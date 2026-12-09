@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { getSubject } from '@/lib/questions'
 import type { SubjectId, Unit } from '@/lib/questions'
+import { getUnitKnowledge } from '@/lib/bank-knowledge'
 import { useGame, isUnitUnlocked, DAILY_GOAL_SECONDS, TASK_REWARDS } from '@/lib/game'
 import { sfx } from '@/lib/sound'
 
@@ -371,6 +372,8 @@ function UnitCard({ subject, unit, index, onStart }: { subject: SubjectId; unit:
   const style = UNIT_STYLES[unit.color] || UNIT_STYLES.orange
   const subjectData = getSubject(subject)
   const prevTitle = subjectData.units[index - 1]?.title
+  // 已解锁单元的知识点分组（无数据的科目/单元返回空数组不渲染）
+  const knowledge = unlocked ? getUnitKnowledge(subject, unit.id) : []
 
   return (
     <motion.div
@@ -407,6 +410,28 @@ function UnitCard({ subject, unit, index, onStart }: { subject: SubjectId; unit:
         {/* 单元主题简介（借鉴聪聪学堂知识讲解形式，与小程序同构） */}
         {unlocked && unit.intro && (
           <p className="mt-0.5 line-clamp-1 text-[11px] text-sky-600/80 sm:text-xs">{unit.intro}</p>
+        )}
+        {/* 本单元核心知识点（已解锁且有数据时展示：英语=重点词汇/语法句型/语音/故事，语文=字词语句，数学=计算方法/几何公式） */}
+        {unlocked && knowledge.length > 0 && (
+          <div className="mt-2 rounded-2xl border-2 border-white/80 bg-white/80 p-2.5">
+            <p className="text-[11px] font-black text-gray-500">📌 本单元核心知识点</p>
+            <div className="mt-1.5 space-y-1.5">
+              {knowledge.map((g) => (
+                <div key={g.label} className="flex items-start gap-1.5">
+                  <span className={`mt-0.5 shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-black leading-tight ${style.badge}`}>
+                    {g.label}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    {g.items.map((item, idx) => (
+                      <p key={idx} className="text-[11px] leading-relaxed text-gray-600 sm:text-xs">
+                        {item}
+                      </p>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         )}
         {progress?.completed && (
           <p className="mt-1 text-xs font-bold text-emerald-600">
