@@ -7,12 +7,68 @@
     <view class="tag">{{wrongCount}} 题</view>
   </view>
 
+  <!-- 错题总览：总数 / 已掌握 / 待复习（借鉴参考图「智能错题本」顶部数据） -->
+  <view wx:if="{{summary.total > 0}}" class="summary-row">
+    <view class="summary-item">
+      <view class="summary-num">{{summary.total}}</view>
+      <view class="summary-label">错题总数</view>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-item">
+      <view class="summary-num summary-green">{{summary.mastered}}</view>
+      <view class="summary-label">已掌握</view>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-item">
+      <view class="summary-num summary-pink">{{summary.review}}</view>
+      <view class="summary-label">待复习</view>
+    </view>
+  </view>
+
   <view wx:if="{{items.length === 0}}" class="card empty-tip">
     <view class="empty-emoji">🎉</view>
     <view style="margin-top: 16rpx">错题本空空如也，太棒了！</view>
   </view>
 
   <block wx:else>
+    <!-- 智能复习计划：今日/全部待复习、间隔节奏、到期学科、本周学习打卡、上次正确率 -->
+    <view class="card plan-card">
+      <view class="plan-head">
+        <view class="plan-title">🧠 智能复习计划</view>
+        <view class="plan-sub">答对即消灭，间隔复习记得更牢</view>
+      </view>
+      <view class="plan-stats">
+        <view class="plan-stat">
+          <view class="plan-num">{{plan.dueToday}}</view>
+          <view class="plan-label">今日待复习</view>
+        </view>
+        <view class="plan-divider"></view>
+        <view class="plan-stat">
+          <view class="plan-num">{{plan.total}}</view>
+          <view class="plan-label">全部待复习</view>
+        </view>
+        <view class="plan-divider"></view>
+        <view class="plan-stat">
+          <view class="plan-num">{{plan.lastAccuracy === null ? '—' : plan.lastAccuracy + '%'}}</view>
+          <view class="plan-label">上次正确率</view>
+        </view>
+      </view>
+      <view class="plan-chips">
+        <view class="plan-chip"><text class="plan-chip-num">{{plan.due1}}</text><text class="plan-chip-label">1 天后巩固</text></view>
+        <view class="plan-chip"><text class="plan-chip-num">{{plan.due3}}</text><text class="plan-chip-label">3 天后强化</text></view>
+        <view class="plan-chip"><text class="plan-chip-num">{{plan.due7}}</text><text class="plan-chip-label">7 天后复测</text></view>
+      </view>
+      <view class="plan-subjects" wx:if="{{plan.bySubject.length}}">
+        <text class="plan-subject" wx:for="{{plan.bySubject}}" wx:key="id">{{item.label}} {{item.n}} 道</text>
+      </view>
+      <view class="week-calendar">
+        <view wx:for="{{calendar}}" wx:key="label" class="cal-day {{item.active ? 'cal-on' : ''}} {{item.isToday ? 'cal-today' : ''}}">
+          <text class="cal-label">{{item.isToday ? '今' : item.label}}</text>
+          <text class="cal-mark">{{item.active ? '✓' : '·'}}</text>
+        </view>
+      </view>
+    </view>
+
     <button hover-class="none" class="btn-primary review-btn" bindtap="startReview">
       <text class="review-main">开始复习</text>
     </button>
@@ -38,8 +94,32 @@
           </view>
           <text class="wrong-count">答错 {{item.count}} 次</text>
         </view>
+        <!-- AI 错因分析 + 薄弱知识点（借鉴参考图每道错题的分析卡） -->
+        <view wx:if="{{item.aiAnalysis}}" class="wrong-ai">✨ {{item.aiAnalysis}}</view>
+        <view wx:if="{{item.tag}}" class="wrong-kp-row">
+          <text class="wrong-kp-label">🎯 薄弱知识点</text>
+          <text class="wrong-kp">{{item.tag}}</text>
+        </view>
+        <!-- 错因标记：四类选一个，学情分析「错因分布」聚合用 -->
+        <view class="cause-row">
+          <text class="cause-label">错因</text>
+          <view class="cause-chips">
+            <view
+              wx:for="{{causeOptions}}"
+              wx:for-item="c"
+              wx:key="id"
+              class="cause-chip {{item.cause === c.id ? 'cause-chip-on' : ''}}"
+              data-qid="{{item.qid}}"
+              data-cause="{{c.id}}"
+              catchtap="pickCause"
+            >{{c.name}}</view>
+          </view>
+        </view>
         <view wx:if="{{item.answerText}}" class="wrong-answer">✅ 正确答案：{{item.answerText}}</view>
         <view wx:if="{{item.explain}}" class="wrong-explain">💡 {{item.explain}}</view>
+        <view class="wrong-actions">
+          <view class="variant-link" hover-class="variant-press" data-qid="{{item.qid}}" bindtap="openVariant">🔬 举一反三</view>
+        </view>
       </view>
     </view>
   </block>

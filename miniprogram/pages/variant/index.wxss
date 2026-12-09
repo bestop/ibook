@@ -1,0 +1,351 @@
+/* 举一反三页：原题 + AI 分析 + 三题变式练习，白卡与全站一致 */
+.page {
+  padding: 24rpx 24rpx 40rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+  position: relative;
+}
+.page::before {
+  content: '🔬';
+  position: absolute;
+  top: 0;
+  right: 28rpx;
+  font-size: 48rpx;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* ===== 头卡 ===== */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-bottom: 22rpx;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.6) 3rpx, rgba(255, 255, 255, 0) 4rpx) 0 0 / 44rpx 44rpx,
+    linear-gradient(135deg, #f4f1ff, #ece5ff);
+  border-color: #d8c9ff;
+  box-shadow:
+    0 0 0 2rpx rgba(206, 130, 255, 0.12),
+    0 14rpx 30rpx rgba(93, 74, 156, 0.1);
+}
+.head-main {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  min-width: 0;
+  flex: 1;
+}
+.head-emoji {
+  font-size: 60rpx;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.head-texts {
+  flex: 1;
+  min-width: 0;
+}
+.head-name {
+  font-size: 34rpx;
+  font-weight: 900;
+  color: #2e3a52;
+}
+.head-sub {
+  margin-top: 6rpx;
+  font-size: 21rpx;
+  font-weight: 700;
+  color: #7c6fae;
+}
+.head-tag {
+  flex-shrink: 0;
+  max-width: 220rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 20rpx;
+  font-weight: 900;
+  color: #7c3aed;
+  background: #fff;
+  border: 2rpx solid #e9dcff;
+  border-radius: 999rpx;
+  padding: 8rpx 16rpx;
+}
+
+/* ===== 空态 / 错误 ===== */
+.empty-card {
+  text-align: center;
+  padding: 54rpx 32rpx 44rpx;
+}
+.empty-emoji {
+  font-size: 92rpx;
+  line-height: 1.2;
+}
+.empty-title {
+  margin-top: 14rpx;
+  font-size: 30rpx;
+  font-weight: 900;
+  color: #3d3a6e;
+}
+.empty-sub {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  font-weight: 700;
+  color: #8a87b8;
+  line-height: 1.6;
+}
+.empty-btn {
+  margin-top: 30rpx;
+}
+.error-box {
+  text-align: center;
+  padding: 40rpx 30rpx;
+}
+.error-text {
+  font-size: 26rpx;
+  font-weight: 800;
+  color: #3d3a6e;
+  line-height: 1.6;
+}
+.error-sub {
+  margin-top: 8rpx;
+  font-size: 21rpx;
+  font-weight: 700;
+  color: #8a87b8;
+}
+.retry-btn {
+  margin-top: 22rpx;
+  padding: 20rpx;
+  font-size: 25rpx;
+}
+
+/* ===== 卡片通用 ===== */
+.original-card,
+.ai-card,
+.practice-card {
+  margin-bottom: 18rpx;
+}
+.block-head {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  flex-wrap: wrap;
+}
+.block-emoji {
+  font-size: 30rpx;
+  line-height: 1;
+}
+.block-title {
+  font-size: 26rpx;
+  font-weight: 900;
+  color: #3d3a6e;
+}
+.block-tag {
+  margin-left: auto;
+  max-width: 260rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 19rpx;
+  font-weight: 800;
+  color: #7c6fae;
+  background: #f1ecff;
+  border-radius: 999rpx;
+  padding: 6rpx 14rpx;
+}
+.question {
+  margin-top: 16rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #3d3a6e;
+  line-height: 1.7;
+}
+
+/* ===== 选项 ===== */
+.option-list {
+  margin-top: 16rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+.option {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 22rpx;
+  border: 3rpx solid #e5e5e5;
+  border-radius: 22rpx;
+  background: #fff;
+  font-size: 25rpx;
+  font-weight: 700;
+  color: #3d3a6e;
+  line-height: 1.5;
+  box-shadow: 0 4rpx 0 rgba(93, 74, 156, 0.05);
+  transition: all 0.15s ease;
+}
+.option:active {
+  transform: scale(0.99);
+}
+.option-key {
+  flex: 1;
+}
+.option-correct {
+  border-color: #89e219;
+  background: #f2ffe9;
+  color: #58a700;
+  box-shadow: 0 4rpx 0 rgba(88, 204, 2, 0.15);
+}
+.option-picked {
+  border-color: #1cb0f6;
+  background: #eaf8ff;
+  color: #0c82bd;
+}
+.option-wrong {
+  border-color: #ff4b4b;
+  background: #fff0f0;
+  color: #d63131;
+}
+.answer-line {
+  margin-top: 16rpx;
+  padding: 14rpx 20rpx;
+  border-radius: 16rpx;
+  background: #f0fff9;
+  font-size: 24rpx;
+  font-weight: 800;
+  color: #0e9f6e;
+  line-height: 1.5;
+}
+.explain {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #8a87b8;
+  line-height: 1.6;
+}
+.explain-ok {
+  color: #0e9f6e;
+}
+.explain-no {
+  color: #d63131;
+}
+
+/* ===== AI 分析 ===== */
+.ai-card {
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.6) 3rpx, rgba(255, 255, 255, 0) 4rpx) 0 0 / 44rpx 44rpx,
+    linear-gradient(135deg, #f2fdff, #e8f9ff);
+  border-color: #b7e9fb;
+}
+.ai-text {
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #1e5f8a;
+  line-height: 1.7;
+}
+/* AI 学习助手对话（参考图：小狗头像 + 气泡 + 渐进提示） */
+.tutor-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+  margin-top: 14rpx;
+}
+.tutor-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  flex-shrink: 0;
+  border-radius: 999rpx;
+  background: #fff;
+  border: 2rpx solid #d3f5b5;
+  font-size: 38rpx;
+  line-height: 64rpx;
+  text-align: center;
+}
+.tutor-bubble {
+  flex: 1;
+  min-width: 0;
+  background: #fff;
+  border-radius: 8rpx 22rpx 22rpx 22rpx;
+  padding: 14rpx 18rpx;
+  box-shadow: 0 4rpx 12rpx rgba(93, 74, 156, 0.06);
+}
+.tutor-name {
+  font-size: 19rpx;
+  font-weight: 900;
+  color: #58a700;
+}
+.tutor-text {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  font-weight: 700;
+  color: #3d3a6e;
+  line-height: 1.6;
+}
+.hint-bubble {
+  margin-top: 12rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 18rpx;
+  background: #fffbeb;
+  border: 2rpx solid #ffe066;
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #92400e;
+  line-height: 1.65;
+}
+.hint-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 12rpx;
+}
+.hint-btn {
+  margin: 0;
+  padding: 12rpx 18rpx;
+  font-size: 20rpx;
+  font-weight: 800;
+  color: #1e5f8a;
+  background: #fff;
+  border: 2rpx solid #b7e9fb;
+  border-radius: 999rpx;
+  line-height: 1.3;
+}
+.hint-btn:active {
+  opacity: 0.8;
+}
+.hint-press {
+  opacity: 0.8;
+  transform: scale(0.98);
+}
+.ai-cause {
+  margin-top: 12rpx;
+  font-size: 21rpx;
+  font-weight: 800;
+  color: #d97706;
+  background: #fff1bf;
+  border-radius: 999rpx;
+  padding: 8rpx 18rpx;
+  display: inline-block;
+}
+.ai-cause-hint {
+  color: #8a87b8;
+  background: #f1f5f9;
+}
+
+/* ===== 练习卡 ===== */
+.practice-card {
+  border-color: #e8e2f8;
+}
+.submit-btn {
+  margin-top: 8rpx;
+  padding: 28rpx;
+  font-size: 30rpx;
+}
+.submit-btn.disabled {
+  opacity: 0.6;
+}
+.tip {
+  margin-top: 16rpx;
+  text-align: center;
+  font-size: 20rpx;
+  font-weight: 700;
+  color: #afafaf;
+  line-height: 1.6;
+}

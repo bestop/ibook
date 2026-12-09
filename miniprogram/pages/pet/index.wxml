@@ -105,6 +105,66 @@
       </view>
     </view>
 
+    <!-- 今日成长任务（借鉴参考图：完成学习/错题复测/变式训练） -->
+    <view class="pet-section">
+      <text class="pet-section-title">🌱 今日成长任务</text>
+      <text class="pet-section-sub">和 {{pet.name}} 一起变强</text>
+    </view>
+    <view class="card pet-task-card">
+      <view
+        wx:for="{{tasks}}"
+        wx:key="key"
+        class="pet-task"
+        hover-class="pet-task-press"
+        data-url="{{item.url}}"
+        data-tab="{{item.tab ? '1' : '0'}}"
+        bindtap="goTask"
+      >
+        <text class="pet-task-emoji">{{item.emoji}}</text>
+        <view class="pet-task-main">
+          <view class="pet-task-name">{{item.label}}</view>
+          <view class="pet-task-progress">{{item.progress}}</view>
+        </view>
+        <view class="pet-task-right">
+          <text class="pet-task-reward">+{{item.reward}}🪙</text>
+          <text class="pet-task-state {{item.done ? 'pet-task-done' : ''}}">{{item.done ? '已完成' : '去完成'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 积分商城（狗粮/玩具/狗窝；猫对应猫粮/猫窝） -->
+    <view class="pet-section">
+      <text class="pet-section-title">🛍️ 积分商城</text>
+      <text class="pet-section-sub">🪙 {{coins}}</text>
+    </view>
+    <view class="card pet-shop-card">
+      <view class="shop-row">
+        <view wx:for="{{shop}}" wx:key="id" class="shop-item">
+          <view class="shop-emoji">{{item.emoji}}</view>
+          <view class="shop-name">{{item.name}}</view>
+          <view class="shop-desc">{{item.desc}}</view>
+          <view class="shop-cost">🪙 {{item.cost}}</view>
+          <button class="shop-btn {{item.disabled ? 'shop-btn-off' : ''}}" data-id="{{item.id}}" bindtap="buyItem" hover-class="press">{{item.btnText}}</button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 我的学习徽章（三枚成长徽章 + 每日玩耍） -->
+    <view class="pet-section">
+      <text class="pet-section-title">🏅 我的学习徽章</text>
+      <text class="pet-section-sub">坚持就能点亮</text>
+    </view>
+    <view class="card pet-badge-card">
+      <view class="badge-row">
+        <view wx:for="{{badges}}" wx:key="id" class="pet-badge {{item.unlocked ? 'pet-badge-on' : ''}}">
+          <view class="pet-badge-emoji">{{item.emoji}}</view>
+          <view class="pet-badge-name">{{item.name}}</view>
+          <view class="pet-badge-progress">{{item.progress}}</view>
+        </view>
+      </view>
+      <button class="btn-primary play-btn {{playDone ? 'disabled' : ''}}" bindtap="play" hover-class="none">{{playDone ? '🎾 今日已玩耍' : '🎾 和它玩耍'}}</button>
+    </view>
+
     <!-- 经验来源提示 -->
     <view class="exp-tip">💡 {{pet.name}}的经验来自你的学习：通关 +20/30/40（按星级）· 每日挑战 +25 · 复习完成 +15 · 消灭错题 +3/题 · 签到 +10 · 玩满 20 分钟 +20</view>
 

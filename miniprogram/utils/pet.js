@@ -25,6 +25,17 @@ const FEED_DAILY_LIMIT = 3
 // 小程序端互动扩展：每日首次摸摸/首次读完一章剧情的小心情奖励（封顶 MOOD_MAX）
 const PET_TOUCH_MOOD = 5
 const PET_STORY_MOOD = 5
+// 每日玩耍一次的小心情奖励（宠物页「玩耍」按钮）
+const PET_PLAY_MOOD = 5
+// 积分商城「小窝」永久效果：每日心情衰减减少 2 点（10 → 8），不改变下限
+const PET_HOME_DECAY_REDUCTION = 2
+// 宠物积分商城（借鉴参考图「积分商城」：狗粮/玩具/狗窝；猫用对应名称，效果同构）
+// limit 为每日购买上限；home 为一次性永久道具；mood 为购买时立即增加的心情
+const PET_SHOP = {
+  food: { id: 'food', emoji: '🍖', cost: 10, mood: 15, limit: 2, name: { dog: '狗粮', cat: '猫粮' }, desc: '心情 +15' },
+  toy: { id: 'toy', emoji: '🧸', cost: 15, mood: 10, limit: 1, name: { dog: '玩具', cat: '玩具' }, desc: '心情 +10' },
+  home: { id: 'home', emoji: '🏠', cost: 30, mood: 0, limit: 0, name: { dog: '狗窝', cat: '猫窝' }, desc: '永久小窝 · 心情下降更慢' },
+}
 
 const PET_STAGES = [
   { minLevel: 1, name: '幼年期', title: '小小冒险家', desc: '刚来到冒险岛的小毛球，需要多多学习才能长大', dogEmoji: '🐶', catEmoji: '🐱' },
@@ -310,6 +321,9 @@ module.exports = {
   petDaysOf: petDaysOf,
   PET_TOUCH_MOOD: PET_TOUCH_MOOD,
   PET_STORY_MOOD: PET_STORY_MOOD,
+  PET_PLAY_MOOD: PET_PLAY_MOOD,
+  PET_HOME_DECAY_REDUCTION: PET_HOME_DECAY_REDUCTION,
+  PET_SHOP: PET_SHOP,
   moodLabel: moodLabel,
   storyUnlockLevel: storyUnlockLevel,
   petExpForLevelStars: petExpForLevelStars,

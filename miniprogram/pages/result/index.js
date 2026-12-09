@@ -18,10 +18,14 @@ Page({
     petExp: 0,
     petName: '',
     hasPet: false,
+    // 薄弱考点回顾：本局答错的考点（quiz 页传 wrongTags），引导下一步去复习
+    wrongTags: '',
+    weakNote: '',
   },
 
   onLoad(options) {
     this.subjectId = options.subjectId || ''
+    const wrongTags = decodeURIComponent(options.wrongTags || '')
     this.setData({
       mode: options.mode || 'level',
       passed: options.passed === '1',
@@ -37,6 +41,13 @@ Page({
       petExp: Number(options.petExp || 0),
       petName: decodeURIComponent(options.petName || ''),
       hasPet: !!store.getState().pet,
+      wrongTags: wrongTags,
+      // 薄弱回顾文案：闯关答错 → 已进错题本引导复习；复习模式还答错 → 还没站稳，明天再来一轮
+      weakNote: wrongTags
+        ? options.mode === 'review'
+          ? '「' + wrongTags + '」还没站稳，明天再来复习一轮吧！'
+          : '「' + wrongTags + '」已进错题本，复习答对即消灭！'
+        : '',
     })
     // 每日任务全部达成庆祝（借鉴聪聪学堂每日达标庆祝）：结算页弹出，避免答题页跳转时 toast 丢失
     if (options.allDone === '1') {

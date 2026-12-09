@@ -1,0 +1,98 @@
+<view class="page">
+  <!-- 头卡 -->
+  <view class="head card">
+    <view class="head-main">
+      <view class="head-emoji">🗺️</view>
+      <view class="head-texts">
+        <view class="head-name">知识地图</view>
+        <view class="head-sub">发现薄弱点，找到学习方向</view>
+      </view>
+    </view>
+    <view class="head-badge">✨ AI 推荐</view>
+  </view>
+
+  <!-- 学科标签 -->
+  <scroll-view wx:if="{{subjects.length > 0}}" class="subj-tabs" scroll-x enhanced show-scrollbar="{{false}}">
+    <view
+      wx:for="{{subjects}}"
+      wx:key="id"
+      class="subj-tab {{index === activeIndex ? 'subj-tab-active' : ''}}"
+      data-index="{{index}}"
+      bindtap="pickSubject"
+    >{{item.emoji}} {{item.name}}</view>
+  </scroll-view>
+
+  <!-- 加载 / 错误 / 空态 -->
+  <view wx:if="{{loading}}" class="empty-tip">🗺️ 地图绘制中…</view>
+  <view wx:elif="{{error}}" class="card error-box">
+    <view class="error-text">😵 {{error}}</view>
+    <button hover-class="none" class="btn-ghost retry-btn" bindtap="init">重试</button>
+  </view>
+  <view wx:elif="{{units.length === 0}}" class="card empty-tip">这个科目还没有知识树内容</view>
+
+  <block wx:else>
+    <!-- 学科总览：学习进度 + 当前单元（参考图「同步学习」顶部） -->
+    <view class="card sp-card">
+      <view class="sp-top">
+        <view class="sp-left">
+          <view class="sp-name">{{subject.grade}}{{subject.name}}</view>
+          <view class="sp-sub">已通关 {{completedUnits}}/{{totalUnits}} 单元 · 掌握 {{masteredCount}}/{{totalTags}} 个考点</view>
+        </view>
+        <view class="sp-pct">{{progressPct}}%</view>
+      </view>
+      <view class="sp-track" aria-role="progressbar">
+        <view class="sp-fill" style="width: {{progressPct}}%"></view>
+      </view>
+      <view class="sp-current" wx:if="{{currentUnitName}}">📍 当前学到：{{currentUnitName}}</view>
+    </view>
+
+    <!-- AI 推荐补漏 -->
+    <view wx:if="{{recommend}}" class="card ai-card">
+      <view class="ai-head">✨ AI 推荐补漏</view>
+      <view class="ai-text">优先复习 <text class="ai-strong">{{recommend.tag}}</text></view>
+      <view class="ai-sub">前置知识：{{recommend.prereq}}</view>
+      <view class="ai-sub" wx:if="{{recommend.unitName}}">来自单元：{{recommend.unitName}}</view>
+      <view class="ai-sub" wx:if="{{recommend.pct !== null}}">当前正确率 {{recommend.pct}}%，练一练就能补上</view>
+      <button hover-class="none" class="btn-primary ai-btn" bindtap="startRecommend">开始专项练习</button>
+    </view>
+
+    <!-- 单元目录：重点标在单元标题后，整单元只保留一个同步练习入口 -->
+    <view class="section-title">📚 单元目录</view>
+    <view class="tree">
+      <view wx:for="{{units}}" wx:for-index="ui" wx:key="id" class="card unit-card {{item.cardClass}}">
+        <view class="unit-head">
+          <view class="unit-index">{{item.index + 1}}</view>
+          <view class="unit-left">
+            <view class="unit-main">
+              <view class="unit-name-row">
+                <text class="unit-name">{{item.emoji}} {{item.name}}</text>
+                <text class="unit-state {{item.stateClass}}">{{item.stateLabel}}</text>
+              </view>
+              <view class="unit-title">{{item.title}}</view>
+              <view class="unit-keypoints">
+                <text class="unit-kp-label">🎯 重点</text>
+                <text
+                  wx:for="{{item.tags}}"
+                  wx:for-item="tag"
+                  wx:key="name"
+                  class="unit-kp-chip {{tag.stateClass}}"
+                >{{tag.emoji}} {{tag.name}}</text>
+                <text wx:if="{{item.tags.length === 0}}" class="kp-empty">暂无考点</text>
+              </view>
+              <view class="unit-progress-row">
+                <view class="unit-progress-track" aria-role="progressbar">
+                  <view class="unit-progress-fill" style="width: {{item.progressPct}}%"></view>
+                </view>
+                <text class="unit-progress-text">已掌握 {{item.mastered}}/{{item.total}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="unit-actions">
+          <button wx:if="{{item.locked}}" hover-class="none" class="unit-btn unit-btn-locked" data-index="{{ui}}" data-unit="{{item.id}}" bindtap="startUnit">🔒 通关上一单元解锁</button>
+          <button wx:else hover-class="none" class="btn-primary unit-btn unit-btn-primary" data-index="{{ui}}" data-unit="{{item.id}}" bindtap="startUnit">✏️ 同步练习</button>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

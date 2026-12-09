@@ -31,13 +31,15 @@
     </view>
     <view class="timer-num {{timePct <= 25 ? 'num-danger' : ''}}">⏰ {{timeLeft}}s</view>
 
-    <!-- 考点锦囊：仅第 1 题时展示本关考点，可点击收起/展开（与网页版同构） -->
-    <view wx:if="{{index === 1 && levelTags.length > 0 && tipOpen}}" class="level-tips" bindtap="toggleTip">
-      <view class="level-tips-main"><text class="level-tips-text">📚 本关考点：{{levelTags[0]}}{{levelTags[1] ? ' · ' + levelTags[1] : ''}}{{levelTags[2] ? ' · ' + levelTags[2] : ''}}{{levelTags[3] ? ' · ' + levelTags[3] : ''}}</text></view>
+    <!-- 本关学习卡：仅第 1 题时展示（单元主题 + 对应课本 + 考点/薄弱预警），可收起/展开 -->
+    <view wx:if="{{index === 1 && tipLines.length > 0 && tipOpen}}" class="level-tips" bindtap="toggleTip">
+      <view class="level-tips-main">
+        <text wx:for="{{tipLines}}" wx:key="*this" wx:for-item="line" class="level-tips-text level-tips-line">{{line}}</text>
+      </view>
       <text class="level-tips-close">收起</text>
     </view>
-    <view wx:elif="{{index === 1 && levelTags.length > 0 && !tipOpen}}" class="level-tips level-tips-collapsed" bindtap="toggleTip">
-      <view class="level-tips-main"><text class="level-tips-text">📚 本关考点已收起</text></view>
+    <view wx:elif="{{index === 1 && tipLines.length > 0 && !tipOpen}}" class="level-tips level-tips-collapsed" bindtap="toggleTip">
+      <view class="level-tips-main"><text class="level-tips-text">📚 本关学习卡已收起，点这里展开</text></view>
       <text class="level-tips-close">展开</text>
     </view>
 

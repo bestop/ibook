@@ -52,6 +52,48 @@
       <view wx:if="{{allTasksDone}}" class="task-all-done">🎉 今日任务全部达成，太棒了！</view>
     </view>
 
+    <!-- 学习中心：学情分析 / 知识地图 / 智能复习 / 举一反三（新增内容板块入口，沿用白卡 + 裸 emoji） -->
+    <view class="card hub-card">
+      <view class="hub-head">
+        <view class="hub-title">📚 学习中心</view>
+        <view class="hub-sub">四个小帮手，学习更清楚</view>
+      </view>
+      <view class="hub-grid">
+        <view class="hub-item" hover-class="hub-press" data-url="/pages/analytics/index" bindtap="goHub">
+          <text class="hub-emoji">📊</text>
+          <view class="hub-texts">
+            <view class="hub-name">学情分析</view>
+            <view class="hub-desc">正确率与趋势</view>
+          </view>
+          <text class="hub-go">›</text>
+        </view>
+        <view class="hub-item" hover-class="hub-press" data-url="/pages/kmap/index" bindtap="goHub">
+          <text class="hub-emoji">🗺️</text>
+          <view class="hub-texts">
+            <view class="hub-name">知识地图</view>
+            <view class="hub-desc">找到薄弱点</view>
+          </view>
+          <text class="hub-go">›</text>
+        </view>
+        <view class="hub-item" hover-class="hub-press" data-url="/pages/wrongbook/index" bindtap="goHub">
+          <text class="hub-emoji">🧠</text>
+          <view class="hub-texts">
+            <view class="hub-name">智能复习</view>
+            <view class="hub-desc">间隔复习计划</view>
+          </view>
+          <text class="hub-go">›</text>
+        </view>
+        <view class="hub-item" hover-class="hub-press" data-url="/pages/variant/index" bindtap="goHub">
+          <text class="hub-emoji">🔬</text>
+          <view class="hub-texts">
+            <view class="hub-name">举一反三</view>
+            <view class="hub-desc">一道错题练三题</view>
+          </view>
+          <text class="hub-go">›</text>
+        </view>
+      </view>
+    </view>
+
     <!-- 三维教材选择器：三等分一行，参考图白色药丸按钮 -->
     <view class="picker-row">
       <picker class="picker-cell" mode="selector" range="{{gradeLabels}}" value="{{gradeIndex}}" bindchange="onPickGrade">

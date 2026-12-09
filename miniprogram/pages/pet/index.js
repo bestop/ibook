@@ -48,6 +48,11 @@ Page({
     fullLevel: false,
     days: 1,
     night: false,
+    // 今日成长任务 / 积分商城 / 学习徽章（借鉴参考图「我的小狗」页内容板块）
+    tasks: [],
+    shop: [],
+    badges: [],
+    playDone: false,
     // 剧情
     bookTitle: '',
     readCount: 0,
@@ -84,6 +89,85 @@ Page({
     const mood = pet.moodLabel(p.mood)
     const fullLevel = prog.level >= pet.PET_MAX_LEVEL
     const h = new Date().getHours()
+    const today =
+      new Date().getFullYear() +
+      '-' +
+      String(new Date().getMonth() + 1).padStart(2, '0') +
+      '-' +
+      String(new Date().getDate()).padStart(2, '0')
+    const tasks = [
+      {
+        key: 'minutes',
+        emoji: '⏰',
+        label: '完成今日学习（20 分钟）',
+        done: !!(s.dailyDone && s.dailyDone.minutes),
+        progress: Math.min(20, Math.floor(s.todaySeconds / 60)) + '/20 分钟',
+        reward: store.TASK_REWARDS.minutes,
+        url: '/pages/home/index',
+        tab: true,
+      },
+      {
+        key: 'review',
+        emoji: '📕',
+        label: '复习答对 5 道错题',
+        done: !!(s.dailyDone && s.dailyDone.review),
+        progress: Math.min(5, s.todayReviewCorrect) + '/5 道',
+        reward: store.TASK_REWARDS.review,
+        url: '/pages/wrongbook/index',
+        tab: true,
+      },
+      {
+        key: 'variant',
+        emoji: '🔬',
+        label: '完成一次举一反三',
+        done: !!(s.dailyDone && s.dailyDone.variant),
+        progress: s.dailyDone && s.dailyDone.variant ? '已完成' : '去练 3 道变式题',
+        reward: store.TASK_REWARDS.variant,
+        url: '/pages/variant/index',
+        tab: false,
+      },
+    ]
+    const shopDateOk = !!(p.shop && p.shop.date === today)
+    const shop = ['food', 'toy', 'home'].map(function (id) {
+      const item = pet.PET_SHOP[id]
+      const owned = id === 'home' && !!p.home
+      const count = shopDateOk ? p.shop[id] || 0 : 0
+      const soldOut = item.limit > 0 && count >= item.limit
+      const affordable = s.coins >= item.cost
+      let btnText = owned ? '已备好' : soldOut ? '今日已买' : affordable ? '兑换' : '金币不足'
+      return {
+        id: id,
+        emoji: item.emoji,
+        name: item.name[p.kind] || item.name.dog,
+        cost: item.cost,
+        desc: item.desc,
+        btnText: btnText,
+        disabled: owned || soldOut || !affordable,
+      }
+    })
+    const badges = [
+      {
+        id: 'sign3',
+        emoji: '📅',
+        name: '坚持学习',
+        unlocked: s.achievements.indexOf('sign3') >= 0,
+        progress: Math.min(s.streak, 3) + '/3 天',
+      },
+      {
+        id: 'correct100',
+        emoji: '✏️',
+        name: '独立答题',
+        unlocked: s.achievements.indexOf('correct100') >= 0,
+        progress: Math.min(s.totalCorrect, 100) + '/100 题',
+      },
+      {
+        id: 'clear10',
+        emoji: '🎯',
+        name: '错题达人',
+        unlocked: s.achievements.indexOf('clear10') >= 0,
+        progress: Math.min(s.clearedTotal, 10) + '/10 道',
+      },
+    ]
     const stories = pet.PET_STORIES[p.kind].map(function (ch) {
       const unlockLv = pet.storyUnlockLevel(ch.index)
       return {
@@ -111,6 +195,10 @@ Page({
       fullLevel: fullLevel,
       days: pet.petDaysOf(p.adoptedAt),
       night: h >= 18 || h < 6,
+      tasks: tasks,
+      shop: shop,
+      badges: badges,
+      playDone: p.playDate === today,
       bookTitle: pet.STORY_BOOK_TITLE[p.kind],
       readCount: p.storyRead.length,
       storyTotal: pet.PET_STORIES[p.kind].length,
@@ -258,6 +346,39 @@ Page({
     if (r.ok) {
       sfx.coin()
       this._poke(FOOD_WORDS[this.data.pet.kind])
+    }
+    this.refresh()
+  },
+
+  // 今日成长任务跳转：tab 页用 redirectTo，其余 navigateTo
+  goTask(e) {
+    const url = e.currentTarget.dataset.url
+    const tab = e.currentTarget.dataset.tab
+    if (!url) return
+    sfx.click()
+    if (tab === '1' || tab === true) wx.redirectTo({ url: url })
+    else wx.navigateTo({ url: url })
+  },
+
+  // 积分商城购买：food/toy 每日限购，home 一次性永久道具
+  buyItem(e) {
+    const id = e.currentTarget.dataset.id
+    const r = store.buyPetItem(id)
+    wx.showToast({ title: r.msg, icon: 'none' })
+    if (r.ok) {
+      sfx.coin()
+      this._poke(r.msg)
+    }
+    this.refresh()
+  },
+
+  // 每日玩耍一次：心情 +5，触发粒子互动
+  play() {
+    const r = store.playWithPet()
+    wx.showToast({ title: r.msg, icon: 'none' })
+    if (r.ok) {
+      sfx.combo()
+      this._poke(r.msg, true)
     }
     this.refresh()
   },

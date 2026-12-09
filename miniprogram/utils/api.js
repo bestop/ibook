@@ -110,14 +110,41 @@ function getCachedManifest() {
   return null
 }
 
-// 拉取单科题库：优先使用 manifest.version 命中本地缓存
-function getBank(subjectId, manifestVersion) {
+// 把 manifest 里同 id 科目单元的元数据（name/title/emoji/intro/lessons/color）
+// 按 id 合并进 bank.units——云端 /api/mp/bank 只返回 id+questions，
+// 知识地图/举一反三需要关卡具体标题（如「万物有灵」），来源在 /api/mp/manifest。
+// manifest 缺失或科目失配时原样返回（页面仍有「单元」兕底）。
+function mergeBankMeta(bank, subjectId) {
+  if (!bank || !Array.isArray(bank.units)) return bank
+  const manifest = getCachedManifest()
+  const subject = manifest && Array.isArray(manifest.subjects)
+    ? manifest.subjects.find(function (s) { return s && s.id === subjectId })
+    : null
+  if (!subject || !Array.isArray(subject.units)) return bank
+  const metaMap = {}
+  subject.units.forEach(function (u) { if (u && u.id) metaMap[u.id] = u })
+  bank.units.forEach(function (u, i) {
+    const m = u && u.id ? metaMap[u.id] : null
+    if (!m) return
+    const merged = {}
+    ;['name', 'title', 'emoji', 'intro', 'color', 'lessons'].forEach(function (k) {
+      if (m[k] !== undefined) merged[k] = m[k]
+    })
+    bank.units[i] = Object.assign({}, u, merged)
+  })
+  return bank
+}
+
+// 拉取单科题库：优先用「该科目的内容版本号」命中本地缓存。
+// versionKey 来自 manifest 该科目的 version 字段（与 bank 接口返回的同源同值）；
+// 传入 falsy（旧 manifest 无该字段）时不做版本比对，每次重新拉取（安全降级，与历史行为一致）
+function getBank(subjectId, versionKey) {
   const key = BANK_KEY_PREFIX + subjectId
   return new Promise((resolve, reject) => {
     try {
       const cached = wx.getStorageSync(key)
-      if (cached && cached.version && cached.version === manifestVersion && cached.units) {
-        resolve(cached)
+      if (cached && cached.version && cached.version === versionKey && cached.units) {
+        resolve(mergeBankMeta(cached, subjectId))
         return
       }
     } catch (e) {}
@@ -146,6 +173,7 @@ function getBank(subjectId, manifestVersion) {
             /* 重试仍失败：放弃本次缓存，仅当前会话不走离线缓存，不影响功能 */
           }
         }
+        mergeBankMeta(bank, subjectId)
         resolve(bank)
       })
       .catch(reject)
@@ -227,6 +255,7 @@ module.exports = {
   BASE: BASE,
   getManifest: getManifest,
   getCachedManifest: getCachedManifest,
+  mergeBankMeta: mergeBankMeta,
   getBank: getBank,
   exchangeLoginCode: exchangeLoginCode,
   ensureCloudSession: ensureCloudSession,

@@ -14,13 +14,19 @@ const DEFAULT_REWARDS = [
 ]
 
 const DAILY_GOAL_SECONDS = 20 * 60
-const TASK_REWARDS = { level: 20, minutes: 30, review: 10 }
+const TASK_REWARDS = { level: 20, minutes: 30, review: 10, variant: 10 }
 const STORAGE_KEY = 'study-game-v3-mp'
 // 每日学习时长历史封顶（本周报告用，借鉴聪聪学堂 WeeklyReportCard；28 天足够任意日历周回溯）
 const DAY_STATS_LIMIT = 28
+// 每日答题正确率历史封顶（近四周趋势用，与 dayStats 同 28 天窗口）
+const DAY_ACCURACY_LIMIT = 28
+// 考点统计封顶（每个考点约 60B，300 个约 18KB，防长期运行无界增长）
+const KP_STATS_LIMIT = 300
 // 错题本容量保护：全部进度存在单键 storage（单键上限 1MB），题目快照体积大，
 // 无限增长终会写爆导致 save 静默失败丢进度；超限按插入序淘汰最旧（book/snap 同步淘汰）
 const WRONGBOOK_LIMIT = 300
+// 消灭错题小额金币奖励（复习答对出库时）：宠物食物 10 金币的梯度内，不冲击经济平衡
+const WRONG_CLEAR_COINS = 2
 // 签到日期列表封顶：逻辑只用得到今昨两天与 streak 计数，封顶仅作存储卫生防膨胀
 const SIGN_DATES_LIMIT = 400
 
@@ -45,7 +51,7 @@ function defaultState() {
     todaySeconds: 0,
     todayDate: todayStr(),
     todayReviewCorrect: 0,
-    dailyDone: { level: false, minutes: false, review: false },
+    dailyDone: { level: false, minutes: false, review: false, variant: false },
     totalCorrect: 0,
     totalWrong: 0,
     clearedTotal: 0,
@@ -55,6 +61,8 @@ function defaultState() {
     petEvents: [], // 升级/剧情解锁事件队列（结算页/宠物页弹窗消费）
     petJustEvolved: null, // 跨成长阶段瞬态标记（宠物页播进化光效用，不随云档恢复）
     dayStats: {}, // 'YYYY-MM-DD' -> 当日学习秒数（本周报告柱状图，借鉴聪聪学堂 WeeklyReportCard）
+    dayAccuracy: {}, // 'YYYY-MM-DD' -> { c, w, s: { subjectId: { c, w } } }（学情分析：近四周正确率/学科正确率）
+    kpStats: {}, // 考点 -> { c, w, s: subjectId, u: unitId }（知识地图/薄弱点，封顶 300 考点）
   }
 }
 
@@ -114,24 +122,31 @@ function ensureToday() {
   const s = load()
   const t = todayStr()
   if (s.todayDate === t) {
-    if (ensurePetFeedDay(s, t)) save()
+    let changed = ensurePetFeedDay(s, t)
+    if (ensurePetShopDay(s, t)) changed = true
+    if (changed) save()
     return
   }
   const keepStreak = s.signInDates.indexOf(todayStr(-1)) >= 0 ? s.streak : 0
   s.todayDate = t
   s.todaySeconds = 0
   s.todayReviewCorrect = 0
-  s.dailyDone = { level: false, minutes: false, review: false }
+  s.dailyDone = { level: false, minutes: false, review: false, variant: false }
   s.streak = keepStreak
   pruneDayStats(s)
+  pruneDayAccuracy(s)
   // 宠物：跨天结算心情轻度衰减（保底不惩罚）。lastActiveDate 晚于今天（设备时钟回拨/云档时区异常）
   // 时天数为负，不衰减——只在确实过去了整天时扣，避免「未来日期」被当成隔天惩罚
   if (s.pet) {
     const days = daysBetween(s.pet.lastActiveDate, t)
-    if (days > 0) s.pet.mood = Math.max(pet.MOOD_MIN, s.pet.mood - days * pet.MOOD_DECAY_PER_DAY)
+    if (days > 0) {
+      const decay = Math.max(0, pet.MOOD_DECAY_PER_DAY - (s.pet.home ? pet.PET_HOME_DECAY_REDUCTION : 0))
+      s.pet.mood = Math.max(pet.MOOD_MIN, s.pet.mood - days * decay)
+    }
     s.pet.lastActiveDate = t
   }
   ensurePetFeedDay(s, t)
+  ensurePetShopDay(s, t)
   save()
 }
 
@@ -142,6 +157,41 @@ function ensurePetFeedDay(s, t) {
   s.pet.feedCount = 0
   s.pet.feedDate = t
   return true
+}
+
+// 宠物积分商城每日限购归零：与 ensurePetFeedDay 同理，独立于 todayDate 判定（云档恢复后 shop.date 可能落后）
+function ensurePetShopDay(s, t) {
+  if (!s.pet) return false
+  if (s.pet.shop && s.pet.shop.date === t) return false
+  s.pet.shop = { date: t, food: 0, toy: 0 }
+  return true
+}
+
+// 每日答题正确率历史封顶：按日期键从新到旧保留最近 28 天（与 dayStats 同窗口，近四周趋势够用）
+function pruneDayAccuracy(s) {
+  if (!s.dayAccuracy || typeof s.dayAccuracy !== 'object') {
+    s.dayAccuracy = {}
+    return
+  }
+  const keys = Object.keys(s.dayAccuracy).sort().reverse()
+  if (keys.length <= DAY_ACCURACY_LIMIT) return
+  keys.slice(DAY_ACCURACY_LIMIT).forEach(function (k) { delete s.dayAccuracy[k] })
+}
+
+// 考点统计封顶：超过 300 个考点时按作答次数从少到多淘汰（低频旧考点让位给新考点）
+function pruneKpStats(s) {
+  if (!s.kpStats || typeof s.kpStats !== 'object') {
+    s.kpStats = {}
+    return
+  }
+  const keys = Object.keys(s.kpStats)
+  if (keys.length <= KP_STATS_LIMIT) return
+  keys.sort(function (a, b) {
+    const ka = s.kpStats[a] || {}
+    const kb = s.kpStats[b] || {}
+    return ((ka.c || 0) + (ka.w || 0)) - ((kb.c || 0) + (kb.w || 0))
+  })
+  keys.slice(0, keys.length - KP_STATS_LIMIT).forEach(function (k) { delete s.kpStats[k] })
 }
 
 // 每日时长历史封顶：按日期键从新到旧保留最近 28 天（防长期运行无界增长）
@@ -321,6 +371,8 @@ function finishLevel(levelKey, stars) {
 function recordAnswer(question, correct, isReview) {
   ensureToday()
   const s = load()
+  // 学情分析数据源：逐题累计每日/学科/考点正确率（与错题本、金币经济独立，仅用于展示）
+  recordLearnStats(s, question, correct)
   if (correct) {
     s.totalCorrect += 1
     // SRS 间隔调度（借鉴聪聪学堂 srs.ts，与网页版同构）：非复习模式答对错题本中的题
@@ -383,6 +435,7 @@ function removeWrong(qid) {
   delete s.wrongBook[qid]
   delete s.wrongSnaps[qid]
   s.clearedTotal += 1
+  s.coins += WRONG_CLEAR_COINS // 消灭错题 +2 金币（达成 clear10 徽章的同步激励）
   save()
   grantPetExp(pet.PET_EXP.reviewCleared) // 消灭错题宠物经验
   return refreshAchievements()
@@ -394,6 +447,108 @@ function grantCombo(combo) {
   s.achievements.push('combo5')
   save()
   return { emoji: '🔥', name: '连击达人' }
+}
+
+// 学情分析数据源：按日 / 按学科 / 按考点累计作答次数（只增不删，随封顶策略控体积）
+function recordLearnStats(s, question, correct) {
+  const t = s.todayDate || todayStr()
+  const day = s.dayAccuracy[t] || { c: 0, w: 0, s: {} }
+  if (correct) day.c += 1
+  else day.w += 1
+  const sid = question && question.subjectId ? question.subjectId : ''
+  if (sid) {
+    const sub = day.s[sid] || { c: 0, w: 0 }
+    if (correct) sub.c += 1
+    else sub.w += 1
+    day.s[sid] = sub
+  }
+  s.dayAccuracy[t] = day
+  const tag = question && question.tag
+  if (tag) {
+    const kp = s.kpStats[tag] || { c: 0, w: 0, s: sid, u: (question && question.unitId) || '' }
+    if (correct) kp.c += 1
+    else kp.w += 1
+    if (sid) kp.s = sid
+    if (question && question.unitId) kp.u = question.unitId
+    s.kpStats[tag] = kp
+  }
+  pruneKpStats(s)
+}
+
+// 举一反三等「只练不计错」的场景：只进学情统计，不写错题本、不动 SRS 盒位
+function recordPracticeAnswer(question, correct) {
+  ensureToday()
+  const s = load()
+  recordLearnStats(s, question, correct)
+  save()
+}
+
+// 完成一次举一反三：每日任务 variant 首次达成 +10 金币；每答对 1 题另得 5 金币（最多 3 题）
+function finishVariant(correctCount) {
+  ensureToday()
+  const s = load()
+  const n = Math.max(0, Math.min(3, Number(correctCount) || 0))
+  let coins = n * 5
+  let taskDone = false
+  if (!s.dailyDone.variant) {
+    s.dailyDone.variant = true
+    coins += TASK_REWARDS.variant
+    taskDone = true
+  }
+  if (coins > 0) {
+    s.coins += coins
+    save()
+    grantPetExp(10) // 完成变式训练宠物经验
+  }
+  const newly = refreshAchievements()
+  return { coins: coins, taskDone: taskDone, newly: newly }
+}
+
+// 错因标记：给当前错题本中的题打 calc/read/concept/other 四类标签（学情分析聚合用）
+const WRONG_CAUSES = ['calc', 'read', 'concept', 'other']
+function markWrongCause(qid, cause) {
+  const s = load()
+  const snap = s.wrongSnaps[qid]
+  if (!snap || WRONG_CAUSES.indexOf(cause) < 0) return false
+  snap.cause = cause
+  save()
+  return true
+}
+
+// 每日玩耍一次：心情 +5（不涨经验，不影响成长曲线）
+function playWithPet() {
+  ensureToday()
+  const s = load()
+  if (!s.pet) return { ok: false, msg: '还没有领养宠物' }
+  const t = todayStr()
+  if (s.pet.playDate === t) return { ok: false, msg: '今天已经玩过啦，明天再来～' }
+  s.pet.playDate = t
+  s.pet.mood = Math.min(pet.MOOD_MAX, s.pet.mood + pet.PET_PLAY_MOOD)
+  save()
+  return { ok: true, msg: s.pet.name + ' 玩得开心极了，心情 +' + pet.PET_PLAY_MOOD }
+}
+
+// 宠物积分商城：food/toy 每日限购，home 一次性永久道具（心情衰减 -2/天）
+function buyPetItem(itemId) {
+  ensureToday()
+  const s = load()
+  if (!s.pet) return { ok: false, msg: '还没有领养宠物' }
+  const item = pet.PET_SHOP[itemId]
+  if (!item) return { ok: false, msg: '商品不存在' }
+  const t = todayStr()
+  if (!s.pet.shop || s.pet.shop.date !== t) s.pet.shop = { date: t, food: 0, toy: 0 }
+  if (itemId === 'home' && s.pet.home) return { ok: false, msg: '小窝已经备好啦' }
+  if (item.limit && (s.pet.shop[itemId] || 0) >= item.limit) {
+    return { ok: false, msg: '今天已经买过啦，明天再来～' }
+  }
+  if (s.coins < item.cost) return { ok: false, msg: '金币不够哦（需要 ' + item.cost + ' 枚）' }
+  s.coins -= item.cost
+  if (item.mood > 0) s.pet.mood = Math.min(pet.MOOD_MAX, s.pet.mood + item.mood)
+  if (itemId === 'home') s.pet.home = true
+  else s.pet.shop[itemId] = (s.pet.shop[itemId] || 0) + 1
+  save()
+  const label = item.name[s.pet.kind] || item.name.dog
+  return { ok: true, msg: s.pet.name + ' 收到了' + label + '！' + (item.mood > 0 ? '心情 +' + item.mood : '小窝已备好') }
 }
 
 function redeemReward(rewardId) {
@@ -470,6 +625,9 @@ function adoptPet(kind, name) {
     feedDate: todayStr(),
     feedCount: 0,
     touchDate: '', // 最后一次获得摸摸奖励的日期（'' 表示今日还没摸过）
+    shop: { date: todayStr(), food: 0, toy: 0 }, // 积分商城每日限购计数
+    home: false, // 是否已购永久小窝（心情衰减减 2/天）
+    playDate: '', // 最后一次玩耍日期（每日一次）
     adoptedAt: Date.now(),
     storyRead: [],
   }
@@ -613,6 +771,7 @@ function replaceState(dirty) {
         count: restoreInt(sn.count, 1, 99),
         box: box === 2 || box === 3 ? box : 1,
         nextReviewAt: restoreDate(sn.nextReviewAt, today),
+        cause: WRONG_CAUSES.indexOf(sn.cause) >= 0 ? sn.cause : '',
       }
     })
 
@@ -642,6 +801,41 @@ function replaceState(dirty) {
     .slice(-DAY_STATS_LIMIT)
     .forEach(function (k) { next.dayStats[k] = restoreInt(ds[k], 0) })
 
+  // 每日答题正确率：键必须合法日期、保尾 28 天；逐日 c/w 与分学科 c/w 全部钳非负整数
+  const da = restoreObj(st.dayAccuracy)
+  Object.keys(da)
+    .filter(function (k) { return RESTORE_DATE_RE.test(k) })
+    .sort()
+    .slice(-DAY_ACCURACY_LIMIT)
+    .forEach(function (k) {
+      const d = restoreObj(da[k])
+      const day = { c: restoreInt(d.c, 0, 1000000), w: restoreInt(d.w, 0, 1000000), s: {} }
+      const subs = restoreObj(d.s)
+      Object.keys(subs)
+        .slice(0, 12)
+        .forEach(function (sid) {
+          if (typeof sid !== 'string' || sid.length > 16) return
+          const sub = restoreObj(subs[sid])
+          day.s[sid] = { c: restoreInt(sub.c, 0, 1000000), w: restoreInt(sub.w, 0, 1000000) }
+        })
+      next.dayAccuracy[k] = day
+    })
+
+  // 考点统计：键长 ≤16、封顶 300；c/w 钳非负，subjectId/unitId 字符串化
+  const kps = restoreObj(st.kpStats)
+  Object.keys(kps)
+    .filter(function (k) { return typeof k === 'string' && k.length > 0 && k.length <= 16 })
+    .slice(0, KP_STATS_LIMIT)
+    .forEach(function (k) {
+      const kp = restoreObj(kps[k])
+      next.kpStats[k] = {
+        c: restoreInt(kp.c, 0, 1000000),
+        w: restoreInt(kp.w, 0, 1000000),
+        s: restoreStr(kp.s, '', 16),
+        u: restoreStr(kp.u, '', 16),
+      }
+    })
+
   // 成就：字符串且 ≤32 位，去重封顶（满星关补授等重算交给 refreshAchievements）
   const achSeen = {}
   restoreArr(st.achievements).forEach(function (a) {
@@ -661,7 +855,7 @@ function replaceState(dirty) {
 
   // 每日任务严格布尔化（数字/字符串一律 false）
   const dd = restoreObj(st.dailyDone)
-  next.dailyDone = { level: dd.level === true, minutes: dd.minutes === true, review: dd.review === true }
+  next.dailyDone = { level: dd.level === true, minutes: dd.minutes === true, review: dd.review === true, variant: dd.variant === true }
 
   // 兑换记录 / 自定义奖励：结构消毒 + 容量封顶，无 id 条目丢弃
   next.redeemLog = restoreArr(st.redeemLog)
@@ -715,6 +909,16 @@ function replaceState(dirty) {
       feedDate: restoreDate(petRaw.feedDate, today),
       feedCount: restoreInt(petRaw.feedCount, 0, 99),
       touchDate: restoreDate(petRaw.touchDate, ''),
+      shop: (function () {
+        const sh = restoreObj(petRaw.shop)
+        return {
+          date: restoreDate(sh.date, today),
+          food: restoreInt(sh.food, 0, 9),
+          toy: restoreInt(sh.toy, 0, 9),
+        }
+      })(),
+      home: petRaw.home === true,
+      playDate: restoreDate(petRaw.playDate, ''),
       adoptedAt: restoreInt(petRaw.adoptedAt, Date.now(), 4102444800000),
       storyRead: restoreArr(petRaw.storyRead)
         .filter(function (x) { return typeof x === 'string' })
@@ -790,7 +994,14 @@ module.exports = {
   addTodaySeconds: addTodaySeconds,
   finishLevel: finishLevel,
   recordAnswer: recordAnswer,
+  recordPracticeAnswer: recordPracticeAnswer,
+  finishVariant: finishVariant,
+  markWrongCause: markWrongCause,
+  playWithPet: playWithPet,
+  buyPetItem: buyPetItem,
+  WRONG_CAUSES: WRONG_CAUSES,
   removeWrong: removeWrong,
+  WRONG_CLEAR_COINS: WRONG_CLEAR_COINS,
   grantCombo: grantCombo,
   redeemReward: redeemReward,
   markRedeemFulfilled: markRedeemFulfilled,

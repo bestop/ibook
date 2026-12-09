@@ -26,7 +26,7 @@
         <text class="daily-emoji">🎡</text>
         <view>
           <view class="daily-name">每日挑战</view>
-          <view class="daily-sub">已解锁单元随机 10 题，巩固复习</view>
+          <view class="daily-sub">智能抽题 10 道，主攻你的薄弱考点</view>
         </view>
       </view>
       <button hover-class="none" class="btn-primary daily-btn {{dailyOpen ? '' : 'disabled'}}" catchtap="startDaily">开玩</button>

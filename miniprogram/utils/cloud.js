@@ -173,10 +173,33 @@ function alignOnLaunch() {
 
 // 应用云端档（启动对齐判定云端较新时拉取应用）：消毒合并 → 跨天归一化 → 成就重算；
 // applying 哨兵保证恢复期间的 store 变更不回环上传
+// 说明：网页端 canonical 档不含小程序新增的学情/商城字段（dayAccuracy/kpStats/pet.home 等），
+// 云端缺失时保留本机数据，避免一次网页端同步把小程序侧的学情记录与已购狗窝清空
 function applyCloudPayload(payload) {
   applying = true
   try {
-    return store.replaceState(payload && payload.state ? payload.state : {})
+    const st = payload && payload.state && typeof payload.state === 'object' ? payload.state : {}
+    const local = store.getState()
+    if (local.dayAccuracy && Object.keys(local.dayAccuracy).length > 0 && (!st.dayAccuracy || Object.keys(st.dayAccuracy).length === 0)) {
+      st.dayAccuracy = local.dayAccuracy
+    }
+    if (local.kpStats && Object.keys(local.kpStats).length > 0 && (!st.kpStats || Object.keys(st.kpStats).length === 0)) {
+      st.kpStats = local.kpStats
+    }
+    if (st.pet && local.pet) {
+      if (st.pet.home === undefined) st.pet.home = local.pet.home
+      if (!st.pet.shop) st.pet.shop = local.pet.shop
+      if (st.pet.playDate === undefined) st.pet.playDate = local.pet.playDate
+    }
+    // 错因标记也是小程序扩展字段：云端快照缺 cause 时沿用本机标记
+    if (st.wrongSnaps && local.wrongSnaps) {
+      Object.keys(local.wrongSnaps).forEach(function (qid) {
+        if (st.wrongSnaps[qid] && !st.wrongSnaps[qid].cause && local.wrongSnaps[qid].cause) {
+          st.wrongSnaps[qid].cause = local.wrongSnaps[qid].cause
+        }
+      })
+    }
+    return store.replaceState(st)
   } finally {
     applying = false
   }

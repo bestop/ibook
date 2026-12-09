@@ -118,6 +118,14 @@ Page({
     wx.redirectTo({ url: e.currentTarget.dataset.url })
   },
 
+  // 学习中心入口：错题本是 tab 页用 redirectTo 保持栈深一致，其余新页面 navigateTo
+  goHub(e) {
+    sfx.click()
+    const url = e.currentTarget.dataset.url
+    if (url.indexOf('/pages/wrongbook/index') >= 0) wx.redirectTo({ url: url })
+    else wx.navigateTo({ url: url })
+  },
+
   onPickGrade(e) {
     sfx.click()
     this.data.gradeIndex = Number(e.detail.value)

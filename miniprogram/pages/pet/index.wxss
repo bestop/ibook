@@ -347,6 +347,184 @@
 .story-locked .story-status { color: #9ca3af; }
 .story-new-badge { background: #8b5cf6; color: #fff; font-size: 18rpx; font-weight: 900; border-radius: 999rpx; padding: 5rpx 14rpx; }
 
+/* ---------- 今日成长任务 / 积分商城 / 学习徽章（参考图「我的小狗」内容板块） ---------- */
+.pet-section {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12rpx;
+  margin: 28rpx 6rpx 12rpx;
+}
+.pet-section-title {
+  font-size: 30rpx;
+  font-weight: 900;
+  color: #1f2937;
+}
+.pet-section-sub {
+  font-size: 20rpx;
+  font-weight: 800;
+  color: #9ca3af;
+}
+.pet-task-card {
+  padding: 8rpx 24rpx;
+}
+.pet-task {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 18rpx 0;
+  border-bottom: 2rpx solid #f4f6fa;
+}
+.pet-task:last-child {
+  border-bottom: none;
+}
+.pet-task-press {
+  transform: scale(0.99);
+  opacity: 0.9;
+}
+.pet-task-emoji {
+  font-size: 38rpx;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.pet-task-main {
+  flex: 1;
+  min-width: 0;
+}
+.pet-task-name {
+  font-size: 25rpx;
+  font-weight: 800;
+  color: #374151;
+  line-height: 1.4;
+}
+.pet-task-progress {
+  margin-top: 4rpx;
+  font-size: 19rpx;
+  font-weight: 700;
+  color: #9ca3af;
+}
+.pet-task-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4rpx;
+  flex-shrink: 0;
+}
+.pet-task-reward {
+  font-size: 20rpx;
+  font-weight: 900;
+  color: #d97706;
+  white-space: nowrap;
+}
+.pet-task-state {
+  font-size: 18rpx;
+  font-weight: 800;
+  color: #1cb0f6;
+  white-space: nowrap;
+}
+.pet-task-done {
+  color: #10b981;
+}
+.pet-shop-card {
+  padding: 20rpx;
+}
+.shop-row {
+  display: flex;
+  gap: 12rpx;
+}
+.shop-item {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  padding: 18rpx 10rpx;
+  border-radius: 24rpx;
+  background: #fffbeb;
+  border: 2rpx solid #fde68a;
+}
+.shop-emoji {
+  font-size: 48rpx;
+  line-height: 1;
+}
+.shop-name {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  font-weight: 900;
+  color: #92400e;
+}
+.shop-desc {
+  margin-top: 4rpx;
+  font-size: 17rpx;
+  font-weight: 700;
+  color: #b45309;
+  line-height: 1.4;
+  min-height: 48rpx;
+}
+.shop-cost {
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  font-weight: 900;
+  color: #d97706;
+}
+.shop-btn {
+  margin-top: 10rpx;
+  padding: 10rpx 0;
+  font-size: 20rpx;
+  font-weight: 900;
+  color: #fff;
+  background: #f59e0b;
+  border-radius: 999rpx;
+  box-shadow: 0 4rpx 0 rgba(217, 119, 6, 0.45);
+  line-height: 1.3;
+}
+.shop-btn-off {
+  opacity: 0.45;
+  box-shadow: none;
+}
+.pet-badge-card {
+  padding: 22rpx;
+}
+.badge-row {
+  display: flex;
+  gap: 12rpx;
+}
+.pet-badge {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  padding: 16rpx 8rpx;
+  border-radius: 22rpx;
+  background: #f9fafb;
+  border: 2rpx solid #f3f4f6;
+}
+.pet-badge-on {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+.pet-badge-emoji {
+  font-size: 42rpx;
+  line-height: 1;
+}
+.pet-badge-on .pet-badge-emoji {
+  filter: drop-shadow(0 4rpx 6rpx rgba(16, 185, 129, 0.25));
+}
+.pet-badge-name {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  font-weight: 900;
+  color: #374151;
+}
+.pet-badge-progress {
+  margin-top: 4rpx;
+  font-size: 18rpx;
+  font-weight: 700;
+  color: #9ca3af;
+}
+.play-btn {
+  margin-top: 18rpx;
+  padding: 22rpx;
+  font-size: 26rpx;
+}
+
 /* ---------- 阅读器 ---------- */
 .reader-mask {
   position: fixed;

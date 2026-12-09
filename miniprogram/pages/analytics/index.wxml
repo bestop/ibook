@@ -1,0 +1,115 @@
+<view class="page">
+  <!-- 头卡：标题 + AI 学习助手徽标 -->
+  <view class="head card">
+    <view class="head-main">
+      <view class="head-emoji">📊</view>
+      <view class="head-texts">
+        <view class="head-name">学情分析</view>
+        <view class="head-sub">根据你的答题记录生成，越练越准</view>
+      </view>
+    </view>
+    <view class="head-badge">✨ AI 学习助手</view>
+  </view>
+
+  <!-- 空态：还没有任何作答 -->
+  <view wx:if="{{empty}}" class="card empty-card">
+    <view class="empty-emoji">🌱</view>
+    <view class="empty-title">还没有答题记录</view>
+    <view class="empty-sub">先去闯一关，正确率、趋势和薄弱点就会出现在这里</view>
+    <button hover-class="none" class="btn-primary empty-btn" bindtap="goHome">开始闯关</button>
+  </view>
+
+  <block wx:else>
+    <!-- 两个核心指标 -->
+    <view class="kpi-row">
+      <view class="kpi card">
+        <view class="kpi-num">{{accuracyText}}<text class="kpi-unit">%</text></view>
+        <view class="kpi-label">独立答题正确率</view>
+        <view class="kpi-note">累计 {{totalAnswers}} 道题</view>
+      </view>
+      <view class="kpi card">
+        <view class="kpi-num">{{weekPct}}<text class="kpi-unit">%</text></view>
+        <view class="kpi-label">本周学习进度</view>
+        <view class="kpi-note">本周 {{weekMinutes}} 分钟 · {{streak > 0 ? '连续学习 ' + streak + ' 天' : '今天来一局'}}</view>
+      </view>
+    </view>
+
+    <!-- 近四周正确率 -->
+    <view class="section-title">📈 近四周正确率</view>
+    <view class="card trend-card">
+      <view class="trend-bars">
+        <view wx:for="{{trend}}" wx:key="label" class="trend-col">
+          <view class="trend-val {{item.pct === null ? 'trend-val-empty' : ''}}">{{item.pct === null ? '—' : item.pct + '%'}}</view>
+          <view class="trend-track">
+            <view class="trend-bar {{item.isCurrent ? 'trend-bar-now' : ''}} {{item.pct === null ? 'trend-bar-empty' : ''}}" style="height: {{item.height}}%"></view>
+          </view>
+          <view class="trend-label {{item.isCurrent ? 'trend-label-now' : ''}}">{{item.label}}</view>
+        </view>
+      </view>
+      <view class="trend-hint">{{trendHint}}</view>
+    </view>
+
+    <!-- 各学科进度 -->
+    <view class="section-title">📚 各学科进度</view>
+    <view class="card">
+      <view wx:for="{{subjects}}" wx:key="id" class="subj-row">
+        <view class="subj-top">
+          <text class="subj-name">{{item.emoji}} {{item.name}}</text>
+          <text class="subj-pct">{{item.pct}}%</text>
+        </view>
+        <view class="subj-track" aria-role="progressbar">
+          <view class="subj-fill" style="width: {{item.pct}}%"></view>
+        </view>
+        <view class="subj-sub">已通过 {{item.completed}}/{{item.total}} 关</view>
+      </view>
+      <view wx:if="{{subjects.length === 0}}" class="empty-tip">暂无科目数据，先去首页选一个岛吧</view>
+    </view>
+
+    <!-- 错因分布 -->
+    <view class="section-title">🧩 错因分布</view>
+    <view class="card">
+      <block wx:if="{{causes.length > 0}}">
+        <view class="cause-bar">
+          <view wx:for="{{causes}}" wx:key="id" class="cause-seg" style="width: {{item.pct}}%; background: {{item.color}};"></view>
+        </view>
+        <view class="cause-list">
+          <view wx:for="{{causes}}" wx:key="id" class="cause-row">
+            <text class="cause-dot" style="background: {{item.color}};"></text>
+            <text class="cause-name">{{item.name}}</text>
+            <text class="cause-count">{{item.n}} 道</text>
+            <text class="cause-pct">{{item.pct}}%</text>
+          </view>
+        </view>
+        <view class="cause-tip">错因来自错题本的标记，标记越多分析越准</view>
+      </block>
+      <view wx:else class="cause-empty">
+        <view class="cause-empty-title">还没有标记错因</view>
+        <view class="cause-empty-sub">去错题本给错题选一个错因，这里就能看出问题啦</view>
+        <button hover-class="none" class="btn-ghost cause-btn" bindtap="goWrongbook">去标记错因</button>
+      </view>
+    </view>
+
+    <!-- 薄弱知识点 TOP3 -->
+    <view class="section-title">🎯 薄弱知识点 TOP3</view>
+    <view class="card">
+      <view wx:for="{{weakPoints}}" wx:key="tag" class="weak-row">
+        <view class="weak-rank">{{index + 1}}</view>
+        <view class="weak-main">
+          <view class="weak-name">{{item.tag}}</view>
+          <view class="weak-sub">{{item.subjectLabel ? item.subjectLabel + ' · ' : ''}}{{item.pct === null ? '错题 ' + item.total + ' 道' : '答对 ' + item.c + '/' + item.total + ' 道'}}</view>
+        </view>
+        <view class="weak-pct {{item.bad ? 'weak-pct-bad' : ''}}">{{item.pct === null ? '—' : item.pct + '%'}}</view>
+      </view>
+      <view wx:if="{{weakPoints.length === 0}}" class="empty-tip">暂无薄弱知识点，继续保持！</view>
+      <view class="weak-foot" wx:if="{{weakPoints.length > 0}}" bindtap="openKmap">🗺️ 去知识地图看完整掌握情况 ›</view>
+    </view>
+
+    <!-- AI 学习建议 -->
+    <view class="section-title">✨ AI 学习建议</view>
+    <view class="card advice-card">
+      <view class="advice-text">{{advice.text}}</view>
+      <view class="advice-sub">{{advice.sub}}</view>
+      <button hover-class="none" class="btn-primary advice-btn" bindtap="startTraining">{{advice.cta}}</button>
+    </view>
+  </block>
+</view>

@@ -72,6 +72,9 @@ Page({
       daily: '每日挑战',
       review: '错题复习',
     }
+    this.timePerQuestion = TIME_PER_QUESTION // 低年级放宽到 60s（boot 内按年级覆盖）
+    this.unitMeta = null // 本单元元数据（intro/lessons，来自 manifest 合并后的 bank）
+    this.wrongTags = [] // 本局答错的考点（结算页薄弱回顾用）
     this.setData({ mode: this.mode, subjectName: this.subjectName, title: this.titles[this.mode] || '闯关' })
     this.boot()
   },
@@ -90,11 +93,15 @@ Page({
       this.setData({ loadError: '内容加载失败，请返回首页重新进入' })
       return
     }
+    const subject = manifest.subjects.find(function (s) { return s.id === that.subjectId })
+    // 一、二年级识字量小读题慢，每题放宽到 60 秒；三年级起保持 40 秒
+    if (subject && Number(subject.gradeNum) <= 2) this.timePerQuestion = 60
+    // 科目级题库版本号：命中缓存用（manifest 无 version 字段时退回全库 version，旧行为）
+    const bankVersion = (subject && subject.version) || manifest.version
     api
-      .getBank(this.subjectId, manifest.version)
+      .getBank(this.subjectId, bankVersion)
       .then(function (bank) {
         if (that.mode === 'daily') {
-          const subject = manifest.subjects.find(function (s) { return s.id === that.subjectId })
           // 防御：manifest 刷新后旧 subjectId 可能失配，直接取 units 会 TypeError 白屏
           if (!subject) {
             that.setData({ loadError: '科目信息已更新，请返回首页重新进入' })
@@ -103,15 +110,55 @@ Page({
           const unlockedIds = subject.units
             .filter(function (u, i) { return store.isUnitUnlocked(subject, i) })
             .map(function (u) { return u.id })
-          that.items = quiz.buildDailyQuestions(bank, unlockedIds)
+          that.items = quiz.buildDailyQuestions(bank, unlockedIds, store.getState().kpStats)
         } else {
-          that.items = quiz.buildLevelQuestions(bank, that.unitId)
+          // 重玩已通关的关卡：组卷切换为「薄弱考点优先」，薄弱点自动排到最前面回炉
+          const progress = store.getState().levels[that.subjectId + ':' + that.unitId]
+          const replay = !!(progress && progress.completed)
+          const unit = bank.units.find(function (u) { return u.id === that.unitId })
+          that.unitMeta = unit || null
+          that.items = quiz.buildLevelQuestions(bank, that.unitId, store.getState().kpStats, replay)
         }
         that.start()
       })
       .catch(function (err) {
         that.setData({ loadError: err.message || '题库加载失败' })
       })
+  },
+
+  // 课本锚点文案：把题目和课堂接上——语文说「课文」、数学说「知识点」、英语说「单元学什么」
+  lessonsLabel() {
+    const name = this.subjectName || ''
+    if (name.indexOf('语文') >= 0) return '对应课文'
+    if (name.indexOf('数学') >= 0) return '本关知识点'
+    if (name.indexOf('英语') >= 0) return '本单元学什么'
+    return '对应课本'
+  },
+
+  // 开考「本关学习卡」（借鉴聪聪学堂知识讲解卡）：
+  //   level：单元主题简介 + 对应课本课文/知识点 + 薄弱考点预警（kpStats 真实数据）
+  //   daily/review：仅考点行；薄弱考点前加 ⚠️，告诉孩子这关重点盯哪里
+  buildTipLines(tags) {
+    const kp = store.getState().kpStats || {}
+    function markWeak(tag) {
+      const k = kp[tag]
+      if (!k) return tag
+      const total = (Number(k.c) || 0) + (Number(k.w) || 0)
+      if (total <= 0) return tag
+      return Math.round(((Number(k.c) || 0) * 100) / total) < 80 ? '⚠️' + tag : tag
+    }
+    const lines = []
+    if (this.mode === 'level' && this.unitMeta) {
+      const intro = (this.unitMeta.intro || '').trim()
+      if (intro) lines.push('📘 ' + intro)
+      const lessons = this.unitMeta.lessons || []
+      if (lessons.length) lines.push('📖 ' + this.lessonsLabel() + '：' + lessons.slice(0, 4).join(' · '))
+    }
+    if (tags.length) {
+      const head = this.mode === 'daily' ? '🎯 本卷考点：' : this.mode === 'review' ? '🎯 复习考点：' : '🎯 本关考点：'
+      lines.push(head + tags.map(markWeak).join(' · '))
+    }
+    return lines
   },
 
   start() {
@@ -124,7 +171,14 @@ Page({
     this.items.forEach(function (it) {
       if (it.tag && tags.indexOf(it.tag) < 0) tags.push(it.tag)
     })
-    this.setData({ ready: true, total: this.items.length, levelTags: tags.slice(0, 4), tipOpen: true })
+    const levelTags = tags.slice(0, 4)
+    this.setData({
+      ready: true,
+      total: this.items.length,
+      levelTags: levelTags,
+      tipLines: this.buildTipLines(levelTags),
+      tipOpen: true,
+    })
     this.armExitGuard()
     this.showQuestion(0)
   },
@@ -199,7 +253,7 @@ Page({
       answered: false,
       picked: -1,
       isCorrect: false,
-      timeLeft: TIME_PER_QUESTION,
+      timeLeft: this.timePerQuestion,
       timePct: 100,
       shake: false,
       feedbackTitle: '',
@@ -248,7 +302,7 @@ Page({
         that.setData({ timeLeft: 0, timePct: 0 })
         that.timeout()
       } else {
-        that.setData({ timeLeft: left, timePct: Math.round((left / TIME_PER_QUESTION) * 100) })
+        that.setData({ timeLeft: left, timePct: Math.round((left / that.timePerQuestion) * 100) })
         if (left <= 7) sfx.tick() // 最后 7 秒滴答提示（与网页版一致）
       }
     }, 1000)
@@ -296,13 +350,21 @@ Page({
     if (this.data.ready && !this.data.answered && !this.timer) this.startTimer()
   },
 
+  // 本局答错考点去重记录（结算页薄弱回顾用；超时同样算答错）
+  trackWrongTag() {
+    const tag = this.data.question && this.data.question.tag
+    if (tag && this.wrongTags.indexOf(tag) < 0) this.wrongTags.push(tag)
+  },
+
   pick(e) {
     if (this.data.answered) return
     const picked = Number(e.currentTarget.dataset.idx)
     this.stopTimer()
     const correct = picked === this.data.question.answer
     const combo = correct ? this.data.combo + 1 : 0
-    const coins = correct ? store.coinForAnswer(combo) : 0
+    // 金币展示口径：闯关模式答对过程奖励只作过程展示（关卡结算另有 coinForLevel 入账）；
+    // 复习模式答对不入账金币，只展示真实入账的「消灭错题 +2」，避免展示与「我的」页余额对不上
+    const coins = correct && this.mode !== 'review' ? store.coinForAnswer(combo) : 0
     // 复习模式不扣命（借鉴聪聪学堂「错题复习不扣爱心且奖励经验值」）：
     // 复习是巩固不是惩罚，让孩子完整刷完复习题；普通关/每日挑战保持 3 命规则不变
     const lives = correct || this.mode === 'review' ? this.data.lives : this.data.lives - 1
@@ -315,10 +377,13 @@ Page({
       if (granted) comboAchievement = granted
     }
     let clearedNewly = []
+    let clearCoins = 0
     if (this.mode === 'review' && correct) {
       // 消灭错题：返回本次新解锁成就（如 clear10 错题克星），与连击成就一样当场提示，
-      // 否则只能等到下次打开「我的」页才看得到
+      // 否则只能等到下次打开「我的」页才看得到；消灭同时 +2 金币（store.WRONG_CLEAR_COINS），
+      // 计入本次反馈的 coinsEarned 一起展示
       clearedNewly = store.removeWrong(this.data.question.id) || []
+      clearCoins = store.WRONG_CLEAR_COINS || 0
     }
 
     this.setData({
@@ -326,7 +391,7 @@ Page({
       picked: picked,
       isCorrect: correct,
       combo: combo,
-      coinsEarned: this.data.coinsEarned + coins,
+      coinsEarned: this.data.coinsEarned + coins + clearCoins,
       lives: lives,
       wrongCount: wrongCount,
       correctCount: correct ? this.data.correctCount + 1 : this.data.correctCount,
@@ -336,7 +401,10 @@ Page({
       petCheerText: this.petCheerFor(correct),
       petFace: cheers.petFace(store.getState().pet && store.getState().pet.kind),
     })
-    if (!correct) this.playShake()
+    if (!correct) {
+      this.playShake()
+      this.trackWrongTag()
+    }
     if (correct && (combo === 3 || combo === 5 || combo === 10)) this.showComboMilestone(combo)
     // 音效：连击 3 次以上用连击音，答对用正确音，答错用错误音（与网页版一致）
     if (correct) {
@@ -377,6 +445,7 @@ Page({
       petCheerText: this.petCheerFor(false),
       petFace: cheers.petFace(store.getState().pet && store.getState().pet.kind),
     })
+    this.trackWrongTag()
     this.playShake()
     sfx.wrong()
   },
@@ -479,6 +548,8 @@ Page({
         encodeURIComponent(this.data.subjectName) +
         '&unit=' +
         encodeURIComponent((this.data.question && this.data.question.tag) || this.titles[this.mode] || '') +
+        '&wrongTags=' +
+        encodeURIComponent(this.wrongTags.slice(0, 3).join('、')) +
         '&newly=' +
         encodeURIComponent(newly.map(function (a) { return a.name }).join('、')) +
         '&allDone=' +

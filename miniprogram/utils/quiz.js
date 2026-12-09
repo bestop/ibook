@@ -87,24 +87,108 @@ function prepare(q, subjectId, unitId) {
   })
 }
 
-// 普通关卡：从该单元题池随机抽 10 题
-function buildLevelQuestions(bank, unitId) {
+// 考点风险分档（薄弱感知组卷的基础，kpStats 来自 store 真实答题记录）：
+//   0 = 薄弱（有作答且正确率 < 80%，答过的错题优先回炉）
+//   1 = 未练（没有作答记录，探新）
+//   2 = 已稳（正确率 ≥ 80%，让熟练考点保持存在感但不占大头）
+function riskOf(q, kpStats) {
+  const k = q && q.tag && kpStats ? kpStats[q.tag] : null
+  if (!k) return 1
+  const c = Number(k.c) || 0
+  const w = Number(k.w) || 0
+  const total = c + w
+  if (total <= 0) return 1
+  return Math.round((c * 100) / total) < 80 ? 0 : 2
+}
+
+// 薄弱考点优先排序：先整体打散，再按风险分档稳定归并——
+// 同档内保持随机（每次重玩侧重不同），档间保证薄弱题在前。
+// 重玩同一关时，上次答错的考点会自动排到最前面回炉，把「重玩」变成「薄弱专项」
+function weakFirstOrder(pool, kpStats) {
+  const buckets = [[], [], []]
+  shuffle(pool).forEach(function (q) {
+    buckets[riskOf(q, kpStats)].push(q)
+  })
+  return buckets[0].concat(buckets[1]).concat(buckets[2])
+}
+
+// 加权抽样（不放回）：weightOf 给每题按风险赋权后复制进候选池，打散后按序去重取 N 题。
+// 不用轮盘算法：复制数组法无浮点累计误差，权重全相等时退化为均匀随机（与旧逻辑等价）
+function weightedSample(pool, weightOf, n) {
+  const expanded = []
+  pool.forEach(function (it) {
+    const w = Math.max(1, Math.min(4, weightOf(it) || 1))
+    for (let i = 0; i < w; i++) expanded.push(it)
+  })
+  shuffle(expanded)
+  const picked = []
+  const used = {}
+  for (let i = 0; i < expanded.length && picked.length < n; i++) {
+    const key = expanded[i].q ? expanded[i].q.id : expanded[i].id
+    if (used[key]) continue
+    used[key] = true
+    picked.push(expanded[i])
+  }
+  return picked
+}
+
+// 每日挑战抽题权重：薄弱考点 ×3 / 未练 ×2 / 已稳 ×1——
+// 每天 10 题自动打在最需要练的知识点上，而不是纯随机撒网
+function dailyWeightOf(q, kpStats) {
+  const r = riskOf(q, kpStats)
+  return r === 0 ? 3 : r === 1 ? 2 : 1
+}
+
+// 普通关卡：从该单元题池抽 10 题。
+// 题池超过 10 题（扩题后每单元 20 题）时按题型分层抽样：judge 额按池内占比四舍五入
+// （扩题口径每单元 14 choice + 6 judge → 每卷恒 7 choice + 3 judge）；纯随机抽会让
+// 判断题在 0~6 道间波动（约 31% 的卷子判断题不足 3 道），偏离扩题设计节奏。
+// 抽样后整体再洗一次，choice/judge 交错出现；题池 ≤ 10 题（旧版小单元）保持原序全出。
+// 重玩（completed 后再来）叠加薄弱考点优先排序，kpStats 来自本机真实答题记录——
+// 同一关每次重玩侧重不同；排序只换顺序不换题，不破坏题型配比
+function buildLevelQuestions(bank, unitId, kpStats, replay) {
   const unit = bank.units.find(function (u) { return u.id === unitId })
   const pool = unit ? unit.questions : []
-  const picked = pool.length <= QUESTIONS_PER_LEVEL ? pool : shuffle(pool).slice(0, QUESTIONS_PER_LEVEL)
+  let picked
+  if (pool.length <= QUESTIONS_PER_LEVEL) {
+    picked = pool.slice()
+  } else {
+    const judges = pool.filter(function (q) { return q.type === 'judge' })
+    const choices = pool.filter(function (q) { return q.type !== 'judge' })
+    const nJudge = Math.min(judges.length, Math.max(0, Math.round((QUESTIONS_PER_LEVEL * judges.length) / pool.length)))
+    picked = shuffle(choices).slice(0, QUESTIONS_PER_LEVEL - nJudge).concat(shuffle(judges).slice(0, nJudge))
+    picked = shuffle(picked)
+  }
+  if (replay && kpStats && picked.length > 1) {
+    picked = weakFirstOrder(picked, kpStats)
+  }
   return picked.map(function (q) { return prepare(q, bank.subjectId, unitId) })
 }
 
-// 每日挑战：从已解锁单元的题池随机抽 10 题（不足则全科兜底）
-function buildDailyQuestions(bank, unlockedUnitIds) {
+// 每日挑战：从已解锁单元的题池加权抽 10 题（薄弱考点优先，不足则全科兜底）
+// unitId 必须回填真实单元 id（题库题目对象不带单元字段，需按单元建反查表）：
+// 错题快照与考点统计的 unitId 都从这里来——举一反三「同单元同考点优先」、
+// 学情页薄弱考点溯源、错题本跳转变式题都消费它；
+// 此前误用题目 id 冒充单元 id，每日挑战答的错进错题本后三档选题全部失真。
+// 与网页端 cloud.ts questionIndex 的「题目 id → 单元 id」反查同构
+function buildDailyQuestions(bank, unlockedUnitIds, kpStats) {
+  const stats = kpStats && typeof kpStats === 'object' ? kpStats : {}
+  const unitOfQid = {}
+  bank.units.forEach(function (u) {
+    ;(u.questions || []).forEach(function (q) { unitOfQid[q.id] = u.id })
+  })
   let pool = bank.units
     .filter(function (u) { return unlockedUnitIds.indexOf(u.id) >= 0 })
     .reduce(function (arr, u) { return arr.concat(u.questions) }, [])
   if (pool.length < QUESTIONS_PER_LEVEL) {
     pool = bank.units.reduce(function (arr, u) { return arr.concat(u.questions) }, [])
   }
-  return shuffle(pool).slice(0, QUESTIONS_PER_LEVEL).map(function (q) {
-    return prepare(q, bank.subjectId, q.id) // unitId 用题目 id 兜底（每日挑战不记星级）
+  const withUnit = pool.map(function (q) { return { q: q, unitId: unitOfQid[q.id] || q.id } })
+  const picked = withUnit.length <= QUESTIONS_PER_LEVEL
+    ? shuffle(withUnit).slice(0, QUESTIONS_PER_LEVEL)
+    : weightedSample(withUnit, function (it) { return dailyWeightOf(it.q, stats) }, QUESTIONS_PER_LEVEL)
+  return picked.map(function (it) {
+    return prepare(it.q, bank.subjectId, it.unitId) // 真实单元 id（反查表缺失时退回题目 id 兜底）
   })
 }
 
@@ -149,6 +233,11 @@ module.exports = {
   srsIsDue: srsIsDue,
   srsPromote: srsPromote,
   srsSortList: srsSortList,
+  prepare: prepare,
+  riskOf: riskOf,
+  weakFirstOrder: weakFirstOrder,
+  weightedSample: weightedSample,
+  dailyWeightOf: dailyWeightOf,
   buildLevelQuestions: buildLevelQuestions,
   buildDailyQuestions: buildDailyQuestions,
   buildReviewQuestions: buildReviewQuestions,

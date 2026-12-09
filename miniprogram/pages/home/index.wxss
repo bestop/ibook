@@ -350,6 +350,80 @@
   color: #a5a1cc;
 }
 
+/* ===== 学习中心：2×2 内容入口（学情分析/知识地图/智能复习/举一反三） ===== */
+.hub-card {
+  margin-bottom: 20rpx;
+  padding: 24rpx 24rpx 22rpx;
+}
+.hub-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12rpx;
+  margin-bottom: 18rpx;
+}
+.hub-title {
+  font-size: 30rpx;
+  font-weight: 900;
+  color: #3d3a6e;
+  white-space: nowrap;
+}
+.hub-sub {
+  font-size: 20rpx;
+  font-weight: 700;
+  color: #afafaf;
+  white-space: nowrap;
+}
+.hub-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+.hub-item {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  width: calc((100% - 14rpx) / 2);
+  box-sizing: border-box;
+  padding: 22rpx 20rpx;
+  border-radius: 24rpx;
+  background: #f8fbff;
+  border: 2rpx solid #eef4fb;
+  transition: transform 0.15s ease;
+}
+/* 文字列撑满中部，右侧箭头填白：图标左+文字中+›右，消除卡片右侧空白 */
+.hub-texts {
+  flex: 1;
+  min-width: 0;
+}
+.hub-go {
+  flex-shrink: 0;
+  font-size: 30rpx;
+  font-weight: 900;
+  color: #c8c5e8;
+  line-height: 1;
+}
+.hub-press {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
+.hub-emoji {
+  flex-shrink: 0;
+  font-size: 44rpx;
+  line-height: 1;
+}
+.hub-name {
+  font-size: 25rpx;
+  font-weight: 900;
+  color: #3d3a6e;
+}
+.hub-desc {
+  margin-top: 4rpx;
+  font-size: 19rpx;
+  font-weight: 700;
+  color: #8a87b8;
+}
+
 .tabbar-space {
   height: 180rpx; /* 底部通栏导航条：图标+文字行高 + safe-area */
 }

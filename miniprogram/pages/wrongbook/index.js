@@ -6,13 +6,19 @@
 // 旧档快照无 SRS 字段时视作「盒 1 + 立即到期」，排序退化与历史行为一致（向后兼容）
 const store = require('../../utils/store')
 const quiz = require('../../utils/quiz')
+const insight = require('../../utils/insight')
+const week = require('../../utils/week')
 const sfx = require('../../utils/sfx')
 
 Page({
   data: {
-    items: [], // { qid, q, count, subjectId, subjectLabel, answerText, explain, tag, due, dueLabel }
+    items: [], // { qid, q, count, subjectId, subjectLabel, answerText, explain, tag, due, dueLabel, cause }
     wrongCount: 0,
     weakTags: [], // 薄弱考点 Top3：{ tag, n }（聚合错题 tag 频次，与网页版同构）
+    plan: { dueToday: 0, total: 0, due1: 0, due3: 0, due7: 0, bySubject: [], lastAccuracy: null },
+    summary: { total: 0, mastered: 0, review: 0 }, // 错题总览：总数 / 已掌握 / 待复习
+    calendar: [], // 本周学习打卡（Mon-Sun，来自 dayStats）
+    causeOptions: insight.CAUSE_OPTIONS,
   },
 
   onShow() {
@@ -48,6 +54,17 @@ Page({
           answerText: snap && snap.options && snap.options[snap.answer] != null ? snap.options[snap.answer] : '',
           explain: snap ? snap.explain || '' : '',
           tag: snap ? snap.tag || '' : '',
+          cause: snap ? snap.cause || '' : '',
+          // AI 错因分析：按已标记错因 + 考点生成一句可解释的建议（本地规则）
+          aiAnalysis: (function () {
+            const causeText = {
+              calc: '计算时进位、退位或符号出了错',
+              read: '题目条件没有读清',
+              concept: '概念理解有偏差',
+              other: '这个知识点还不够熟练',
+            }[snap && snap.cause] || '这个知识点还需要再巩固'
+            return 'AI 错因分析：' + causeText + (snap && snap.tag ? '，建议重点复习「' + snap.tag + '」。' : '。')
+          })(),
           // 间隔状态徽标：到期题「今日该练」，未到期显示下次复习日（MM-DD）
           due: due,
           dueLabel: due ? '🔁 今日该练' : '🌙 ' + nextAt.slice(5) + ' 该练',
@@ -76,15 +93,51 @@ Page({
       .map(function (tag) { return { tag: tag, n: tagMap[tag] } })
       .sort(function (a, b) { return b.n - a.n })
       .slice(0, 3)
+    // 错题总览：当前错题 + 累计消灭 = 错题总数；已掌握 = 累计消灭
+    const summary = {
+      total: Object.keys(s.wrongBook).length + (s.clearedTotal || 0),
+      mastered: s.clearedTotal || 0,
+      review: Object.keys(s.wrongBook).length,
+    }
+    // 智能复习计划：今日待复习/全部待复习/1·3·7 天后各多少题 + 到期题按学科分组 + 上次正确率
+    const plan = insight.reviewPlan(s.wrongSnaps, today, nameMap)
+    plan.lastAccuracy = insight.lastAccuracy(s.dayAccuracy, today)
+    // 本周学习打卡（不是签到格）：当天学习满 1 分钟即视为打卡
+    const report = week.weekReport(s.dayStats, today)
+    const calendar = report.days.map(function (d) {
+      return { label: d.label, isToday: d.isToday, active: d.minutes > 0 }
+    })
     this.setData({
       items: items,
       wrongCount: items.length,
       weakTags: weakTags,
+      plan: plan,
+      summary: summary,
+      calendar: calendar,
     })
   },
 
   startReview() {
     sfx.click()
     wx.navigateTo({ url: '/pages/quiz/index?mode=review' })
+  },
+
+  // 标记错因：四类里点一个，写入快照（学情分析「错因分布」聚合用）
+  pickCause(e) {
+    const qid = e.currentTarget.dataset.qid
+    const cause = e.currentTarget.dataset.cause
+    if (!store.markWrongCause(qid, cause)) return
+    sfx.click()
+    const label = insight.causeLabel(cause)
+    wx.showToast({ title: '已标记：' + label, icon: 'none' })
+    this.refresh()
+  },
+
+  // 举一反三：带上错题 qid，进入变式训练
+  openVariant(e) {
+    const qid = e.currentTarget.dataset.qid
+    if (!qid) return
+    sfx.click()
+    wx.navigateTo({ url: '/pages/variant/index?qid=' + encodeURIComponent(qid) })
   },
 })

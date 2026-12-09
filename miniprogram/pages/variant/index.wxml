@@ -1,0 +1,116 @@
+<view class="page">
+  <!-- 头卡 -->
+  <view class="head card">
+    <view class="head-main">
+      <view class="head-emoji">🔬</view>
+      <view class="head-texts">
+        <view class="head-name">举一反三</view>
+        <view class="head-sub">从一道错题出发，练透一个知识点</view>
+      </view>
+    </view>
+    <view wx:if="{{tag}}" class="head-tag">{{tag}}</view>
+  </view>
+
+  <!-- 空态 -->
+  <view wx:if="{{empty}}" class="card empty-card">
+    <view class="empty-emoji">🎉</view>
+    <view class="empty-title">{{emptyText || '错题本还是空的'}}</view>
+    <view class="empty-sub">先去闯关收集错题，再来做变式训练吧</view>
+    <button hover-class="none" class="btn-primary empty-btn" bindtap="goHome">去闯关</button>
+  </view>
+
+  <block wx:else>
+    <view wx:if="{{loading}}" class="empty-tip">🔬 题目准备中…</view>
+    <view wx:elif="{{loadError && !snap}}" class="card error-box">
+      <view class="error-text">😵 {{loadError}}</view>
+      <button hover-class="none" class="btn-ghost retry-btn" bindtap="retry">重试</button>
+    </view>
+
+    <block wx:else>
+      <!-- 原题 -->
+      <view class="card original-card">
+        <view class="block-head">
+          <text class="block-emoji">📕</text>
+          <text class="block-title">{{fromWrong ? '原题 · 我的错题' : '原题 · 知识点练习'}}</text>
+          <text class="block-tag">{{subjectLabel}}</text>
+        </view>
+        <view class="question">{{snap.q}}</view>
+        <view class="option-list">
+          <view wx:for="{{snap.options}}" wx:key="*this" class="option {{index === snap.answer ? 'option-correct' : ''}}">
+            <text class="option-key">{{item}}</text>
+          </view>
+        </view>
+        <view class="answer-line">✅ 正确答案：{{answerText}}</view>
+        <view class="explain" wx:if="{{snap.explain}}">💡 {{snap.explain}}</view>
+      </view>
+
+      <!-- AI 学习助手：逐步提示 + 换一种方法讲 + 我再想想（借鉴参考图） -->
+      <view class="card ai-card">
+        <view class="block-head">
+          <text class="block-emoji">✨</text>
+          <text class="block-title">AI 学习助手</text>
+          <text class="block-tag">{{tutorName}}</text>
+        </view>
+        <view class="tutor-row">
+          <text class="tutor-avatar">{{tutorEmoji}}</text>
+          <view class="tutor-bubble">
+            <view class="tutor-name">{{tutorName}}</view>
+            <view class="tutor-text">别急，我陪你一步步想。先看看下面的提示～</view>
+          </view>
+        </view>
+        <view class="hint-bubble">{{hintText}}</view>
+        <view class="hint-actions">
+          <button hover-class="none" class="hint-btn" hover-class="hint-press" bindtap="askHint">💡 给我一点提示</button>
+          <button hover-class="none" class="hint-btn" hover-class="hint-press" bindtap="askAnother">🔁 换一种方法讲</button>
+          <button hover-class="none" class="hint-btn" hover-class="hint-press" bindtap="thinkAgain">🤔 我再想想</button>
+        </view>
+        <view class="ai-text">{{analysis}}</view>
+        <view class="ai-cause" wx:if="{{causeLabel}}">已标记错因：{{causeLabel}}</view>
+        <view class="ai-cause ai-cause-hint" wx:else>去错题本给这道题标一个错因，分析会更准</view>
+      </view>
+
+      <!-- 题库失败时的降级提示 -->
+      <view wx:if="{{loadError}}" class="card error-box">
+        <view class="error-text">😵 {{loadError}}</view>
+        <view class="error-sub">先复习原题，稍后再试变式练习</view>
+        <button hover-class="none" class="btn-ghost retry-btn" bindtap="retry">重新加载</button>
+      </view>
+
+      <!-- 三题变式练习 -->
+      <view wx:for="{{practices}}" wx:for-item="p" wx:for-index="pi" wx:key="id" class="card practice-card">
+        <view class="block-head">
+          <text class="block-emoji">{{p.emoji}}</text>
+          <text class="block-title">{{p.label}}</text>
+          <text class="block-tag">{{p.unitName}}</text>
+        </view>
+        <view class="question">{{p.q}}</view>
+        <view class="option-list">
+          <view
+            wx:for="{{p.options}}"
+            wx:for-item="opt"
+            wx:for-index="oi"
+            wx:key="*this"
+            class="option {{p.picked === oi ? 'option-picked' : ''}} {{p.submitted && oi === p.answer ? 'option-correct' : ''}} {{p.submitted && p.picked === oi && p.picked != p.answer ? 'option-wrong' : ''}}"
+            data-pi="{{pi}}"
+            data-oi="{{oi}}"
+            bindtap="pickOption"
+          >
+            <text class="option-key">{{opt}}</text>
+          </view>
+        </view>
+        <view wx:if="{{p.submitted}}" class="explain {{p.picked === p.answer ? 'explain-ok' : 'explain-no'}}">
+          {{p.picked === p.answer ? '🎉 答对啦！' : '再想想～正确答案：' + p.options[p.answer]}}
+          <text wx:if="{{p.explain}}"> {{p.explain}}</text>
+        </view>
+      </view>
+
+      <button
+        wx:if="{{practices.length > 0}}"
+        hover-class="none"
+        class="btn-primary submit-btn {{submitted ? 'disabled' : ''}}"
+        bindtap="submit"
+      >{{submitted ? '已提交 · 答对 ' + correctCount + '/' + practices.length : '提交练习'}}</button>
+      <view wx:if="{{practices.length > 0}}" class="tip">💡 每答对 1 题得 5 金币；完成一次举一反三还能完成今日任务</view>
+    </block>
+  </block>
+</view>

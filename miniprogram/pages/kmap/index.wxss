@@ -1,0 +1,425 @@
+/* 知识地图页：多邻国白卡 + 掌握度三色（绿=已掌握 / 橙=待加强 / 灰=待学习） */
+.page {
+  padding: 24rpx 24rpx 40rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+  position: relative;
+}
+.page::before {
+  content: '🗺️';
+  position: absolute;
+  top: 0;
+  right: 26rpx;
+  font-size: 50rpx;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* ===== 头卡 ===== */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-bottom: 22rpx;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.6) 3rpx, rgba(255, 255, 255, 0) 4rpx) 0 0 / 44rpx 44rpx,
+    linear-gradient(135deg, #efffef, #d9f8c8);
+  border-color: #b7ef8f;
+  box-shadow:
+    0 0 0 2rpx rgba(88, 204, 2, 0.1),
+    0 14rpx 30rpx rgba(93, 74, 156, 0.1);
+}
+.head-main {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  min-width: 0;
+  flex: 1;
+}
+.head-emoji {
+  font-size: 60rpx;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.head-texts {
+  flex: 1;
+  min-width: 0;
+}
+.head-name {
+  font-size: 34rpx;
+  font-weight: 900;
+  color: #2e3a52;
+}
+.head-sub {
+  margin-top: 6rpx;
+  font-size: 21rpx;
+  font-weight: 700;
+  color: #6f8f5a;
+}
+.head-badge {
+  flex-shrink: 0;
+  font-size: 19rpx;
+  font-weight: 900;
+  color: #58a700;
+  background: #fff;
+  border: 2rpx solid #d3f5b5;
+  border-radius: 999rpx;
+  padding: 8rpx 16rpx;
+  white-space: nowrap;
+}
+
+/* ===== 学科标签 ===== */
+.subj-tabs {
+  white-space: nowrap;
+  margin-bottom: 22rpx;
+}
+.subj-tab {
+  display: inline-block;
+  margin-right: 14rpx;
+  padding: 14rpx 28rpx;
+  font-size: 24rpx;
+  font-weight: 900;
+  color: #8a87b8;
+  background: #fff;
+  border: 3rpx solid #e5e5e5;
+  border-radius: 999rpx;
+  box-shadow: 0 4rpx 0 #e5e5e5;
+  transition: all 0.15s ease;
+}
+.subj-tab-active {
+  color: #fff;
+  background: linear-gradient(180deg, #7be12d, #58cc02);
+  border-color: #58a700;
+  box-shadow: 0 4rpx 0 #58a700;
+}
+
+/* ===== AI 推荐补漏 ===== */
+.ai-card {
+  margin-bottom: 4rpx;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.6) 3rpx, rgba(255, 255, 255, 0) 4rpx) 0 0 / 44rpx 44rpx,
+    linear-gradient(135deg, #fffbeb, #fff1bf);
+  border-color: #ffe066;
+  box-shadow:
+    0 0 0 2rpx rgba(232, 164, 0, 0.12),
+    0 14rpx 30rpx rgba(93, 74, 156, 0.1);
+}
+.ai-head {
+  font-size: 24rpx;
+  font-weight: 900;
+  color: #a16207;
+}
+.ai-text {
+  margin-top: 10rpx;
+  font-size: 30rpx;
+  font-weight: 900;
+  color: #3d3a6e;
+  line-height: 1.5;
+}
+.ai-strong {
+  color: #e0407f;
+  border-bottom: 6rpx solid #ffd9e8;
+}
+.ai-sub {
+  margin-top: 6rpx;
+  font-size: 21rpx;
+  font-weight: 700;
+  color: #9a6b00;
+  line-height: 1.6;
+}
+.ai-btn {
+  margin-top: 20rpx;
+  padding: 24rpx;
+  font-size: 28rpx;
+}
+
+/* ===== 学科总览（学习进度 + 当前单元） ===== */
+.sp-card {
+  margin-bottom: 4rpx;
+  padding: 24rpx 24rpx 20rpx;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.6) 3rpx, rgba(255, 255, 255, 0) 4rpx) 0 0 / 44rpx 44rpx,
+    linear-gradient(135deg, #f4fbff, #e8f9ff);
+  border-color: #b7e9fb;
+}
+.sp-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14rpx;
+}
+.sp-left {
+  flex: 1;
+  min-width: 0;
+}
+.sp-name {
+  font-size: 31rpx;
+  font-weight: 900;
+  color: #2e3a52;
+}
+.sp-sub {
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  font-weight: 700;
+  color: #6f8fa8;
+  line-height: 1.5;
+}
+.sp-pct {
+  flex-shrink: 0;
+  font-size: 42rpx;
+  font-weight: 900;
+  color: #1cb0f6;
+  line-height: 1;
+}
+.sp-track {
+  margin-top: 14rpx;
+  height: 22rpx;
+  background: #fff;
+  border: 2rpx solid #fff;
+  border-radius: 999rpx;
+  overflow: hidden;
+  box-shadow: inset 0 3rpx 6rpx rgba(93, 74, 156, 0.1);
+}
+.sp-fill {
+  height: 100%;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, #6ee7b7, #1cb0f6);
+  transition: width 0.4s ease;
+}
+.sp-current {
+  display: inline-block;
+  margin-top: 12rpx;
+  padding: 7rpx 16rpx;
+  border-radius: 999rpx;
+  background: #eaf8ff;
+  font-size: 19rpx;
+  font-weight: 800;
+  color: #1e5f8a;
+}
+
+/* ===== 知识树 ===== */
+.tree {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+.unit-card {
+  position: relative;
+  padding: 24rpx 24rpx 20rpx;
+  border-left: 10rpx solid #e5e5e5; /* 左侧状态色条：已掌握绿 / 待加强橙 / 进行中蓝 / 未学灰 */
+  transition: border-color 0.2s ease;
+}
+.uc-mastered {
+  border-left-color: #58cc02;
+}
+.uc-weak {
+  border-left-color: #ff9600;
+}
+.uc-progress {
+  border-left-color: #1cb0f6;
+}
+.uc-new {
+  border-left-color: #e5e5e5;
+}
+.unit-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14rpx;
+}
+.unit-index {
+  width: 46rpx;
+  height: 46rpx;
+  flex-shrink: 0;
+  border-radius: 999rpx;
+  background: #f1f5f9;
+  color: #6f6cae;
+  font-size: 22rpx;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.uc-mastered .unit-index {
+  color: #58a700;
+  background: #dbf8c5;
+}
+.uc-weak .unit-index {
+  color: #d97706;
+  background: #fff1bf;
+}
+.uc-progress .unit-index {
+  color: #1cb0f6;
+  background: #eaf8ff;
+}
+.unit-left {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+}
+.unit-main {
+  flex: 1;
+  min-width: 0;
+}
+.unit-name-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  min-width: 0;
+}
+.unit-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 28rpx;
+  font-weight: 900;
+  color: #3d3a6e;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.unit-state {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-size: 19rpx;
+  font-weight: 900;
+  border-radius: 999rpx;
+  padding: 6rpx 16rpx;
+  white-space: nowrap;
+}
+.unit-mastered {
+  color: #58a700;
+  background: #dbf8c5;
+}
+.unit-weak {
+  color: #d97706;
+  background: #fff1bf;
+}
+.unit-doing {
+  color: #1cb0f6;
+  background: #eaf8ff;
+}
+.unit-new {
+  color: #8a87b8;
+  background: #f1f5f9;
+}
+.unit-title {
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  font-weight: 700;
+  color: #8a87b8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.unit-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 10rpx;
+}
+.unit-progress-track {
+  flex: 1;
+  height: 14rpx;
+  background: #f1ecff;
+  border: 2rpx solid #fff;
+  border-radius: 999rpx;
+  overflow: hidden;
+  box-shadow: inset 0 2rpx 5rpx rgba(93, 74, 156, 0.1);
+}
+.unit-progress-fill {
+  height: 100%;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, #ffd335, #89e219);
+  transition: width 0.35s ease;
+}
+.unit-progress-text {
+  flex-shrink: 0;
+  font-size: 18rpx;
+  font-weight: 800;
+  color: #8a87b8;
+}
+.unit-keypoints {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8rpx;
+  margin-top: 8rpx;
+}
+.unit-kp-label {
+  flex-shrink: 0;
+  font-size: 18rpx;
+  font-weight: 800;
+  color: #8a87b8;
+}
+.unit-kp-chip {
+  font-size: 18rpx;
+  font-weight: 800;
+  color: #6f6cae;
+  background: #f1f5f9;
+  border: 2rpx solid #fff;
+  border-radius: 999rpx;
+  padding: 5rpx 12rpx;
+  line-height: 1.4;
+}
+.unit-kp-chip.kp-mastered {
+  color: #58a700;
+  background: #dbf8c5;
+}
+.unit-kp-chip.kp-weak {
+  color: #d97706;
+  background: #fff1bf;
+}
+.unit-kp-chip.kp-new {
+  color: #6f6cae;
+  background: #f1f5f9;
+}
+.kp-empty {
+  padding: 0;
+  font-size: 19rpx;
+  font-weight: 700;
+  color: #afafaf;
+}
+.unit-actions {
+  margin-top: 16rpx;
+  padding-top: 14rpx;
+  border-top: 2rpx solid #f4f6fa;
+}
+.unit-btn {
+  flex: 1;
+  margin: 0;
+  padding: 18rpx;
+  font-size: 23rpx;
+  white-space: nowrap;
+}
+.unit-btn-primary {
+  padding: 18rpx;
+}
+/* 未解锁单元：灰底灰字弱化引导，点击仍有 toast 提示（startUnit 统一校验） */
+.unit-btn-locked {
+  width: 100%;
+  margin: 0;
+  padding: 18rpx;
+  font-size: 23rpx;
+  color: #a7a3c4;
+  background: #f1f0f7;
+  border: 2rpx solid #e3e1ef;
+  line-height: 1.4;
+}
+
+/* 错误卡 */
+.error-box {
+  text-align: center;
+  padding: 46rpx 30rpx;
+}
+.error-text {
+  font-size: 26rpx;
+  font-weight: 800;
+  color: #3d3a6e;
+  line-height: 1.6;
+}
+.retry-btn {
+  margin-top: 24rpx;
+  padding: 20rpx;
+  font-size: 25rpx;
+}

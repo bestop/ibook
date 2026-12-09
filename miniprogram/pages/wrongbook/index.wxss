@@ -44,6 +44,46 @@
   margin: 10rpx -10rpx 28rpx; /* 负外边距向两侧出血：比上下卡片各宽一档，主 CTA 更醒目 */
   padding: 32rpx 44rpx;       /* 文字四周留边距：纵向加高 + 横向加宽 */
 }
+/* ===== 错题总览：总数 / 已掌握 / 待复习 ===== */
+.summary-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18rpx;
+  padding: 18rpx 12rpx;
+  border-radius: 28rpx;
+  background: #fff;
+  border: 3rpx solid #e5e5e5;
+  box-shadow: 0 6rpx 0 rgba(93, 74, 156, 0.06);
+}
+.summary-item {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+.summary-num {
+  font-size: 38rpx;
+  font-weight: 900;
+  color: #3d3a6e;
+  line-height: 1.15;
+}
+.summary-green {
+  color: #58a700;
+}
+.summary-pink {
+  color: #f03e6b;
+}
+.summary-label {
+  margin-top: 4rpx;
+  font-size: 19rpx;
+  font-weight: 700;
+  color: #8a87b8;
+}
+.summary-divider {
+  width: 2rpx;
+  height: 40rpx;
+  background: #f0f3f7;
+  flex-shrink: 0;
+}
 /* 按钮仅主文案（副标签胶囊已撤），居中交由 button 默认文本对齐 */
 .review-main {
   font-size: 36rpx;
@@ -158,6 +198,37 @@
   font-weight: 700;
 }
 /* ===== 错题卡内的答案与解析（与网页版错题本同构） ===== */
+.wrong-ai {
+  margin-top: 14rpx;
+  padding: 12rpx 18rpx;
+  border-radius: 16rpx;
+  background: #f2fdff;
+  border: 2rpx solid #d6f0fb;
+  font-size: 21rpx;
+  font-weight: 700;
+  color: #1e5f8a;
+  line-height: 1.6;
+}
+.wrong-kp-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-top: 10rpx;
+  flex-wrap: wrap;
+}
+.wrong-kp-label {
+  font-size: 19rpx;
+  font-weight: 800;
+  color: #d97706;
+}
+.wrong-kp {
+  font-size: 20rpx;
+  font-weight: 800;
+  color: #d97706;
+  background: #fff1bf;
+  border-radius: 999rpx;
+  padding: 5rpx 14rpx;
+}
 .wrong-answer {
   margin-top: 16rpx;
   padding: 14rpx 20rpx;
@@ -174,6 +245,196 @@
   color: #8a87b8;
   line-height: 1.6;
 }
+/* ===== 智能复习计划卡（参考图：今日/全部待复习 + 间隔计划 + 今日任务 + 本周打卡） ===== */
+.plan-card {
+  margin-bottom: 18rpx;
+  padding: 24rpx 24rpx 20rpx;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.6) 3rpx, rgba(255, 255, 255, 0) 4rpx) 0 0 / 44rpx 44rpx,
+    linear-gradient(135deg, #f4f1ff, #ece5ff);
+  border-color: #d8c9ff;
+  box-shadow:
+    0 0 0 2rpx rgba(206, 130, 255, 0.1),
+    0 14rpx 30rpx rgba(93, 74, 156, 0.1);
+}
+.plan-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+.plan-title {
+  font-size: 29rpx;
+  font-weight: 900;
+  color: #3d3a6e;
+}
+.plan-sub {
+  font-size: 19rpx;
+  font-weight: 700;
+  color: #8a87b8;
+}
+.plan-stats {
+  display: flex;
+  align-items: center;
+  margin-top: 18rpx;
+}
+.plan-stat {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+.plan-num {
+  font-size: 40rpx;
+  font-weight: 900;
+  color: #7c3aed;
+  line-height: 1.15;
+}
+.plan-label {
+  margin-top: 4rpx;
+  font-size: 19rpx;
+  font-weight: 700;
+  color: #8a87b8;
+}
+.plan-divider {
+  width: 2rpx;
+  height: 42rpx;
+  background: #e6ddff;
+  flex-shrink: 0;
+}
+.plan-chips {
+  display: flex;
+  gap: 10rpx;
+  margin-top: 18rpx;
+}
+.plan-chip {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12rpx 6rpx;
+  border-radius: 18rpx;
+  background: rgba(255, 255, 255, 0.75);
+  border: 2rpx solid #e9dcff;
+}
+.plan-chip-num {
+  font-size: 28rpx;
+  font-weight: 900;
+  color: #58a700;
+  line-height: 1.1;
+}
+.plan-chip-label {
+  margin-top: 4rpx;
+  font-size: 18rpx;
+  font-weight: 700;
+  color: #8a87b8;
+}
+.plan-subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 14rpx;
+}
+.plan-subject {
+  font-size: 20rpx;
+  font-weight: 800;
+  color: #6f6cae;
+  background: #fff;
+  border-radius: 999rpx;
+  padding: 6rpx 16rpx;
+  box-shadow: 0 3rpx 8rpx rgba(93, 74, 156, 0.08);
+}
+.week-calendar {
+  display: flex;
+  gap: 8rpx;
+  margin-top: 16rpx;
+  padding-top: 14rpx;
+  border-top: 2rpx solid rgba(255, 255, 255, 0.8);
+}
+.cal-day {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+}
+.cal-label {
+  font-size: 18rpx;
+  font-weight: 700;
+  color: #8a87b8;
+}
+.cal-mark {
+  width: 38rpx;
+  height: 38rpx;
+  line-height: 38rpx;
+  text-align: center;
+  border-radius: 999rpx;
+  font-size: 20rpx;
+  font-weight: 900;
+  color: #c9c9d9;
+  background: rgba(255, 255, 255, 0.6);
+}
+.cal-on .cal-mark {
+  color: #fff;
+  background: #58cc02;
+  box-shadow: 0 4rpx 0 #58a700;
+}
+.cal-today .cal-label {
+  color: #7c3aed;
+}
+
+/* ===== 错因标记 ===== */
+.cause-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+  margin-top: 14rpx;
+}
+.cause-label {
+  flex-shrink: 0;
+  font-size: 20rpx;
+  font-weight: 800;
+  color: #8a87b8;
+  line-height: 40rpx;
+}
+.cause-chips {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+.cause-chip {
+  font-size: 19rpx;
+  font-weight: 800;
+  color: #8a87b8;
+  background: #f6f7fb;
+  border: 2rpx solid #fff;
+  border-radius: 999rpx;
+  padding: 8rpx 16rpx;
+  box-shadow: 0 3rpx 0 rgba(93, 74, 156, 0.06);
+}
+.cause-chip-on {
+  color: #fff;
+  background: #7c3aed;
+  box-shadow: 0 3rpx 0 #5b21b6;
+}
+.variant-link {
+  display: inline-block;
+  margin-top: 14rpx;
+  padding: 10rpx 22rpx;
+  border-radius: 999rpx;
+  font-size: 21rpx;
+  font-weight: 900;
+  color: #1cb0f6;
+  background: #eaf8ff;
+  border: 2rpx solid #fff;
+  box-shadow: 0 4rpx 0 rgba(28, 176, 246, 0.14);
+}
+.variant-press {
+  transform: scale(0.96);
+  opacity: 0.85;
+}
+
 .tabbar-space {
   height: 180rpx; /* 底部通栏导航条：图标+文字行高 + safe-area */
 }

@@ -39,7 +39,7 @@ Page({
     }
     this.setData({ loading: true, error: '', subject: subject })
     api
-      .getBank(subject.id, manifest.version)
+      .getBank(subject.id, subject.version || manifest.version)
       .then(function (bank) {
         that.bank = bank
         that.renderLevels(subject)

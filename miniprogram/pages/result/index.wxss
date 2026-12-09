@@ -109,6 +109,11 @@
   box-sizing: border-box;
   margin: 16rpx auto 0;
 }
+/* 薄弱考点回顾：本局答错的考点，引导去复习巩固（教学闭环的结算钩子） */
+.result-note-weak {
+  background: #ffe4ec;
+  color: #b0306d;
+}
 .result-btn {
   margin-top: 24rpx;
 }
