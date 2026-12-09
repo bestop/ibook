@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { getSubject } from '@/lib/questions'
 import type { SubjectId, Unit } from '@/lib/questions'
-import { getUnitKnowledge } from '@/lib/bank-knowledge'
+import { getUnitKnowledge, type KnowledgeGroup } from '@/lib/bank-knowledge'
 import { useGame, isUnitUnlocked, DAILY_GOAL_SECONDS, TASK_REWARDS } from '@/lib/game'
 import { sfx } from '@/lib/sound'
 
@@ -365,6 +365,32 @@ const SUBJECT_THEME = {
   },
 } as const
 
+// 知识点面板（Task 47）：桌面端在内容列内、移动端在主行下方整宽横条，同一份数据两处渲染由 CSS 断点切换，
+// 窄屏下内容列只有约 190px，知识点塞在中间会被夹成细竖条几乎没法读，所以移动端必须整宽
+function KnowledgePanel({ knowledge, badgeCls }: { knowledge: KnowledgeGroup[]; badgeCls: string }) {
+  return (
+    <div className="rounded-2xl border-2 border-white/80 bg-white/80 p-2.5">
+      <p className="text-[11px] font-black text-gray-500">📌 本单元核心知识点</p>
+      <div className="mt-1.5 space-y-1.5">
+        {knowledge.map((g) => (
+          <div key={g.label} className="flex items-start gap-1.5">
+            <span className={`mt-0.5 shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-black leading-tight ${badgeCls}`}>
+              {g.label}
+            </span>
+            <div className="min-w-0 flex-1">
+              {g.items.map((item, idx) => (
+                <p key={idx} className="text-[11px] leading-relaxed text-gray-600 sm:text-xs">
+                  {item}
+                </p>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function UnitCard({ subject, unit, index, onStart }: { subject: SubjectId; unit: Unit; index: number; onStart: () => void }) {
   const levels = useGame((s) => s.levels)
   const progress = levels[`${subject}:${unit.id}`]
@@ -381,8 +407,10 @@ function UnitCard({ subject, unit, index, onStart }: { subject: SubjectId; unit:
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.35, delay: 0.03 * (index % 4) }}
-      className={`flex items-center gap-3 rounded-3xl border-2 p-4 sm:gap-4 sm:p-5 ${unlocked ? style.card : 'border-gray-200 bg-gray-50'}`}
+      className={`flex flex-col gap-3 rounded-3xl border-2 p-4 sm:flex-row sm:items-center sm:gap-4 sm:p-5 ${unlocked ? style.card : 'border-gray-200 bg-gray-50'}`}
     >
+      {/* 主行：移动端＝徽章+标题+按钮横排；sm+ 由 sm:contents 释放为三列，与原桌面布局完全一致 */}
+      <div className="flex items-center gap-3 sm:contents">
       {/* 关卡徽章 */}
       <div className={`flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-2xl text-3xl sm:h-20 sm:w-20 ${unlocked ? 'bg-white shadow-sm' : 'bg-gray-100 grayscale'}`}>
         <span>{unlocked ? unit.emoji : '🔒'}</span>
@@ -411,26 +439,10 @@ function UnitCard({ subject, unit, index, onStart }: { subject: SubjectId; unit:
         {unlocked && unit.intro && (
           <p className="mt-0.5 line-clamp-1 text-[11px] text-sky-600/80 sm:text-xs">{unit.intro}</p>
         )}
-        {/* 本单元核心知识点（已解锁且有数据时展示：英语=重点词汇/语法句型/语音/故事，语文=字词语句，数学=计算方法/几何公式） */}
+        {/* 本单元核心知识点（已解锁且有数据时展示：英语=重点词汇/语法句型/语音/故事，语文=字词语句，数学=计算方法/几何公式）；桌面端位置与 Task 46 一致 */}
         {unlocked && knowledge.length > 0 && (
-          <div className="mt-2 rounded-2xl border-2 border-white/80 bg-white/80 p-2.5">
-            <p className="text-[11px] font-black text-gray-500">📌 本单元核心知识点</p>
-            <div className="mt-1.5 space-y-1.5">
-              {knowledge.map((g) => (
-                <div key={g.label} className="flex items-start gap-1.5">
-                  <span className={`mt-0.5 shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-black leading-tight ${style.badge}`}>
-                    {g.label}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    {g.items.map((item, idx) => (
-                      <p key={idx} className="text-[11px] leading-relaxed text-gray-600 sm:text-xs">
-                        {item}
-                      </p>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
+          <div className="mt-2 hidden sm:block">
+            <KnowledgePanel knowledge={knowledge} badgeCls={style.badge} />
           </div>
         )}
         {progress?.completed && (
@@ -450,6 +462,13 @@ function UnitCard({ subject, unit, index, onStart }: { subject: SubjectId; unit:
       >
         {progress?.completed ? '再战' : '挑战'}
       </Button>
+      </div>
+      {/* 移动端：知识点整宽横条（在主行下方，不再被徽章和按钮夹在中间） */}
+      {unlocked && knowledge.length > 0 && (
+        <div className="sm:hidden">
+          <KnowledgePanel knowledge={knowledge} badgeCls={style.badge} />
+        </div>
+      )}
     </motion.div>
   )
 }
