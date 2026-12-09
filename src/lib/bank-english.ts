@@ -1,9 +1,14 @@
 // 2026 新版沪教版（五四学制）英语 五年级上册 随堂知识点题库
 // 教材：义务教育教科书（五·四学制）英语 五年级上册 · 上海教育出版社 · 2024 年国家教材委员会审核通过（2026 秋季学期使用版）
-// 目录：Starter + Unit 1 Clubs in our school / Unit 2 Traditional games / Unit 3 Amazing plants / Unit 4 Together with animals
-//       / Unit 5 Seeing a doctor / Unit 6 Rise to the challenge / Unit 7 Great scientists / Unit 8 Useful inventions
-//       / Unit 9 Using computers / Unit 10 A greener life
+// 目录（依据教材 PDF 逐页核对）：Starter + Unit 1 Clubs in our school / Unit 2 Traditional games / Unit 3 Amazing plants
+//       / Unit 4 Together with animals / Unit 5 Seeing a doctor / Unit 6 Try my best / Unit 7 Great scientists
+//       / Unit 8 Useful inventions / Unit 9 Using computers / Unit 10 A greener life
 // Starter + 每个单元一关，每单元 20 题（2026-12 扩充，关卡组卷每次抽 10 题），共 11 关 220 题
+// Task 43 优化（依据教材原文逐单元核对）：修正 Unit 6 标题（教材实为 Try my best，原 Rise to the challenge 有误）；
+// 替换约 60 题偏离教材的内容，对齐各单元 Topic words（附录 Words to use 词表）、Find the rule 句型
+// （U1 be going to / U3 look(s) like / U4 feel·look·taste+adj. / U6 was-were / U7 This is... / U8 It's important to）、
+// Sound time 语音（ph / ar / ow·ou / ear·air / c·ce·ss / fr·pr·tr / fl·pl / ck）与课文故事板块
+// （舞龙、四点钟花、饲养员日记、华佗、我的左脚、袁隆平、车轮、ENIAC、塑料袋 Baggie）
 
 export type QType = 'choice' | 'judge'
 
@@ -34,7 +39,7 @@ export const UNITS: Unit[] = [
     title: 'Starter 热身站',
     emoji: '🌈',
     color: 'sky',
-    lessons: ['Greetings 问候', 'Numbers & Colours 数字颜色', 'Days & Weather 星期天气'],
+    lessons: ['Greetings & school 问候与校园', 'Numbers & months 数字与月份', 'Study skills 学习方法'],
     intro: '热身开始！把问候语、数字、颜色和天气都复习一遍，大声说 English！',
   },
   {
@@ -43,7 +48,7 @@ export const UNITS: Unit[] = [
     title: 'Clubs in our school',
     emoji: '🏫',
     color: 'orange',
-    lessons: ['School clubs 学校社团', 'I want to join... 我想加入'],
+    lessons: ['Come and join our clubs! 一起来加入社团', 'I\'m going to... 我打算…'],
     intro: '音乐、美术、科学、棋艺……学校社团真丰富，你会用英语介绍它们吗？',
   },
   {
@@ -52,7 +57,7 @@ export const UNITS: Unit[] = [
     title: 'Traditional games',
     emoji: '🪀',
     color: 'red',
-    lessons: ['Games we play 我们玩的游戏', 'Grandparents\' games 爷爷奶奶的游戏'],
+    lessons: ['Garden party 游园会', 'The dragon dance 舞龙'],
     intro: '捉迷藏、踢毽子、拔河——中国传统游戏里藏着满满的欢乐和智慧！',
   },
   {
@@ -61,7 +66,7 @@ export const UNITS: Unit[] = [
     title: 'Amazing plants',
     emoji: '🌱',
     color: 'emerald',
-    lessons: ['Plants around us 身边的植物', 'Plant secrets 植物的秘密'],
+    lessons: ['Parts of plants 植物的身体', 'Plants and the weather 植物与天气'],
     intro: '竹子长得快、向日葵爱太阳——植物世界超级神奇，一起来探索吧！',
   },
   {
@@ -70,7 +75,7 @@ export const UNITS: Unit[] = [
     title: 'Together with animals',
     emoji: '🐘',
     color: 'amber',
-    lessons: ['Caring for animals 照顾动物', 'Animal friends 动物朋友'],
+    lessons: ['At the safari park 野生动物园', 'A keeper\'s diary 饲养员日记'],
     intro: '喂喂小猫、遛遛小狗，学会关爱动物，做有爱心的小主人！',
   },
   {
@@ -79,17 +84,17 @@ export const UNITS: Unit[] = [
     title: 'Seeing a doctor',
     emoji: '🩺',
     color: 'rose',
-    lessons: ['What\'s wrong? 哪里不舒服', 'Doctor\'s advice 医生的建议'],
+    lessons: ['At the doctor\'s 看医生', 'The story of Hua Tuo 华佗的故事'],
     intro: '头疼发烧别害怕，学会用英语说清病情，做个勇敢的小病人！',
   },
   {
     id: 'e6',
     name: '第六单元',
-    title: 'Rise to the challenge',
-    emoji: '🧗',
+    title: 'Try my best',
+    emoji: '🌟',
     color: 'fuchsia',
-    lessons: ['Never give up 永不放弃', 'Try again 再试一次'],
-    intro: 'Challenge 挑战来了！勇敢面对困难，每天进步一点点！',
+    lessons: ['Wise words 名人名言', 'My left foot 我的左脚'],
+    intro: '尽最大努力就不会后悔！名言和《我的左脚》的故事会给你满满的力量！',
   },
   {
     id: 'e7',
@@ -97,7 +102,7 @@ export const UNITS: Unit[] = [
     title: 'Great scientists',
     emoji: '🔬',
     color: 'teal',
-    lessons: ['Famous scientists 著名科学家', 'Scientific spirit 科学精神'],
+    lessons: ['Do you know them? 认识科学家', 'Great scientists 伟大科学家'],
     intro: '袁隆平、屠呦呦、牛顿、居里夫人——认识改变世界的伟大科学家！',
   },
   {
@@ -106,7 +111,7 @@ export const UNITS: Unit[] = [
     title: 'Useful inventions',
     emoji: '💡',
     color: 'lime',
-    lessons: ['Four great inventions 四大发明', 'Modern inventions 现代发明'],
+    lessons: ['Great inventions 伟大发明', 'The wheel moves on 车轮滚滚向前'],
     intro: '造纸术、指南针、电灯、飞机——了不起的发明让生活更美好！',
   },
   {
@@ -115,7 +120,7 @@ export const UNITS: Unit[] = [
     title: 'Using computers',
     emoji: '🖥️',
     color: 'sky',
-    lessons: ['Computer words 电脑单词', 'Safe online 安全上网'],
+    lessons: ['All about computers 电脑知多少', 'Ask Simon 问问西蒙'],
     intro: '键盘、鼠标、屏幕……会用电脑更要会安全、健康地使用电脑！',
   },
   {
@@ -124,7 +129,7 @@ export const UNITS: Unit[] = [
     title: 'A greener life',
     emoji: '🌍',
     color: 'emerald',
-    lessons: ['Save the Earth 保护地球', 'Green actions 绿色行动'],
+    lessons: ['Reduce, reuse, recycle 环保三字歌', 'Baggie\'s story 塑料袋历险记'],
     intro: '节约用水、垃圾分类、绿色出行——环保小卫士，让地球更美丽！',
   },
 ]
@@ -154,33 +159,33 @@ const UNIT_ST: Question[] = [
     answer: 1,
     explain: 'thirteen 是十三，thirty 是三十，three 是三。注意 thirteen 和 thirty 长得像，别弄混哦。',
   },
-  {
-    id: 'e0-4', type: 'choice', tag: '单词',
-    q: '雨后天边挂满七色，"rainbow" 的意思是：',
-    options: ['雨伞', '彩虹', '下雨', '天空'],
-    answer: 1,
-    explain: 'rain（雨）+ bow（弓形）= rainbow 彩虹，雨后的天空中才可能出现哦。',
-  },
-  {
-    id: 'e0-5', type: 'choice', tag: '星期',
-    q: '—"How is the weather today?" —______',
-    options: ['It\'s sunny.', 'I\'m fine.', 'I\'m ten.', 'It\'s Monday.'],
+    {
+    id: 'e0-4', type: 'choice', tag: '序数词',
+    q: '赛跑得了第 1 名，"第一"的英文是：',
+    options: ['first', 'one', 'third', 'second'],
     answer: 0,
-    explain: 'How is the weather? 问天气，回答用 It\'s + 天气词，如 It\'s sunny.（晴天）。',
+    explain: 'first 第一、second 第二、third 第三——课本 Starter 专门复习过这三个序数词。',
   },
-  {
-    id: 'e0-6', type: 'judge', tag: '星期',
-    q: '"星期五"的英文是 Friday。',
+    {
+    id: 'e0-5', type: 'choice', tag: '情景对话',
+    q: '—Can I join the Kung Fu Club? —______',
+    options: ['Yes, you can.', 'No, I can\'t.', 'Yes, I do.', 'You\'re right.'],
+    answer: 0,
+    explain: '课本 Starter 里，敏敏这样问钟老师，得到回答 "Yes, you can."。Can I...? 问"能不能"，用 Yes, you can. 回答。',
+  },
+    {
+    id: 'e0-6', type: 'judge', tag: '日常用语',
+    q: '"—Have a great day! —You too." 这组对话用得对。',
     options: JUDGE_OPTS,
     answer: 0,
-    explain: '一周的英语说法：Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday。',
+    explain: '对！别人祝你 "Have a great day!"（今天愉快），回应 You too.（你也是）——课本 Starter 的原句。',
   },
-  {
-    id: 'e0-7', type: 'choice', tag: '单词',
-    q: '我们在 "classroom" 里做什么？',
-    options: ['上课学习', '游泳', '买菜', '睡觉'],
+    {
+    id: 'e0-7', type: 'choice', tag: '月份',
+    q: '"October" 是几月？',
+    options: ['十月', '八月', '十二月', '四月'],
     answer: 0,
-    explain: 'class（班级）+ room（房间）= classroom 教室，是我们上课学习的地方。',
+    explain: 'October 十月。月份的第一个字母永远要大写哦。',
   },
   {
     id: 'e0-8', type: 'choice', tag: '月份',
@@ -217,19 +222,19 @@ const UNIT_ST: Question[] = [
     answer: 1,
     explain: 'fifteen 是十五，five 是五，fifty 是五十。five 加上 -teen 变成 fifteen，和 fifty 只差一点点，要看清哦。',
   },
-  {
-    id: 'e0-13', type: 'choice', tag: '单词',
-    q: '彩虹有七种颜色，"红色"的英文是：',
-    options: ['blue', 'green', 'red', 'yellow'],
-    answer: 2,
-    explain: 'red 红色，是彩虹七色的第一个；green 绿色，blue 蓝色，yellow 黄色，也都是彩虹的颜色哦。',
+    {
+    id: 'e0-13', type: 'judge', tag: '学习方法',
+    q: '上课前先把这些新课的生词学一学，上课会更轻松。',
+    options: JUDGE_OPTS,
+    answer: 0,
+    explain: '对！课本里申申说："I learn the new words before every class."（我每节课前都先学生词）——预习是学好英语的好习惯。',
   },
-  {
-    id: 'e0-14', type: 'choice', tag: '星期',
-    q: '—"What day is it today?" —______',
-    options: ['I\'m fine.', 'It\'s sunny.', 'It\'s Tuesday.', 'It\'s January.'],
-    answer: 2,
-    explain: 'What day is it today? 问"今天是星期几"，回答用 It\'s + 星期词，如 It\'s Tuesday.（星期二）。',
+    {
+    id: 'e0-14', type: 'choice', tag: '单词',
+    q: 'We can find some interesting stories in the ______.（我们可以在______里找到有趣的故事。）',
+    options: ['library', 'kitchen', 'bathroom', 'playground'],
+    answer: 0,
+    explain: 'library 图书馆。课本 Starter 里说：我们可以找到有趣的故事，还能 act out the stories（表演故事）呢。',
   },
   {
     id: 'e0-15', type: 'choice', tag: '日常用语',
@@ -266,30 +271,30 @@ const UNIT_ST: Question[] = [
     answer: 0,
     explain: '对！I（我）无论在句首、句中还是句尾都要写成大写，这是英语书写的特别规则。',
   },
-  {
-    id: 'e0-20', type: 'choice', tag: '星期',
-    q: '"星期三"的英文是：',
-    options: ['Wednesday', 'Tuesday', 'Thursday', 'Friday'],
+    {
+    id: 'e0-20', type: 'choice', tag: '序数词',
+    q: '"第二"的英文是：',
+    options: ['second', 'two', 'first', 'third'],
     answer: 0,
-    explain: 'Wednesday 星期三。这个词有点长，中间的 d 不发音，抄写时别漏掉哦。',
+    explain: 'second 第二。first→one、second→two、third→three，前三个序数词变化特殊，要单独记。',
   },
 ]
 
 // ===================== Unit 1 Clubs in our school =====================
 const UNIT_E1: Question[] = [
-  {
+    {
     id: 'e1-1', type: 'choice', tag: '单词',
-    q: '"science club" 的意思是：',
-    options: ['美术社团', '科学社团', '音乐社团', '象棋社团'],
-    answer: 1,
-    explain: 'science 科学 + club 社团 = science club 科学社团。art club 美术社团，music club 音乐社团。',
-  },
-  {
-    id: 'e1-2', type: 'choice', tag: '句型',
-    q: 'I want to ______ the art club.（我想加入美术社团。）',
-    options: ['join', 'joins', 'joining', 'join to'],
+    q: '"gardening club" 是什么样的社团？',
+    options: ['园艺社团，一起种花种菜', '下棋的社团', '唱歌跳舞的社团', '踢足球的社团'],
     answer: 0,
-    explain: 'want to + 动词原形，表示"想要做某事"，所以用 join。join the club 意思是"加入社团"。',
+    explain: 'gardening 园艺。课本里的学校有 Gardening Club 园艺社团，可以种向日葵、照顾植物。',
+  },
+    {
+    id: 'e1-2', type: 'choice', tag: '句型',
+    q: 'I\'m going to ______ the art club.（我打算加入美术社团。）',
+    options: ['join', 'play', 'make', 'do'],
+    answer: 0,
+    explain: 'join 加入。I\'m going to... 是本单元核心句型，用来计划打算做的事。',
   },
   {
     id: 'e1-3', type: 'choice', tag: '情景对话',
@@ -298,12 +303,12 @@ const UNIT_E1: Question[] = [
     answer: 0,
     explain: '问句问你参加什么社团，回答 I\'m in the... club.（我在……社团）。',
   },
-  {
+    {
     id: 'e1-4', type: 'choice', tag: '单词',
-    q: '音乐社团（music club）里最可能出现的乐器是：',
-    options: ['violin', 'football', 'pencil', 'carrot'],
+    q: '"take photos" 的意思是：',
+    options: ['拍照', '跑步', '做饭', '买东西'],
     answer: 0,
-    explain: 'violin 小提琴是乐器；football 足球、pencil 铅笔、carrot 胡萝卜都不是。',
+    explain: 'take photos 拍照。课本对话：I\'m going to join the Photo Club. I love taking photos.（我爱拍照）。',
   },
   {
     id: 'e1-5', type: 'choice', tag: '句型',
@@ -319,12 +324,12 @@ const UNIT_E1: Question[] = [
     answer: 0,
     explain: 'sports 运动 + club 社团 = sports club 体育社团，会开展跑步、打球等活动。',
   },
-  {
-    id: 'e1-7', type: 'choice', tag: '单词',
-    q: '"足球社团"的英文是：',
-    options: ['football club', 'film club', 'food club', 'fish club'],
+    {
+    id: 'e1-7', type: 'judge', tag: '语音',
+    q: '"photo" 里的 "ph" 发 /f/ 音。',
+    options: JUDGE_OPTS,
     answer: 0,
-    explain: 'football 足球 + club 社团 = football club。film club 电影社团，别看错单词哦。',
+    explain: '对！ph 组合读 /f/，比如 photo（照片）、phone（电话）。这是本单元的语音点。',
   },
   {
     id: 'e1-8', type: 'choice', tag: '单词',
@@ -354,12 +359,12 @@ const UNIT_E1: Question[] = [
     answer: 1,
     explain: 'art 美术 + club 社团 = art club 美术社团。music club 音乐社团，science club 科学社团。',
   },
-  {
-    id: 'e1-12', type: 'choice', tag: '句型',
-    q: 'He likes football. He wants to join the ______ club.（他喜欢足球，他想加入足球社团。）',
-    options: ['art', 'football', 'chess', 'film'],
-    answer: 1,
-    explain: 'join the football club 加入足球社团。喜欢什么，就加入哪个社团吧！',
+    {
+    id: 'e1-12', type: 'choice', tag: '单词',
+    q: '"Photo Club" 是什么社团？',
+    options: ['摄影社团', '绘画社团', '舞蹈社团', '合唱社团'],
+    answer: 0,
+    explain: 'Photo Club 摄影社团。课本里申申打算加入它：I\'m going to join the Photo Club this year.',
   },
   {
     id: 'e1-13', type: 'choice', tag: '情景对话',
@@ -368,19 +373,19 @@ const UNIT_E1: Question[] = [
     answer: 2,
     explain: '想加入某个社团，用 I want to join the... club. 来表达，大声说出你的愿望吧！',
   },
-  {
+    {
     id: 'e1-14', type: 'choice', tag: '单词',
-    q: '"film club" 是什么社团？',
-    options: ['钓鱼社团', '食物社团', '电影社团', '足球社团'],
-    answer: 2,
-    explain: 'film 电影 + club 社团 = film club 电影社团。food 是食物，fish 是鱼，别看混哦。',
+    q: '"storytelling" 的意思是：',
+    options: ['讲故事', '演话剧', '读课文', '背单词'],
+    answer: 0,
+    explain: 'story（故事）+ telling（讲述）= storytelling 讲故事，Storytelling Club 就是讲故事社团。',
   },
-  {
+    {
     id: 'e1-15', type: 'judge', tag: '单词',
-    q: '"violin" 是一种乐器。',
+    q: '"join" 是"加入"的意思，join the art club 就是参加美术社团。',
     options: JUDGE_OPTS,
     answer: 0,
-    explain: '对！violin 小提琴是一种乐器，在 music club 音乐社团里可以练习拉小提琴。',
+    explain: '对！join 加入。课本 Starter 里就有 "Can I join the Kung Fu Club?"（我能加入功夫社团吗）。',
   },
   {
     id: 'e1-16', type: 'choice', tag: '句型',
@@ -403,12 +408,12 @@ const UNIT_E1: Question[] = [
     answer: 0,
     explain: '加入新社团要主动友好，打个招呼、互相认识，很快就能交到新朋友哦。',
   },
-  {
+    {
     id: 'e1-19', type: 'choice', tag: '句型',
-    q: 'She ______ to join the music club.（她想加入音乐社团。）',
-    options: ['wants', 'want', 'wanting', 'wanted'],
+    q: 'She is going to ______ some sunflowers.（她打算种些向日葵。）',
+    options: ['plant', 'eat', 'pick', 'buy'],
     answer: 0,
-    explain: 'She 是第三人称单数，一般现在时动词要加 s：wants。want to join 就是"想要加入"。',
+    explain: 'plant 种植。课本原句：I\'m going to plant some sunflowers.（我要种些向日葵）。',
   },
   {
     id: 'e1-20', type: 'choice', tag: '单词',
@@ -421,12 +426,12 @@ const UNIT_E1: Question[] = [
 
 // ===================== Unit 2 Traditional games =====================
 const UNIT_E2: Question[] = [
-  {
+    {
     id: 'e2-1', type: 'choice', tag: '单词',
-    q: '"hide-and-seek" 是什么游戏？',
-    options: ['捉迷藏', '踢毽子', '拔河', '跳皮筋'],
+    q: '"Chinese yo-yo" 是什么？',
+    options: ['抖空竹，一种中国传统玩具', '洋娃娃', '电子游戏', '遥控汽车'],
     answer: 0,
-    explain: 'hide（躲藏）+ seek（寻找）= hide-and-seek 捉迷藏，大家躲起来让一个人找。',
+    explain: 'Chinese yo-yo 抖空竹，游园会上的传统游戏之一，甩起来会嗡嗡响呢！',
   },
   {
     id: 'e2-2', type: 'choice', tag: '单词',
@@ -463,12 +468,12 @@ const UNIT_E2: Question[] = [
     answer: 0,
     explain: '舞龙是中国传统民俗表演，春节、元宵节等喜庆的日子里，人们舞龙祈求好运。',
   },
-  {
+    {
     id: 'e2-7', type: 'choice', tag: '单词',
-    q: '"marbles" 指的游戏是：',
-    options: ['弹珠', '秋千', '风筝', '积木'],
+    q: '"skipping rope" 指的是：',
+    options: ['跳绳', '拔河', '足球', '游泳'],
     answer: 0,
-    explain: 'marbles 是弹珠（玻璃球），玩的时候在地上弹来弹去，是中外孩子都爱玩的游戏。',
+    explain: 'skipping rope 跳绳，skip 就是蹦蹦跳跳。跳绳也是课本游园会里的游戏哦。',
   },
   {
     id: 'e2-8', type: 'choice', tag: '句型',
@@ -484,33 +489,33 @@ const UNIT_E2: Question[] = [
     answer: 1,
     explain: '错啦！很多传统游戏像拔河、捉迷藏、踢毽子比赛，都要和小伙伴一起玩才有趣。',
   },
-  {
-    id: 'e2-10', type: 'choice', tag: '传统文化',
-    q: '踢毽子时，用得最多的身体部位是：',
-    options: ['脚', '头', '手', '背'],
+    {
+    id: 'e2-10', type: 'choice', tag: '语音',
+    q: '本单元语音点：ar 发 /ɑː/。下面哪个单词里有它？',
+    options: ['garden', 'get', 'pig', 'ten'],
     answer: 0,
-    explain: '踢毽子主要用脚内侧、脚背等部位把毽子踢起来，眼睛还要盯着毽子哦。',
+    explain: 'garden 花园里的 ar 发 /ɑː/。想一想：garden party（游园会）就在 garden 里举行！',
   },
-  {
+    {
     id: 'e2-11', type: 'choice', tag: '单词',
-    q: '"hopscotch" 是什么游戏？',
-    options: ['踢毽子', '跳房子', '拔河', '捉迷藏'],
-    answer: 1,
-    explain: 'hopscotch 跳房子：在地上画好格子，单脚跳过一个个格子，是中外孩子都爱的游戏。',
+    q: '"sandbags" 是什么游戏？',
+    options: ['扔沙包', '下棋', '跳绳', '滑冰'],
+    answer: 0,
+    explain: 'sandbags 沙包。扔沙包（play sandbags）是课本游园会游戏清单里的传统游戏。',
   },
-  {
-    id: 'e2-12', type: 'choice', tag: '单词',
-    q: '玩 hide-and-seek 时，找的人先闭上眼睛数数，其他人要：',
-    options: ['站在原地拍手唱歌', '大声说出自己在哪里', '赶紧躲起来', '马上跑回家'],
-    answer: 2,
-    explain: 'hide 是躲藏，hide-and-seek 就是大家躲、一人找。躲好别出声，游戏才好玩哦。',
+    {
+    id: 'e2-12', type: 'choice', tag: '情景对话',
+    q: '舞龙时龙头跑得太快，后面的同学跟不上，应该喊：',
+    options: ['Slow down!', 'Come on!', 'Hurry up!', 'Go go go!'],
+    answer: 0,
+    explain: 'Slow down! 慢一点！这是舞龙故事里的原话："Head of the dragon, slow down!"（龙头，慢一点！）',
   },
-  {
+    {
     id: 'e2-13', type: 'choice', tag: '句型',
-    q: '—Let\'s ______ marbles after school! —Good idea!',
-    options: ['playing', 'plays', 'play', 'played'],
-    answer: 2,
-    explain: 'Let\'s + 动词原形，表示"让我们……吧"。play marbles 就是玩弹珠。',
+    q: 'Minmin runs very fast! We can\'t ______ him!（敏敏跑太快，我们跟不上！）',
+    options: ['keep up with', 'look at', 'wait for', 'help'],
+    answer: 0,
+    explain: 'keep up with 跟上。故事原句："We can\'t keep up with you!"（我们跟不上你啦！）',
   },
   {
     id: 'e2-14', type: 'choice', tag: '传统文化',
@@ -533,19 +538,19 @@ const UNIT_E2: Question[] = [
     answer: 0,
     explain: '对！kite 风筝，fly a kite 放风筝，春天放风筝是很多人喜爱的传统游戏。',
   },
-  {
-    id: 'e2-17', type: 'choice', tag: '传统文化',
-    q: '下面都是爷爷奶奶小时候常玩的游戏，除了：',
-    options: ['踢毽子', '刷短视频', '跳皮筋', '滚铁环'],
-    answer: 1,
-    explain: '踢毽子、跳皮筋、滚铁环都是传了很多代的传统游戏；刷短视频是近几年才有的，爷爷奶奶小时候可没有手机。',
+    {
+    id: 'e2-17', type: 'judge', tag: '传统文化',
+    q: '游园会（garden party）上玩传统游戏，可以 stamp your card 盖章换 prize（奖品）。',
+    options: JUDGE_OPTS,
+    answer: 0,
+    explain: '对！课本游园会海报写着：Come and have a go. You can stamp your card and get a prize!（来试一试，盖章赢奖品）',
   },
-  {
+    {
     id: 'e2-18', type: 'choice', tag: '句型',
-    q: '—______ your grandparents play hopscotch? —Yes, they did.',
+    q: '—______ your grandparents play tug of war? —Yes, they did.',
     options: ['Did', 'Do', 'Does', 'Are'],
     answer: 0,
-    explain: '问过去发生的事情要用 Did 开头，回答是 Yes, they did.（是的，玩过）。did 是 do 的过去式。',
+    explain: '过去的事用 Did 提问：Did they play...? 回答 Yes, they did.（是的，玩过）。',
   },
   {
     id: 'e2-19', type: 'judge', tag: '思维判断',
@@ -572,12 +577,12 @@ const UNIT_E3: Question[] = [
     answer: 0,
     explain: 'bamboo 竹子，长得又高又快；peanut 花生，sunflower 向日葵，lotus 荷花。',
   },
-  {
+    {
     id: 'e3-2', type: 'choice', tag: '科普',
-    q: '植物进行光合作用，最主要靠哪个部位？',
-    options: ['叶子', '根', '花', '果实'],
+    q: '植物身体里，把水往上送的"运输员"是：',
+    options: ['stem 茎', 'flower 花', 'soil 土壤', 'seed 种子'],
     answer: 0,
-    explain: '叶子里的叶绿体利用阳光制造养分，这就是光合作用，所以叶子是植物的"小工厂"。',
+    explain: 'stem 茎。课本儿歌：The stem moves water up the plant.（茎把水往上送）。',
   },
   {
     id: 'e3-3', type: 'choice', tag: '句型',
@@ -600,12 +605,12 @@ const UNIT_E3: Question[] = [
     answer: 0,
     explain: '对！大熊猫最爱吃竹子，一天能吃掉几十斤新鲜的竹子和竹笋。',
   },
-  {
+    {
     id: 'e3-6', type: 'choice', tag: '单词',
-    q: '"出淤泥而不染"的 lotus 是：',
-    options: ['荷花', '松树', '菊花', '梅花'],
+    q: '"water lily" 是哪种植物？',
+    options: ['睡莲', '松树', '向日葵', '竹子'],
     answer: 0,
-    explain: 'lotus 荷花，从塘泥里长出来却干净美丽，所以古人夸它"出淤泥而不染"。',
+    explain: 'water lily 睡莲，浮在水面上开放，是课本本单元的 Topic word。',
   },
   {
     id: 'e3-7', type: 'choice', tag: '句型',
@@ -614,12 +619,12 @@ const UNIT_E3: Question[] = [
     answer: 0,
     explain: 'sunlight 阳光。植物生长离不开水、空气和阳光，但不需要糖果和玩具哦。',
   },
-  {
+    {
     id: 'e3-8', type: 'choice', tag: '科普',
-    q: '植物的种子传播方式，不包括下面哪一种？',
-    options: ['打电话传播', '风吹传播', '动物携带', '水流传播'],
+    q: '《Plants and the weather》里，哪种花一早就合拢，预示要下雨？',
+    options: ['four o\'clock flower 四点钟花', 'sunflower 向日葵', 'morning glory 牵牛花', 'water lily 睡莲'],
     answer: 0,
-    explain: '种子会乘风飞、被动物带走、随水漂流，但植物可不会打电话，哈哈。',
+    explain: 'four o\'clock flower（四点钟花）早早合拢，说明 It is going to be rainy.（要下雨了）——植物是"天气预报员"！',
   },
   {
     id: 'e3-9', type: 'judge', tag: '科普',
@@ -635,12 +640,12 @@ const UNIT_E3: Question[] = [
     answer: 0,
     explain: 'sunflower = sun（太阳）+ flower（花），花盘像小太阳，所以叫 sunflower。',
   },
-  {
+    {
     id: 'e3-11', type: 'choice', tag: '单词',
-    q: '"peanut" 的意思是：',
-    options: ['竹子', '花生', '向日葵', '荷花'],
-    answer: 1,
-    explain: 'peanut 花生，果实长在泥土里；bamboo 竹子，sunflower 向日葵，lotus 荷花。',
+    q: '"pinecone" 的意思是：',
+    options: ['松果', '西瓜', '苹果', '花生'],
+    answer: 0,
+    explain: 'pinecone 松果（pine 松树 + cone 球果），是课本本单元的 Topic word。',
   },
   {
     id: 'e3-12', type: 'choice', tag: '科普',
@@ -656,12 +661,12 @@ const UNIT_E3: Question[] = [
     answer: 2,
     explain: 'bamboo 是第三人称单数，一般现在时动词要加 s：grows。竹子是植物界的"长高冠军"！',
   },
-  {
-    id: 'e3-14', type: 'choice', tag: '科普',
-    q: '向日葵的花盘跟着太阳转，主要是因为它喜欢：',
-    options: ['大风', '黑暗', '阳光', '影子'],
-    answer: 2,
-    explain: '向日葵喜欢阳光（sunlight），花盘朝着太阳，能晒到更多阳光，长得更高更壮。',
+    {
+    id: 'e3-14', type: 'choice', tag: '句型',
+    q: 'That cloud ______ a rabbit.（那朵云看起来像只兔子。）',
+    options: ['looks like', 'looks at', 'looks for', 'looks after'],
+    answer: 0,
+    explain: 'look like 看起来像，本单元核心句型。主语是单数要加 s：That cloud looks like a rabbit.',
   },
   {
     id: 'e3-15', type: 'judge', tag: '科普',
@@ -684,12 +689,12 @@ const UNIT_E3: Question[] = [
     answer: 3,
     explain: 'Sunflowers 是复数，一般现在时用动词原形 turn；只说一朵 A sunflower 时才用 turns。',
   },
-  {
-    id: 'e3-18', type: 'choice', tag: '科普',
-    q: '下面哪种植物长得最快？',
-    options: ['竹子 bamboo', '花生 peanut', '荷花 lotus', '向日葵 sunflower'],
+    {
+    id: 'e3-18', type: 'choice', tag: '语音',
+    q: '本单元语音点：ow 发 /aʊ/。下面哪个单词里有它？',
+    options: ['flower', 'yellow', 'window', 'slow'],
     answer: 0,
-    explain: '竹子是世界上长得最快的植物之一，生长旺季一天能蹿高几十厘米，别的植物可比不了。',
+    explain: 'flower 花里的 ow 发 /aʊ/。同款还有 ou：morning glory 的关于 out/about。注意 ow 在 yellow/slow 里发别的音。',
   },
   {
     id: 'e3-19', type: 'judge', tag: '单词',
@@ -730,12 +735,12 @@ const UNIT_E4: Question[] = [
     answer: 0,
     explain: '问你喜欢什么动物，回答 I like + 动物名，如 I like dogs. 我喜欢狗。',
   },
-  {
-    id: 'e4-4', type: 'choice', tag: '科普',
-    q: '下面哪种动物是哺乳动物？',
-    options: ['鲸鱼 whale', '金鱼 goldfish', '蛇 snake', '青蛙 frog'],
+    {
+    id: 'e4-4', type: 'choice', tag: '单词',
+    q: '"safari park" 是什么地方？',
+    options: ['野生动物园', '游泳池', '图书馆', '游乐场'],
     answer: 0,
-    explain: '鲸鱼虽然住在海里，但它是胎生、吃母乳的哺乳动物；金鱼、蛇、青蛙都不是。',
+    explain: 'safari park 野生动物园，动物们在里面自由生活，游客坐车观光。本单元同学们就去那里秋游啦！',
   },
   {
     id: 'e4-5', type: 'judge', tag: '爱心行动',
@@ -779,12 +784,12 @@ const UNIT_E4: Question[] = [
     answer: 0,
     explain: 'elephant 大象，rabbit 兔子，monkey 猴子，tiger 老虎。大象是陆地上最大的动物！',
   },
-  {
-    id: 'e4-11', type: 'choice', tag: '单词',
-    q: '"walk the dog" 的意思是：',
-    options: ['喂狗', '遛狗', '给狗洗澡', '和狗赛跑'],
-    answer: 1,
-    explain: 'walk 在这里是"牵着走"，walk the dog 就是遛狗。每天遛遛狗，狗狗才开心。',
+    {
+    id: 'e4-11', type: 'judge', tag: '语音',
+    q: '"hair"（毛发）和 "wear"（穿戴）画线部分发音相同。',
+    options: JUDGE_OPTS,
+    answer: 0,
+    explain: '对！hair 的 air 和 wear 的 ear 都发 /eə/。本单元语音点：ear (wear)、ere (there)、air (hair)。',
   },
   {
     id: 'e4-12', type: 'choice', tag: '单词',
@@ -793,12 +798,12 @@ const UNIT_E4: Question[] = [
     answer: 1,
     explain: 'feed 喂食，feed the cat 就是给小猫喂食；walk the dog 是遛狗，别选错哦。',
   },
-  {
-    id: 'e4-13', type: 'choice', tag: '科普',
-    q: '小兔子最爱吃：',
-    options: ['小鱼 fish', '竹子 bamboo', '胡萝卜 carrot', '肉 meat'],
-    answer: 2,
-    explain: 'rabbit 兔子最爱吃 carrot 胡萝卜；bamboo 竹子是大熊猫的最爱，可别喂错哦。',
+    {
+    id: 'e4-13', type: 'choice', tag: '单词',
+    q: '"hippo" 是哪种动物？',
+    options: ['河马', '老虎', '鲸鱼', '大象'],
+    answer: 0,
+    explain: 'hippo 河马。饲养员日记里的小河马 Momo 刚满一个月，整天在水里 rest（休息）呢。',
   },
   {
     id: 'e4-14', type: 'choice', tag: '情景对话',
@@ -814,12 +819,12 @@ const UNIT_E4: Question[] = [
     answer: 0,
     explain: '对！喂太多宠物会生病、长太胖，定时定量喂食，宠物才健康。',
   },
-  {
+    {
     id: 'e4-16', type: 'choice', tag: '句型',
-    q: 'My dog is my good ______.（我的狗是我的好朋友。）',
-    options: ['ball', 'food', 'water', 'friend'],
-    answer: 3,
-    explain: 'friend 朋友。宠物是我们的 animal friends（动物朋友），要好好爱护它。',
+    q: 'The panda cub ______ so lovely.（熊猫幼崽看起来真可爱。）',
+    options: ['looks', 'look', 'looking', 'to look'],
+    answer: 0,
+    explain: 'look + 形容词 = 看起来……，本单元句型（feel/look/taste + adj.）。熊猫幼崽是单数第三人称，要用 looks。',
   },
   {
     id: 'e4-17', type: 'choice', tag: '科普',
@@ -835,12 +840,12 @@ const UNIT_E4: Question[] = [
     answer: 0,
     explain: '小动物也是需要爱护的生命，看到欺负动物的行为要马上劝阻，做爱护动物的小卫士。',
   },
-  {
-    id: 'e4-19', type: 'judge', tag: '单词',
-    q: '"tiger" 的意思是"老虎"。',
+    {
+    id: 'e4-19', type: 'judge', tag: '科普',
+    q: '饲养员日记里，刚出生的熊猫幼崽是粉色的，带一点白毛，眼睛还没睁开。',
     options: JUDGE_OPTS,
     answer: 0,
-    explain: '对！tiger 老虎，rabbit 才是兔子，去动物园可别认错动物哦。',
+    explain: '对！课本日记写道：Sangsang 一出生 She isn\'t black and white, but pink with a little bit of white hair.——熊猫小时候居然是粉色的！',
   },
   {
     id: 'e4-20', type: 'choice', tag: '爱心行动',
@@ -860,12 +865,12 @@ const UNIT_E5: Question[] = [
     answer: 0,
     explain: 'What\'s wrong with you? 医生问"你怎么了"，回答 I have a fever.（我发烧了）。',
   },
-  {
+    {
     id: 'e5-2', type: 'choice', tag: '单词',
-    q: '"headache" 的意思是：',
-    options: ['头疼', '牙疼', '肚子疼', '发烧'],
+    q: '"runny nose" 的意思是：',
+    options: ['流鼻涕', '跑步', '流汗', '洗手'],
     answer: 0,
-    explain: 'head（头）+ ache（疼）= headache 头疼。同类词还有 toothache 牙疼。',
+    explain: 'runny nose 流鼻涕。感冒（cold）的时候常常会 runny nose + cough 咳嗽。',
   },
   {
     id: 'e5-3', type: 'choice', tag: '单词',
@@ -888,12 +893,12 @@ const UNIT_E5: Question[] = [
     answer: 0,
     explain: '对！发烧时身体缺水，多喝温水帮助降温排毒，休息够了才好得快。',
   },
-  {
+    {
     id: 'e5-6', type: 'choice', tag: '单词',
-    q: '"牙疼"的英文是：',
-    options: ['toothache', 'headache', 'stomach ache', 'earache'],
+    q: '"temperature" 的意思是：',
+    options: ['体温；温度', '时间', '天气', '水果'],
     answer: 0,
-    explain: 'tooth（牙齿）+ ache（疼）= toothache 牙疼。要少吃糖、早晚刷牙才不会牙疼哦。',
+    explain: 'temperature 体温。医生量体温会说：Let me check your temperature.（我来量一下你的体温）。',
   },
   {
     id: 'e5-7', type: 'choice', tag: '句型',
@@ -923,12 +928,12 @@ const UNIT_E5: Question[] = [
     answer: 0,
     explain: '多运动、勤洗手、不挑食、睡好觉，身体的免疫力才会棒棒的！',
   },
-  {
+    {
     id: 'e5-11', type: 'choice', tag: '单词',
-    q: '"stomach ache" 的意思是：',
-    options: ['头疼', '肚子疼', '牙疼', '耳朵疼'],
-    answer: 1,
-    explain: 'stomach 是胃、肚子，stomach ache 就是肚子疼。同类词还有 earache 耳朵疼。',
+    q: '"nurse" 的意思是：',
+    options: ['护士', '医生', '老师', '司机'],
+    answer: 0,
+    explain: 'nurse 护士，本单元 Topic word。护士和医生（doctor）一起照顾病人。',
   },
   {
     id: 'e5-12', type: 'choice', tag: '情景对话',
@@ -951,12 +956,12 @@ const UNIT_E5: Question[] = [
     answer: 2,
     explain: 'fever 发烧，I have a fever. 我发烧了；cough 咳嗽，cold 感冒，hurt 疼。',
   },
-  {
-    id: 'e5-15', type: 'judge', tag: '健康习惯',
-    q: '每天吃很多糖，又不认真刷牙，容易牙疼。',
-    options: JUDGE_OPTS,
+    {
+    id: 'e5-15', type: 'choice', tag: '语音',
+    q: '本单元语音点：ce 发 /s/。下面哪个单词里有它？',
+    options: ['nice', 'cup', 'cat', 'cool'],
     answer: 0,
-    explain: '对！糖吃多了又不刷牙，牙齿容易被蛀出小洞洞。少吃糖、早晚刷牙哦。',
+    explain: 'nice 里的 ce 发 /s/。同款还有 medicine（药）。记住：c + e 常常变"软音" /s/。',
   },
   {
     id: 'e5-16', type: 'choice', tag: '情景对话',
@@ -965,12 +970,12 @@ const UNIT_E5: Question[] = [
     answer: 3,
     explain: '医生会叮嘱按时吃药：Take this medicine three times a day.（这药一天吃三次）。',
   },
-  {
-    id: 'e5-17', type: 'judge', tag: '健康习惯',
-    q: '感冒咳嗽的时候，去操场跑十圈出一身汗，病就好得快。',
-    options: JUDGE_OPTS,
-    answer: 1,
-    explain: '错！生病时要好好休息，剧烈运动会消耗体力。多喝温水、睡好觉才好得快。',
+    {
+    id: 'e5-17', type: 'choice', tag: '情景对话',
+    q: '—Doctor, I can\'t see clearly these days. —说明这位病人哪里不舒服？',
+    options: ['眼睛看不清楚', '肚子疼', '腿受伤了', '牙疼'],
+    answer: 0,
+    explain: 'can\'t see clearly 看不清楚。医生接着说：Let me check your eyes.（让我检查一下你的眼睛）——少看电视和电脑哦。',
   },
   {
     id: 'e5-18', type: 'choice', tag: '情景对话',
@@ -979,12 +984,12 @@ const UNIT_E5: Question[] = [
     answer: 3,
     explain: 'I feel much better. 意思是"我感觉好多了"，better 是 good/well 的比较级；worse 是"更糟"。',
   },
-  {
-    id: 'e5-19', type: 'choice', tag: '单词',
-    q: '"感冒"的英文是：',
-    options: ['cold', 'cough', 'fever', 'hurt'],
+    {
+    id: 'e5-19', type: 'judge', tag: '文化常识',
+    q: '神医华佗看到病人疼得喊 "Ouch!"，就想办法减轻病人的 pain（疼痛），让他睡着做手术。',
+    options: JUDGE_OPTS,
     answer: 0,
-    explain: 'cold 感冒，have a cold 就是感冒了；它还有"寒冷"的意思，天冷要及时加衣服。',
+    explain: '对！课本故事《The story of Hua Tuo》讲的就是华佗发明"麻沸散"的故事——世界上最早的麻醉药之一！',
   },
   {
     id: 'e5-20', type: 'choice', tag: '健康习惯',
@@ -1004,12 +1009,12 @@ const UNIT_E6: Question[] = [
     answer: 0,
     explain: 'give up 放弃，Never give up! 永不放弃——遇到困难时给自己打气的口号！',
   },
-  {
+    {
     id: 'e6-2', type: 'choice', tag: '单词',
-    q: '"challenge" 的意思是：',
-    options: ['挑战', '变化', '玩笑', '礼物'],
+    q: '"try my best" 的意思是：',
+    options: ['尽我最大努力', '试试我的新笔', '休息一下', '吃一顿大餐'],
     answer: 0,
-    explain: 'challenge 挑战。Rise to the challenge 就是"迎接挑战"。',
+    explain: 'try my best 尽最大努力，正是本单元的标题！做题、比赛都要 try your best。',
   },
   {
     id: 'e6-3', type: 'choice', tag: '句型',
@@ -1025,12 +1030,12 @@ const UNIT_E6: Question[] = [
     answer: 0,
     explain: '对！先自己想一想、试一试，实在不会再请教老师和同学，这样才能真正学会。',
   },
-  {
+    {
     id: 'e6-5', type: 'choice', tag: '单词',
-    q: '"勇敢的"英文是：',
-    options: ['brave', 'quiet', 'lazy', 'angry'],
+    q: '"succeed" 的意思是：',
+    options: ['成功', '失败', '睡觉', '跑步'],
     answer: 0,
-    explain: 'brave 勇敢的；quiet 安静的；lazy 懒惰的；angry 生气的。You are so brave! 你真勇敢！',
+    explain: 'succeed 成功。名言说：If at first you don\'t succeed, try, try again.（一开始不成功，就再试一次）。',
   },
   {
     id: 'e6-6', type: 'choice', tag: '句型',
@@ -1060,12 +1065,12 @@ const UNIT_E6: Question[] = [
     answer: 0,
     explain: 'practice 练习。Practise the piano every day. 每天练习弹钢琴。',
   },
-  {
-    id: 'e6-10', type: 'choice', tag: '谚语',
-    q: '"熟能生巧"这句英文谚语是：',
-    options: ['Practice makes perfect.', 'Practice makes money.', 'Practice makes food.', 'Practice makes friends.'],
+    {
+    id: 'e6-10', type: 'choice', tag: '名言警句',
+    q: '"If at first you don\'t succeed, try, try again." 的意思是：',
+    options: ['如果一开始没成功，就再试一次', '如果你成功了，就不要再试了', '不要尝试新事物', '成功以后就可以休息了'],
     answer: 0,
-    explain: 'Practice makes perfect. 直译是"练习造就完美"，就是熟能生巧的意思。',
+    explain: '这是课本 Fun time 里的名言，作者 William Edward Hickson。失败了没关系，try, try again！',
   },
   {
     id: 'e6-11', type: 'choice', tag: '单词',
@@ -1074,12 +1079,12 @@ const UNIT_E6: Question[] = [
     answer: 1,
     explain: 'give up 就是放弃。Never give up! 永不放弃，是给自己和伙伴最好的加油口号！',
   },
-  {
-    id: 'e6-12', type: 'choice', tag: '单词',
-    q: '"懒惰的"英文是：',
-    options: ['brave', 'lazy', 'quiet', 'angry'],
-    answer: 1,
-    explain: 'lazy 懒惰的；brave 勇敢的，quiet 安静的，angry 生气的。学习上可不能做 lazy 的小孩哦。',
+    {
+    id: 'e6-12', type: 'choice', tag: '语音',
+    q: '本单元语音点：tr 发 /tr/。"try" 开头的 tr 与下面哪个单词相同？',
+    options: ['tree', 'sea', 'bee', 'see'],
+    answer: 0,
+    explain: 'try 和 tree 的 tr 都发 /tr/。同款还有 fr (front)、pr (practice)——本单元三个辅音连缀！',
   },
   {
     id: 'e6-13', type: 'choice', tag: '句型',
@@ -1109,12 +1114,12 @@ const UNIT_E6: Question[] = [
     answer: 0,
     explain: '对！困难像弹簧，你弱它就强；不放弃、多尝试，成功就在前面等你。',
   },
-  {
-    id: 'e6-17', type: 'choice', tag: '单词',
-    q: '"succeed" 的意思是：',
-    options: ['放弃', '失败', '睡觉', '成功'],
-    answer: 3,
-    explain: 'succeed 成功。Believe in yourself and you will succeed. 相信自己，你就会成功！',
+    {
+    id: 'e6-17', type: 'choice', tag: '句型',
+    q: 'When I was four months old, I ______ sick.（我四个月大的时候病得很重。）',
+    options: ['was', 'were', 'am', 'is'],
+    answer: 0,
+    explain: '《我的左脚》故事原句。主语 I 用 was（am 的过去式）。I was... / He was... / We were...',
   },
   {
     id: 'e6-18', type: 'choice', tag: '情感鼓励',
@@ -1123,12 +1128,12 @@ const UNIT_E6: Question[] = [
     answer: 0,
     explain: '伙伴说"我不会"时，为他打气：试一试，永不放弃！Have a try! Never give up!',
   },
-  {
-    id: 'e6-19', type: 'judge', tag: '学习方法',
-    q: '学跳绳、练钢琴，多练几次就会越来越熟练。',
-    options: JUDGE_OPTS,
+    {
+    id: 'e6-19', type: 'choice', tag: '文化常识',
+    q: '故事《My left foot》里，主人公用哪只脚夹着粉笔，写出了第一个字母 A？',
+    options: ['左脚（left foot）', '右脚（right foot）', '两只脚都不用', '他不识字'],
     answer: 0,
-    explain: '对！Practice makes perfect 熟能生巧，进步就藏在每一次练习里。',
+    explain: '主人公只能动自己的左脚，他慢慢用脚趾夹住 yellow chalk（黄色粉笔），写出了字母 A——那是一个通往新世界的钥匙！',
   },
   {
     id: 'e6-20', type: 'choice', tag: '句型',
@@ -1155,12 +1160,12 @@ const UNIT_E7: Question[] = [
     answer: 0,
     explain: 'scientist 科学家，science（科学）+ ist（表示人）。artist 才是艺术家哦。',
   },
-  {
-    id: 'e7-3', type: 'choice', tag: '文化常识',
-    q: '下面哪位中国科学家为我国的航天事业做出了巨大贡献？',
-    options: ['钱学森 Qian Xuesen', '爱因斯坦 Einstein', '牛顿 Newton', '居里夫人 Curie'],
+    {
+    id: 'e7-3', type: 'choice', tag: '单词',
+    q: '"explore" 的意思是：',
+    options: ['探索；探险', '发明', '睡觉', '跑步'],
     answer: 0,
-    explain: '钱学森爷爷是中国航天事业的奠基人，被称为"中国航天之父"。',
+    explain: 'explore 探索。科学家们 explore 大自然和太空（space），不断有新发现。',
   },
   {
     id: 'e7-4', type: 'choice', tag: '文化常识',
@@ -1169,12 +1174,12 @@ const UNIT_E7: Question[] = [
     answer: 0,
     explain: '2015年屠呦呦获得诺贝尔生理学或医学奖，她是第一位获得诺贝尔科学奖项的中国本土科学家。',
   },
-  {
-    id: 'e7-5', type: 'judge', tag: '文化常识',
-    q: '牛顿因为苹果落地受到启发，发现了万有引力。',
-    options: JUDGE_OPTS,
+    {
+    id: 'e7-5', type: 'choice', tag: '单词',
+    q: '"hybrid rice" 的意思是：',
+    options: ['杂交水稻', '杂交玉米', '水果大米', '水稻田'],
     answer: 0,
-    explain: '对！牛顿看到苹果落地，思考"为什么苹果会往下掉"，最终发现了万有引力定律。',
+    explain: 'hybrid rice 杂交水稻。袁隆平爷爷研究（do research on）杂交水稻，让很多人吃饱了饭。',
   },
   {
     id: 'e7-6', type: 'choice', tag: '单词',
@@ -1183,12 +1188,12 @@ const UNIT_E7: Question[] = [
     answer: 0,
     explain: 'invent 发明（创造出以前没有的东西）；discover 才是发现（找到本来就有的东西）。',
   },
-  {
-    id: 'e7-7', type: 'choice', tag: '文化常识',
-    q: '爱迪生经过上千次试验，发明（改良）了：',
-    options: ['电灯泡', '电话', '飞机', '电视'],
+    {
+    id: 'e7-7', type: 'choice', tag: '句型',
+    q: 'This is Tu Youyou, ______ Nobel Prize winner.（这是屠呦呦，一位诺贝尔奖获得者。）',
+    options: ['a', 'an', 'the', '/'],
     answer: 0,
-    explain: '爱迪生试了上千种材料，找到了合适的灯丝，让电灯走进了千家万户。',
+    explain: 'This is ..., a/the ... 是本单元介绍人物的句型。Nobel Prize winner 是"一位"获奖者，用 a。',
   },
   {
     id: 'e7-8', type: 'choice', tag: '句型',
@@ -1204,12 +1209,12 @@ const UNIT_E7: Question[] = [
     answer: 0,
     explain: '对！认真观察、敢于提问、反复试验、不怕失败，这就是科学精神。',
   },
-  {
-    id: 'e7-10', type: 'choice', tag: '词汇',
-    q: '"女科学家" woman scientist 中，表示"女性"的单词是 ______。',
-    options: ['woman', 'man', 'boy', 'girl'],
+    {
+    id: 'e7-10', type: 'choice', tag: '单词',
+    q: '"space" 的意思是：',
+    options: ['太空', '空间站教室', '操场', '大海'],
     answer: 0,
-    explain: '居里夫人（Marie Curie）是一位伟大的女科学家。woman 指"女性"，man 指"男性"，千万别弄混哦。',
+    explain: 'space 太空。科学家乘坐飞船去 explore space（探索太空）。',
   },
   {
     id: 'e7-11', type: 'choice', tag: '文化常识',
@@ -1225,12 +1230,12 @@ const UNIT_E7: Question[] = [
     answer: 1,
     explain: 'science 科学；scientist 科学家，就是 science 加上表示人的 -ist 变来的。',
   },
-  {
-    id: 'e7-13', type: 'choice', tag: '文化常识',
-    q: '发现万有引力的牛顿是哪国的科学家？',
-    options: ['日本 Japan', '美国 America', '英国 England', '中国 China'],
-    answer: 2,
-    explain: '牛顿是英国科学家，他从苹果落地得到启发，发现了万有引力。',
+    {
+    id: 'e7-13', type: 'choice', tag: '单词',
+    q: '"(be) known as" 的意思是：',
+    options: ['被称为；以……闻名', '知道', '认识新朋友', '著名的地点'],
+    answer: 0,
+    explain: '(be) known as 被称为。课本原句：Mr Yuan is known as the "Father of Hybrid Rice".（袁隆平被称为"杂交水稻之父"）。',
   },
   {
     id: 'e7-14', type: 'choice', tag: '单词',
@@ -1253,12 +1258,12 @@ const UNIT_E7: Question[] = [
     answer: 3,
     explain: '爱迪生不怕失败，试了上千次才成功。做事情就要有这股坚持的劲儿！',
   },
-  {
-    id: 'e7-17', type: 'judge', tag: '文化常识',
-    q: '钱学森被称为"杂交水稻之父"。',
+    {
+    id: 'e7-17', type: 'judge', tag: '精神品质',
+    q: '袁隆平爷爷 creative（有创造力）又 hard-working（勤奋），几十年坚持研究水稻。',
     options: JUDGE_OPTS,
-    answer: 1,
-    explain: '错啦！"杂交水稻之父"是袁隆平爷爷；钱学森爷爷为我国航天事业做出巨大贡献。',
+    answer: 0,
+    explain: '对！课本原文：He was creative and hard-working. 他的杂交水稻（hybrid rice）已经养活了许多人。',
   },
   {
     id: 'e7-18', type: 'choice', tag: '精神品质',
@@ -1267,12 +1272,12 @@ const UNIT_E7: Question[] = [
     answer: 0,
     explain: '认真观察是科学研究的第一步。多看看身边的小细节，多问几个为什么，你就有了科学家的眼睛！',
   },
-  {
-    id: 'e7-19', type: 'choice', tag: '单词',
-    q: '"artist" 的意思是：',
-    options: ['艺术家', '科学家', '司机', '医生'],
+    {
+    id: 'e7-19', type: 'choice', tag: '语音',
+    q: '"explore" 开头的 pl 和下面哪个单词发音相同？',
+    options: ['play', 'fly', 'tea', 'key'],
     answer: 0,
-    explain: 'artist 艺术家，art（艺术）+ ist（表示人）。scientist 科学家也是这样构成的哦。',
+    explain: 'explore 和 play 的 pl 都发 /pl/。本单元语音点：fl (fly)、pl (explore)。',
   },
   {
     id: 'e7-20', type: 'judge', tag: '精神品质',
@@ -1327,12 +1332,12 @@ const UNIT_E8: Question[] = [
     answer: 0,
     explain: 'plane 飞机，train 火车，ship 轮船，bike 自行车。',
   },
-  {
-    id: 'e8-7', type: 'choice', tag: '文化常识',
-    q: '贝尔发明了电话（telephone），人们可以用它：',
-    options: ['和远方的人说话', '在水里游泳', '生火做饭', '飞上天空'],
+    {
+    id: 'e8-7', type: 'choice', tag: '单词',
+    q: '"wheel" 的意思是：',
+    options: ['轮子；车轮', '鲸鱼', '翅膀', '窗户'],
     answer: 0,
-    explain: '电话让相隔很远的人能即时通话，不用再等写信送信好多天啦。',
+    explain: 'wheel 轮子。别和 whale（鲸鱼）混淆哦——本单元《The wheel moves on》讲的就是它！',
   },
   {
     id: 'e8-8', type: 'judge', tag: '思维判断',
@@ -1369,12 +1374,12 @@ const UNIT_E8: Question[] = [
     answer: 1,
     explain: 'gunpowder 火药，中国古代四大发明之一，过节放的烟花鞭炮就离不开它。',
   },
-  {
-    id: 'e8-13', type: 'choice', tag: '文化常识',
-    q: '有了指南针（compass），古代人们出海航行时能：',
-    options: ['打电话聊天', '生火做饭', '辨认方向，不迷路', '飞上天空'],
-    answer: 2,
-    explain: 'compass 指南针能指示南北，古代人航海全靠它辨认方向，不会在茫茫大海里迷路。',
+    {
+    id: 'e8-13', type: 'choice', tag: '单词',
+    q: '"traffic lights" 的意思是：',
+    options: ['交通信号灯', '火车轨道', '红绿灯杆下的斑马线', '高速公路'],
+    answer: 0,
+    explain: 'traffic lights 交通信号灯，课本里介绍的伟大发明：有了它，crossing roads became much safer（过马路安全多了）。',
   },
   {
     id: 'e8-14', type: 'choice', tag: '句型',
@@ -1383,26 +1388,26 @@ const UNIT_E8: Question[] = [
     answer: 2,
     explain: '指南针和纸一样，都是中国古代的发明。was invented 意思是"被发明"。',
   },
-  {
+    {
     id: 'e8-15', type: 'choice', tag: '单词',
-    q: '"火车"的英文是：',
-    options: ['bike', 'plane', 'ship', 'train'],
-    answer: 3,
-    explain: 'train 火车，plane 飞机，ship 轮船，bike 自行车，都是常用的交通工具。',
+    q: '"television" 的意思是：',
+    options: ['电视机', '电话机', '望远镜', '电风扇'],
+    answer: 0,
+    explain: 'television 电视机，简称 TV。课本说它是 great inventions around us（身边的伟大发明）之一。',
   },
-  {
-    id: 'e8-16', type: 'judge', tag: '单词',
-    q: '"compass" 的意思是"显微镜"。',
-    options: JUDGE_OPTS,
-    answer: 1,
-    explain: '错啦！compass 是指南针，能指示南北方向；显微镜是另一种观察工具。',
+    {
+    id: 'e8-16', type: 'choice', tag: '文化常识',
+    q: '课本说车轮（wheel）是一个古老的发明，它有多大岁数了？',
+    options: ['超过 5000 年', '500 年', '100 年', '20 年'],
+    answer: 0,
+    explain: '课本原文：It is over 5,000 years old.（车轮有五千多年历史了），它改变了整个世界！',
   },
-  {
-    id: 'e8-17', type: 'judge', tag: '文化常识',
-    q: '蔡伦改进造纸术，让纸变得又轻又便宜。',
+    {
+    id: 'e8-17', type: 'judge', tag: '思维判断',
+    q: '手表、电风扇、洗衣机里都有 wheel（轮子）在工作。',
     options: JUDGE_OPTS,
     answer: 0,
-    explain: '对！东汉的蔡伦改进造纸术，用便宜的材料造出又轻又好写的纸，读书写字方便多了。',
+    explain: '对！课本原文：We can find wheels in a watch, a clock, an electric fan and a washing machine.——车轮无处不在！',
   },
   {
     id: 'e8-18', type: 'choice', tag: '单词',
@@ -1443,12 +1448,12 @@ const UNIT_E9: Question[] = [
     answer: 0,
     explain: 'mouse 既指老鼠也指鼠标——因为拖着长长的线，样子像小老鼠。',
   },
-  {
+    {
     id: 'e9-3', type: 'choice', tag: '句型',
-    q: 'You can ______ the internet to find information.（你可以上网查资料。）',
-    options: ['search', 'eat', 'sleep', 'wash'],
+    q: 'You can ______ "send" to email the file.（你可以点击"发送"把文件发出去。）',
+    options: ['click', 'clean', 'check', 'close'],
     answer: 0,
-    explain: 'search the internet 上网搜索。search 搜索、查找，查资料用 search。',
+    explain: 'click 点击。本单元语音点就是它：ck 发 /k/（click）。',
   },
   {
     id: 'e9-4', type: 'judge', tag: '用眼健康',
@@ -1471,12 +1476,12 @@ const UNIT_E9: Question[] = [
     answer: 1,
     explain: '错！密码是重要的秘密，绝对不能告诉陌生人，也不能告诉除爸妈外的任何人。',
   },
-  {
+    {
     id: 'e9-7', type: 'choice', tag: '单词',
-    q: '"screen" 的意思是：',
-    options: ['屏幕', '鼠标', '主机', '键盘'],
+    q: '"delete" 的意思是：',
+    options: ['删除', '下载', '发明', '复制'],
     answer: 0,
-    explain: 'screen 屏幕。Don\'t sit too close to the screen. 别坐得离屏幕太近。',
+    explain: 'delete 删除。课本里星仔的弟弟总是 delete（删掉）他的照片，所以他去找西蒙求助啦。',
   },
   {
     id: 'e9-8', type: 'choice', tag: '情景对话',
@@ -1499,12 +1504,12 @@ const UNIT_E9: Question[] = [
     answer: 0,
     explain: '对！电脑是学习的好帮手，但要约定好使用时间，做时间的小主人。',
   },
-  {
+    {
     id: 'e9-11', type: 'choice', tag: '单词',
-    q: '"information" 的意思是：',
-    options: ['电脑', '信息', '游戏', '邮箱'],
-    answer: 1,
-    explain: 'information 信息。search the internet to find information 上网查资料，就是在找信息。',
+    q: '"laptop" 是指哪种电脑？',
+    options: ['笔记本电脑，可以随身携带', '台式游戏机', '超大显示器', '老式收音机'],
+    answer: 0,
+    explain: 'laptop 笔记本电脑。lap 是膝盖，可以放在膝盖上用的电脑就是 laptop，方便随身带。',
   },
   {
     id: 'e9-12', type: 'choice', tag: '单词',
@@ -1534,12 +1539,12 @@ const UNIT_E9: Question[] = [
     answer: 2,
     explain: '陌生人的链接可能不安全，不能随便点，要马上告诉爸爸妈妈，做个聪明的上网小达人。',
   },
-  {
-    id: 'e9-16', type: 'choice', tag: '情景对话',
-    q: '—I want to find information about pandas. —______',
-    options: ['You can go to bed.', 'You can eat bamboo.', 'You can wash clothes.', 'You can search the internet.'],
-    answer: 3,
-    explain: 'search the internet 上网搜索。用 You can...（你可以……）给同伴出个主意吧。',
+    {
+    id: 'e9-16', type: 'choice', tag: '单词',
+    q: '"best-known" 的意思是：',
+    options: ['最著名的', '最好的朋友', '最重的', '最快的'],
+    answer: 0,
+    explain: 'best-known 最著名的。课本里说 ENIAC 是 the best-known early computer（最著名的早期计算机）。',
   },
   {
     id: 'e9-17', type: 'judge', tag: '安全上网',
@@ -1562,12 +1567,12 @@ const UNIT_E9: Question[] = [
     answer: 0,
     explain: 'send 发送，an email 一封电子邮件。send an email 发邮件，比寄信快多啦。',
   },
-  {
-    id: 'e9-20', type: 'judge', tag: '用眼健康',
-    q: '用电脑学习30分钟左右，就该休息一下，远眺放松眼睛。',
+    {
+    id: 'e9-20', type: 'judge', tag: '安全上网',
+    q: '书里建议：不要一边用电脑一边喝牛奶或其他饮料。',
     options: JUDGE_OPTS,
     answer: 0,
-    explain: '对！用眼30分钟左右就休息一下，看看远处的绿树，做做眼保健操，眼睛才明亮。',
+    explain: '对！西蒙的建议：do not have milk or other drinks while using the computer.——液体洒进电脑会弄坏它。',
   },
 ]
 
@@ -1587,12 +1592,12 @@ const UNIT_E10: Question[] = [
     answer: 0,
     explain: 'turn off 关掉（电器），turn on 打开。随手关灯，节约用电从小事做起。',
   },
-  {
-    id: 'e10-3', type: 'judge', tag: '环保行动',
-    q: '垃圾分类能让更多垃圾被回收利用。',
-    options: JUDGE_OPTS,
+    {
+    id: 'e10-3', type: 'choice', tag: '句型',
+    q: 'Do not throw the old toys away. Give them to little kids so they can play. It\'s a great way to ______.（把旧玩具送给小朋友玩，这是______的好办法。）',
+    options: ['reuse', 'reduce', 'recycle', 'refuse'],
     answer: 0,
-    explain: '对！分类投放后，纸、塑料、金属能被送去回收再利用，减少浪费和污染。',
+    explain: 'reuse 再利用。环保歌唱道：旧玩具别扔掉，送给小朋友玩——这就是 reuse！',
   },
   {
     id: 'e10-4', type: 'choice', tag: '单词',
@@ -1622,12 +1627,12 @@ const UNIT_E10: Question[] = [
     answer: 0,
     explain: '对！刷牙时应该用杯子接水或先关上水龙头，一个水龙头一分钟能流出好几升水呢。',
   },
-  {
+    {
     id: 'e10-8', type: 'choice', tag: '单词',
-    q: '"垃圾"的英文是：',
-    options: ['rubbish', 'water', 'money', 'food'],
+    q: '"reduce" 的意思是：',
+    options: ['减少', '重复使用', '回收', '增加'],
     answer: 0,
-    explain: 'rubbish 垃圾（英式常用）；美式常说 trash 或 garbage。Don\'t drop rubbish. 别乱扔垃圾。',
+    explain: 'reduce 减少。环保歌里说：坐公交或步行上学，就是减少污染的好办法（a great way to reduce）。',
   },
   {
     id: 'e10-9', type: 'choice', tag: '环保词汇',
@@ -1643,12 +1648,12 @@ const UNIT_E10: Question[] = [
     answer: 0,
     explain: '对！步行、骑车、坐公共交通都是绿色出行，少开私家车，天空会更蓝。',
   },
-  {
+    {
     id: 'e10-11', type: 'choice', tag: '单词',
-    q: '"Earth" 的意思是：',
-    options: ['月亮', '地球', '太阳', '星星'],
-    answer: 1,
-    explain: 'Earth 地球，我们共同的家园。保护地球，就是保护我们自己。',
+    q: '"throw away" 的意思是：',
+    options: ['扔掉', '捡起来', '关掉', '种下去'],
+    answer: 0,
+    explain: 'throw away 扔掉。环保歌里唱：Do not throw the old toys away.——旧玩具别扔，送给小朋友玩！',
   },
   {
     id: 'e10-12', type: 'choice', tag: '单词',
@@ -1685,12 +1690,12 @@ const UNIT_E10: Question[] = [
     answer: 0,
     explain: '对！滴水虽小，一天下来也能浪费好多水。关紧水龙头，节约每一滴水。',
   },
-  {
-    id: 'e10-17', type: 'choice', tag: '单词',
-    q: '"金属"的英文是：',
-    options: ['plastic', 'paper', 'glass', 'metal'],
-    answer: 3,
-    explain: 'metal 金属。paper 纸、glass 玻璃、plastic 塑料，这些都是可以回收利用（recycle）的材料。',
+    {
+    id: 'e10-17', type: 'judge', tag: '环保行动',
+    q: '把塑料袋扔进大海，鲸鱼和海龟会误食生病，所以塑料袋不能乱扔。',
+    options: JUDGE_OPTS,
+    answer: 0,
+    explain: '对！课本故事《Baggie》里，鲸鱼和海龟误吞了塑料袋 Baggie 都很难受。最后小男孩把它捡起来做成了风筝！',
   },
   {
     id: 'e10-18', type: 'choice', tag: '句型',
@@ -1699,12 +1704,12 @@ const UNIT_E10: Question[] = [
     answer: 0,
     explain: 'use 用。use cloth bags instead of plastic ones 用布袋代替塑料袋，instead of 意思是"代替"。',
   },
-  {
-    id: 'e10-19', type: 'judge', tag: '绿色出行',
-    q: '坐公交车、地铁出门，比每人开一辆私家车更环保。',
-    options: JUDGE_OPTS,
+    {
+    id: 'e10-19', type: 'choice', tag: '单词',
+    q: '"pick up" 的意思是：',
+    options: ['捡起', '举起', '放下', '扔掉'],
     answer: 0,
-    explain: '对！公交、地铁一次能载很多人，人均尾气少得多，是绿色的出行方式。',
+    explain: 'pick up 捡起。故事结尾小男孩说：Plastic bags should not lie around.（塑料袋不能乱丢），然后 picked Baggie up 把它做成了风筝！',
   },
   {
     id: 'e10-20', type: 'choice', tag: '环保行动',
