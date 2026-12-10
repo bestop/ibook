@@ -260,7 +260,7 @@ function TaskRow({
       ) : (
         <span className="h-6 w-6 shrink-0 rounded-full border-2 border-[#E3EAF3] bg-white" />
       )}
-      <span className="shrink-0 text-xl leading-none">{emoji}</span>
+      <span className="shrink-0 text-lg leading-none">{emoji}</span>
       <span className="min-w-0 flex-1">
         <span className={`block truncate text-sm font-black ${done ? 'text-sage-800' : 'text-[#3E4A5C]'}`}>{name}</span>
         {sub && <span className="mt-0.5 block text-[11px] font-bold text-gray-400">{sub}</span>}
@@ -321,6 +321,7 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
   const taskDoneCount = [dailyDone.level, dailyDone.minutes, dailyDone.review, dailyDone.variant].filter(Boolean).length
 
   const gradeText = GRADE_LABELS[textbook.gradeNum] ?? `${textbook.gradeNum}年级`
+  const badgeGotCount = HOME_BADGES.filter((a) => achievements.includes(a.id)).length
   const pubOptions = availablePublisherOptions(textbook.gradeNum, textbook.term)
   const currentPub = pubOptions.find((p) => p.key === textbook.publisher)
   const pubText = currentPub ? SHORT_PUB_LABEL[currentPub.key] : '全部版本'
@@ -365,13 +366,9 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
         <motion.section
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="home-banner relative overflow-hidden rounded-[1.75rem] border border-apricot-900/[0.08] p-5 shadow-[0_14px_34px_rgba(125,85,39,0.12)] sm:p-6"
+          className="home-banner relative overflow-hidden rounded-[1.75rem] border border-apricot-900/[0.08] p-4 shadow-[0_14px_34px_rgba(125,85,39,0.12)] sm:p-5"
         >
-          {/* 装饰：云朵与小帆船（手账角落小贴纸，低调不抢信息） */}
-          <span aria-hidden className="pointer-events-none absolute right-2 top-2 select-none text-2xl opacity-70">☁️</span>
-          <span aria-hidden className="pointer-events-none absolute bottom-3 left-[42%] select-none text-xl opacity-50">⛵</span>
-
-          <div className="flex items-start gap-3">
+          <div className="flex items-center gap-3">
             <div className="min-w-0 flex-1">
               {/* 日期行：手账扉页的日期钢笔字 */}
               <p className="text-[11px] font-black tracking-[0.12em] text-apricot-800/60">
@@ -390,7 +387,7 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
               </div>
 
               {/* 成长简报行：今日时长/星星/连续天数，信息从伙伴卡上提一层 */}
-              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
                 <span className="flex items-center gap-1 rounded-full bg-white/75 px-2.5 py-1 text-[11px] font-black text-apricot-800 shadow-[0_1px_4px_rgba(125,85,39,0.08)]">
                   ⏱ 今日 {minutes} 分钟
                 </span>
@@ -407,7 +404,7 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
             </div>
 
             {/* 右侧伙伴形象 + 白色气泡（参考图同构；未领养时手账贴纸插画） */}
-            <div className="relative mr-1 shrink-0 pt-6 sm:mr-2 sm:pt-8">
+            <div className="relative mr-1 shrink-0 pt-2 sm:mr-2 sm:pt-3">
               {pet && petProg ? (
                 <>
                   <motion.div
@@ -433,17 +430,17 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
                 <motion.div
                   animate={{ y: [0, -8, 0] }}
                   transition={{ repeat: Infinity, duration: 3.4, ease: 'easeInOut' }}
-                  className="relative mr-1 shrink-0 pt-6 sm:mr-2 sm:pt-8"
+                  className="relative"
                 >
                   {/* 手账贴纸插画：书中小岛（与奶油杏黄横幅同色系） */}
-                  <span aria-hidden className="dl-tape absolute -top-0.5 left-1/2 z-10 -translate-x-1/2" />
+                  <span aria-hidden className="dl-tape absolute -top-1.5 left-1/2 z-10 -translate-x-1/2" />
                   <img
                     src="/illus/hero-island.webp"
                     alt=""
-                    width={118}
-                    height={118}
+                    width={104}
+                    height={104}
                     draggable={false}
-                    className="block h-[118px] w-[118px] rounded-[2rem] bg-white/85 p-1.5 shadow-[0_12px_24px_rgba(125,85,39,0.2)] ring-1 ring-white/80 sm:h-[136px] sm:w-[136px]"
+                    className="block h-[104px] w-[104px] rounded-[2rem] bg-white/85 p-1.5 shadow-[0_12px_24px_rgba(125,85,39,0.2)] ring-1 ring-white/80 sm:h-[124px] sm:w-[124px]"
                   />
                 </motion.div>
               )}
@@ -473,24 +470,14 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
                   成长值 {petProg.cur} / {petProg.need}
                 </span>
                 <Progress value={petProg.pct * 100} className="mt-1 h-3.5 rounded-full bg-[#E9EFF6] [&>div]:bg-gradient-to-r [&>div]:from-apricot-400 [&>div]:to-apricot-500" />
-                <span className="mt-2.5 flex items-center gap-4">
-                  <span className="flex items-baseline gap-1">
-                    <span className="text-[11px] font-bold text-gray-400">我的金币</span>
-                    <span className="text-2xl font-black text-apricot-500">🪙 {coins}</span>
-                  </span>
-                  <span className="hidden h-6 w-px bg-[#E9EFF6] sm:block" />
-                  <span className="hidden items-center gap-3 text-xs font-black text-gray-500 sm:flex">
-                    <span title="星星总数">⭐ {stars}</span>
-                    <span title="连续签到">🔥 {streak} 天</span>
-                  </span>
-                </span>
+                <span className="mt-1.5 block text-[11px] font-bold text-gray-400">陪它闯关，一起攒成长值吧～</span>
               </span>
               <span className="shrink-0 self-center text-lg font-black text-gray-300">›</span>
             </button>
           ) : (
-            <div className="flex items-center gap-4">
-              <span className="flex h-[92px] w-[92px] shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-sage-50 to-sage-100 text-5xl ring-1 ring-sage-900/[0.06]">🐾</span>
-              <div className="min-w-0 flex-1">
+            <div className="flex flex-col items-center gap-2.5 py-1 text-center sm:flex-row sm:gap-5 sm:text-left">
+              <span className="flex h-[84px] w-[84px] shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-sage-50 to-sage-100 text-4xl ring-1 ring-sage-900/[0.06] sm:h-[92px] sm:w-[92px] sm:text-5xl">🐾</span>
+              <div className="min-w-0">
                 <p className="text-lg font-black text-[#3E4A5C]">还没有学习伙伴</p>
                 <p className="mt-0.5 text-xs font-bold text-gray-400">领养一只小猫或小狗，让它陪你一起闯关成长～</p>
                 <button
@@ -511,8 +498,6 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
           transition={{ delay: 0.08 }}
           className="home-card relative mt-4 rounded-[1.75rem] p-4 sm:p-5"
         >
-          {/* 手账纸胶带：卡片顶端斜贴一条，呼应内页质感 */}
-          <span aria-hidden className="dl-tape absolute -top-2 left-7" />
           <div className="flex items-center justify-between">
             <h2 className="flex items-center gap-2 text-base font-black text-[#3E4A5C]">
               <IconChip tone="sky" size="md">⛵</IconChip> 今日成长任务
@@ -576,7 +561,6 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
           <div className="mb-3 flex flex-wrap items-center gap-2">
             <IconChip tone="amber" size="md">🎁</IconChip>
             <h2 className="text-base font-black text-[#3E4A5C]">积分商城</h2>
-            <span className="hidden text-[11px] font-bold text-gray-400 sm:block">攒金币，换心愿礼物</span>
             <span className="ml-auto flex items-center gap-2">
               <span className="rounded-full bg-apricot-50 px-2.5 py-1 text-xs font-black text-apricot-600 ring-1 ring-apricot-100" title="金币可在礼物屋兑换奖励">🪙 {coins}</span>
               <button
@@ -594,7 +578,7 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
                 whileTap={{ scale: 0.95 }}
                 onClick={() => { sfx.click(); onOpenGifts() }}
                 title={r.desc}
-                className="rounded-2xl bg-[#EEF3F9] px-2 py-3.5 text-center transition-colors hover:bg-[#F7F1E3]"
+                className="rounded-2xl bg-[#EEF3F9] px-2 py-3.5 text-center transition-colors hover:bg-[#E4EBF5]"
               >
                 <span className="block text-3xl leading-none">{r.emoji}</span>
                 <span className="mt-1.5 block truncate text-xs font-black text-[#3E4A5C]">{r.name}</span>
@@ -614,6 +598,7 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
           <div className="mb-3 flex items-center gap-2">
             <IconChip tone="amber" size="md">🏅</IconChip>
             <h2 className="text-base font-black text-[#3E4A5C]">我的学习徽章</h2>
+            <span className="rounded-full bg-[#EEF3F9] px-2 py-0.5 text-[11px] font-black text-gray-500">已解锁 {badgeGotCount}/5</span>
             <button
               onClick={() => { sfx.click(); onOpenAchievements() }}
               className="ml-auto rounded-full bg-[#996830] px-3.5 py-1.5 text-xs font-black text-white shadow-[0_3px_0_0_rgba(125,85,39,0.5)] transition-transform active:translate-y-[2px] active:shadow-none"
@@ -636,6 +621,7 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
                     {a.emoji}
                   </span>
                   <span className={`truncate text-center text-[11px] font-black ${got ? 'text-[#3E4A5C]' : 'text-gray-400'}`}>{a.name}</span>
+                  <span className="line-clamp-2 text-center text-[10px] font-bold leading-tight text-gray-400">{a.desc}</span>
                 </div>
               )
             })}
@@ -649,7 +635,6 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
           transition={{ delay: 0.15 }}
           className="home-card relative mt-4 rounded-[1.75rem] p-4 sm:p-5"
         >
-          <span aria-hidden className="dl-tape absolute -top-2 right-8" />
           <div className="mb-3 flex items-center gap-2">
             <IconChip tone="violet" size="md">📚</IconChip>
             <h2 className="text-base font-black text-[#3E4A5C]">学习中心</h2>
@@ -676,7 +661,7 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
                 <span className="text-2xl leading-none">{it.emoji}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-black text-[#3E4A5C]">{it.name}</span>
-                  <span className="block text-[11px] font-bold text-gray-400">{it.desc}</span>
+                  <span className="block text-[11px] font-bold text-gray-500">{it.desc}</span>
                 </span>
                 <span className="text-lg font-black text-gray-300">›</span>
               </motion.button>
@@ -737,7 +722,7 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
             </button>
           </div>
         ) : (
-          <div className="mt-5 flex flex-col gap-4">
+          <div className="mt-4 flex flex-col gap-3">
             {visibleSubjects.map((subject, i) => {
               const t = THEME[subject.theme]
               const stats = subjectStats(levels, subject.id)
@@ -752,47 +737,47 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
                     sfx.click()
                     onSelectSubject(subject.id)
                   }}
-                  className="home-card w-full rounded-[1.75rem] p-5 text-left"
+                  className="home-card w-full rounded-[1.75rem] p-4 text-left sm:p-5"
                 >
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-3 sm:gap-4">
                     <motion.span
                       animate={{ rotate: [0, -6, 6, 0] }}
                       transition={{ repeat: Infinity, duration: 4.5, delay: i * 0.8, ease: 'easeInOut' }}
                       className="shrink-0"
                     >
-                      <IconChip tone={CHIP_TONE[subject.theme]} size="lg" className="h-[72px] w-[72px] text-4xl sm:h-20 sm:w-20 sm:text-5xl">
+                      <IconChip tone={CHIP_TONE[subject.theme]} size="lg" className="h-[60px] w-[60px] text-3xl sm:h-[68px] sm:w-[68px] sm:text-4xl">
                         {subject.emoji}
                       </IconChip>
                     </motion.span>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <p className="text-xl font-black text-[#3E4A5C] sm:text-2xl">{subject.name}岛</p>
+                        <p className="text-lg font-black text-[#3E4A5C] sm:text-xl">{subject.name}岛</p>
                         {subject.badge && (
                           <span className="rounded-full bg-lilac-100 px-2 py-0.5 text-[10px] font-black text-lilac-500">
                             {subject.badge}
                           </span>
                         )}
-                        <span className="rounded-full bg-[#F7F1E3] px-2 py-0.5 text-[10px] font-black text-gray-500">
+                        <span className="rounded-full bg-[#E9EFF6] px-2 py-0.5 text-[10px] font-black text-gray-500">
                           {subject.grade}
                         </span>
                       </div>
-                      <p className="mt-0.5 truncate text-xs font-bold text-gray-400 sm:text-sm">
+                      <p className="mt-0.5 truncate text-xs font-bold text-gray-400">
                         {KID_LINES[subject.id] ?? subject.tagline}
                       </p>
-                      <div className="mt-1.5 flex items-center gap-1.5 text-sm font-black">
+                      <div className="mt-1.5 flex items-center gap-1.5 text-[13px] font-black">
                         <span className="text-apricot-500">⭐ {stats.stars}</span>
                         <span className="text-gray-300">·</span>
                         <span className="text-gray-400">✅ {stats.completed}/{stats.total} 关</span>
                       </div>
+                      <Progress value={(stats.completed / stats.total) * 100} className={`mt-1.5 h-2 rounded-full ${t.bar}`} />
                     </div>
+                    <span
+                      className={`flex h-[78px] w-[68px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-2xl text-white transition-transform active:translate-y-[3px] active:shadow-none sm:h-[84px] sm:w-[78px] ${t.btn}`}
+                    >
+                      <span className="text-lg leading-none sm:text-xl">🚀</span>
+                      <span className="text-[11px] font-black leading-none sm:text-xs">{stats.completed > 0 ? '继续冒险' : '出发冒险'}</span>
+                    </span>
                   </div>
-                  <Progress value={(stats.completed / stats.total) * 100} className={`mt-3 h-2.5 rounded-full ${t.bar}`} />
-                  <span
-                    className={`mt-3.5 flex items-center justify-center gap-1.5 rounded-2xl py-3 text-base font-black text-white transition-transform active:translate-y-[3px] active:shadow-none sm:text-lg ${t.btn}`}
-                  >
-                    {stats.completed > 0 ? '继续冒险' : '出发冒险'}
-                    <span className="text-xl">🚀</span>
-                  </span>
                 </motion.button>
               )
             })}
