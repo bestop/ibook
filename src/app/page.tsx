@@ -24,7 +24,7 @@ import AnalyticsView from '@/components/game/analytics-view'
 import KmapView from '@/components/game/kmap-view'
 import VariantView from '@/components/game/variant-view'
 import type { VariantEntry } from '@/components/game/variant-view'
-import { getSubject, buildLevelQuestions, buildDailyQuestions } from '@/lib/questions'
+import { getSubject, buildLevelQuestions, buildDailyQuestions, subjectsFor } from '@/lib/questions'
 import type { SubjectId } from '@/lib/questions'
 import { ACHIEVEMENTS, useGame, totalStars } from '@/lib/game'
 import { petLevelProgress, petStageIndexOf, petStageOf, PET_STAGES } from '@/lib/pet'
@@ -86,6 +86,16 @@ export default function Home() {
   const pet = useGame((s) => s.pet)
   const textbook = useGame((s) => s.textbook)
   const [petEvent, setPetEvent] = useState<PetEvent | null>(null)
+
+  // 教材筛选联动（Task 50-R7）：顶栏年级/上下册/版本切换后，「同步学习」页当前科目岛
+  // 可能不在新筛选范围内（或从侧栏直入未选岛）——自动跳到该筛选的第一座岛，选择即时生效
+  const visibleSubjects = useMemo(() => subjectsFor(textbook), [textbook])
+  useEffect(() => {
+    if (view.name !== 'map') return
+    if (visibleSubjects.some((s) => s.id === subject)) return
+    const first = visibleSubjects[0]
+    if (first) setSubject(first.id)
+  }, [view.name, visibleSubjects, subject])
 
   // 宠物事件（升级/剧情解锁）逐条弹出：队列里有事件且当前无弹窗时取出第一条
   useEffect(() => {
