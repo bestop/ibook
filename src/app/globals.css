@@ -47,15 +47,15 @@ html {
    全局协调层：两端统一背景与中性影（高级优雅协调）
    ============================================ */
 
-/* 奶油暖纸底（Task 50 学习手账）：更干净的奶油白 + 细点阵内页肌理，
-   全站唯一页面底色，卡片承担色彩、底色保持安静 */
+/* 奶油白画布（Task 50 参考图对齐）：近白暖调 + 极淡点阵，
+   与浅雾霾蓝侧栏同属近白族，差异交给白卡与描边表达 */
 .dl-paper {
-  background-color: #faf5ea;
+  background-color: #faf8f4;
   background-image:
-    radial-gradient(circle, rgba(216, 200, 168, 0.18) 1.2px, rgba(216, 200, 168, 0) 2.2px) 0 0 / 44px 44px,
-    radial-gradient(circle at 12% 6%, rgba(255, 255, 255, 0.75) 0, rgba(255, 255, 255, 0) 18%),
-    radial-gradient(circle at 88% 9%, rgba(255, 255, 255, 0.65) 0, rgba(255, 255, 255, 0) 16%),
-    linear-gradient(180deg, #f7f1e3 0%, #faf5ea 32%, #f9f4e8 64%, #f5eedd 100%);
+    radial-gradient(circle, rgba(196, 188, 168, 0.10) 1.1px, rgba(196, 188, 168, 0) 2.1px) 0 0 / 44px 44px,
+    radial-gradient(circle at 12% 6%, rgba(255, 255, 255, 0.8) 0, rgba(255, 255, 255, 0) 20%),
+    radial-gradient(circle at 88% 9%, rgba(255, 255, 255, 0.7) 0, rgba(255, 255, 255, 0) 18%),
+    linear-gradient(180deg, #f8f6f1 0%, #faf8f4 40%, #faf8f4 70%, #f8f5ef 100%);
   background-attachment: fixed;
 }
 
