@@ -120,7 +120,7 @@ export default function KmapView({ onStartLevel, onGoHome }: KmapViewProps) {
   }
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-3 pb-28 pt-4">
+    <div className="mx-auto w-full max-w-5xl px-3 pb-28 pt-4 sm:px-5 lg:px-6">
       <Button
         size="sm"
         variant="outline"
@@ -139,7 +139,7 @@ export default function KmapView({ onStartLevel, onGoHome }: KmapViewProps) {
           <div className="flex items-center gap-2">
             <span className="text-3xl leading-none">🗺️</span>
             <div>
-              <h2 className="text-lg font-black text-[#4A443B]">知识地图</h2>
+              <h2 className="text-lg font-black text-[#3E4A5C]">知识地图</h2>
               <p className="text-xs font-bold text-gray-400">发现薄弱点，找到学习方向</p>
             </div>
           </div>
@@ -213,7 +213,7 @@ export default function KmapView({ onStartLevel, onGoHome }: KmapViewProps) {
       <div className="mb-3 rounded-3xl border-2 border-gray-200 bg-white p-4">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="flex flex-wrap items-center gap-1.5 text-sm font-black text-[#4A443B]">
+            <p className="flex flex-wrap items-center gap-1.5 text-sm font-black text-[#3E4A5C]">
               {active.grade}
               {active.name}
               <span className="rounded-full bg-sage-50 px-2 py-0.5 text-[10px] font-black text-sage-600 ring-1 ring-sage-100">
@@ -241,7 +241,7 @@ export default function KmapView({ onStartLevel, onGoHome }: KmapViewProps) {
           className="mb-4 rounded-3xl border-2 border-lilac-200 bg-gradient-to-b from-lilac-50 to-white p-4"
         >
           <p className="text-xs font-black text-lilac-500">✨ AI 推荐补漏</p>
-          <p className="mt-1.5 text-[15px] font-black leading-relaxed text-[#4A443B]">
+          <p className="mt-1.5 text-[15px] font-black leading-relaxed text-[#3E4A5C]">
             优先复习 <span className="text-lilac-600">{data.recommend.tag}</span>
           </p>
           <p className="mt-1 text-xs font-bold text-gray-500">前置知识：{data.recommend.prereq}</p>
@@ -259,7 +259,7 @@ export default function KmapView({ onStartLevel, onGoHome }: KmapViewProps) {
       )}
 
       {/* 单元目录 */}
-      <p className="mb-2 text-sm font-black text-[#4A443B]">📚 单元目录</p>
+      <p className="mb-2 text-sm font-black text-[#3E4A5C]">📚 单元目录</p>
       <div className="flex flex-col gap-3">
         {data.units.map((u, ui) => {
           const tone = UNIT_TONE[u.state]
@@ -277,7 +277,7 @@ export default function KmapView({ onStartLevel, onGoHome }: KmapViewProps) {
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-[15px] font-black text-[#4A443B]">
+                    <p className="text-[15px] font-black text-[#3E4A5C]">
                       {u.emoji} {u.name}
                     </p>
                     <span className={`rounded-full px-2 py-0.5 text-[11px] font-black ${tone.chip}`}>{u.stateLabel}</span>

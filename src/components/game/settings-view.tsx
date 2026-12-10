@@ -18,20 +18,20 @@ interface SettingsViewProps {
 
 export default function SettingsView({ soundOn, onToggleSound, onOpenGuide, onOpenAccount }: SettingsViewProps) {
   return (
-    <div className="mx-auto w-full max-w-2xl px-3 pb-28 pt-4">
+    <div className="mx-auto w-full max-w-5xl px-3 pb-28 pt-4 sm:px-5 lg:px-6">
       {/* 页头（与截图「图标 + 标题 + 副标题」页头同构） */}
-      <div className="mb-4 flex items-center gap-3 rounded-3xl border-2 border-[#EDE4D3] bg-white/90 p-4 dl-shadow-lift">
+      <div className="mb-4 flex items-center gap-3 rounded-3xl border-2 border-[#E3EAF3] bg-white/90 p-4 dl-shadow-lift">
         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sage-50 text-2xl">⚙️</span>
         <div className="min-w-0 flex-1">
-          <h2 className="text-lg font-black text-[#4A443B]">偏好设置</h2>
+          <h2 className="text-lg font-black text-[#3E4A5C]">偏好设置</h2>
           <p className="mt-0.5 text-xs font-bold text-gray-500">教材、音效和账号，都从这里调整</p>
         </div>
       </div>
 
       <div className="space-y-3">
         {/* 学习内容：教材切换（全局状态，与顶栏/首页筛选药丸共用） */}
-        <section className="rounded-3xl border-2 border-[#EDE4D3] bg-white/90 p-4 dl-shadow-lift">
-          <p className="flex items-center gap-2 text-sm font-black text-[#4A443B]">
+        <section className="rounded-3xl border-2 border-[#E3EAF3] bg-white/90 p-4 dl-shadow-lift">
+          <p className="flex items-center gap-2 text-sm font-black text-[#3E4A5C]">
             <IconChip tone="sky" size="sm">📚</IconChip> 学习内容
           </p>
           <p className="mt-1 text-xs font-bold text-gray-500">切换年级、册别和版本，科目岛会跟着变化</p>
@@ -41,9 +41,9 @@ export default function SettingsView({ soundOn, onToggleSound, onOpenGuide, onOp
         </section>
 
         {/* 音效 */}
-        <section className="flex items-center justify-between gap-3 rounded-3xl border-2 border-[#EDE4D3] bg-white/90 p-4 dl-shadow-lift">
+        <section className="flex items-center justify-between gap-3 rounded-3xl border-2 border-[#E3EAF3] bg-white/90 p-4 dl-shadow-lift">
           <div className="min-w-0">
-            <p className="flex items-center gap-2 text-sm font-black text-[#4A443B]">
+            <p className="flex items-center gap-2 text-sm font-black text-[#3E4A5C]">
               <IconChip tone="violet" size="sm">🔊</IconChip> 答题音效
             </p>
             <p className="mt-1 text-xs font-bold text-gray-500">{soundOn ? '当前开启：答对、金币和庆祝都有声音' : '当前关闭：安静学习不打扰'}</p>
@@ -62,9 +62,9 @@ export default function SettingsView({ soundOn, onToggleSound, onOpenGuide, onOp
         </section>
 
         {/* 家长：使用指南 */}
-        <section className="flex items-center justify-between gap-3 rounded-3xl border-2 border-[#EDE4D3] bg-white/90 p-4 dl-shadow-lift">
+        <section className="flex items-center justify-between gap-3 rounded-3xl border-2 border-[#E3EAF3] bg-white/90 p-4 dl-shadow-lift">
           <div className="min-w-0">
-            <p className="flex items-center gap-2 text-sm font-black text-[#4A443B]">
+            <p className="flex items-center gap-2 text-sm font-black text-[#3E4A5C]">
               <IconChip tone="amber" size="sm">👨‍👩‍👧</IconChip> 家长指南
             </p>
             <p className="mt-1 text-xs font-bold text-gray-500">每天玩多久、奖励怎么用，看这一篇就够了</p>
@@ -78,9 +78,9 @@ export default function SettingsView({ soundOn, onToggleSound, onOpenGuide, onOp
         </section>
 
         {/* 账号与云端同步 */}
-        <section className="flex items-center justify-between gap-3 rounded-3xl border-2 border-[#EDE4D3] bg-white/90 p-4 dl-shadow-lift">
+        <section className="flex items-center justify-between gap-3 rounded-3xl border-2 border-[#E3EAF3] bg-white/90 p-4 dl-shadow-lift">
           <div className="min-w-0">
-            <p className="flex items-center gap-2 text-sm font-black text-[#4A443B]">
+            <p className="flex items-center gap-2 text-sm font-black text-[#3E4A5C]">
               <IconChip tone="green" size="sm">👤</IconChip> 账号与云端同步
             </p>
             <p className="mt-1 text-xs font-bold text-gray-500">登录后进度云端保存，网页与小程序同一账号互通</p>

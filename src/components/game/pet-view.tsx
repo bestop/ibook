@@ -32,12 +32,12 @@ function AdoptFlow() {
   const suggestions = kind ? PET_NAME_SUGGESTIONS[kind] : []
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 pb-28 pt-6">
+    <div className="mx-auto w-full max-w-5xl px-3 pb-28 pt-6 sm:px-5 lg:px-6">
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="text-center">
         <motion.p animate={{ rotate: [0, -6, 6, 0] }} transition={{ repeat: Infinity, duration: 2.4 }} className="text-5xl">
           🥚
         </motion.p>
-        <h1 className="mt-2 text-2xl font-black text-[#4A443B]">遇见你的冒险伙伴</h1>
+        <h1 className="mt-2 text-2xl font-black text-[#3E4A5C]">遇见你的冒险伙伴</h1>
         <p className="mt-1 text-sm font-bold text-gray-500">
           完成学习任务就能帮它长大，还能解锁专属冒险剧情！
         </p>

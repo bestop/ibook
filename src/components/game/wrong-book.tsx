@@ -157,7 +157,7 @@ export default function WrongBook({ onStartReview, onOpenVariant, onBack }: Wron
   }
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-3 pb-24 pt-4">
+    <div className="mx-auto w-full max-w-5xl px-3 pb-24 pt-4 sm:px-5 lg:px-6">
       <Button
         size="sm"
         variant="outline"
@@ -172,7 +172,7 @@ export default function WrongBook({ onStartReview, onOpenVariant, onBack }: Wron
       <div className="mb-4 rounded-3xl border-2 border-coral-200 bg-white p-4 dl-shadow-lift">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <h2 className="flex items-center gap-2 text-lg font-black text-[#4A443B]"><span className="text-2xl leading-none">📕</span>错题集中营</h2>
+            <h2 className="flex items-center gap-2 text-lg font-black text-[#3E4A5C]"><span className="text-2xl leading-none">📕</span>错题集中营</h2>
             <p className="mt-0.5 text-xs font-bold text-coral-500">
               共 {wrongQuestions.length} 道错题待消灭 · 复习时答对 1 题就能消灭它，还有金币拿！
             </p>

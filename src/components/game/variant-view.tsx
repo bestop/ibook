@@ -293,7 +293,7 @@ export default function VariantView({ entry, onGoWrongbook, onGoHome, onBack }: 
   const cause = causeLabel(snap.cause)
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-3 pb-28 pt-4">
+    <div className="mx-auto w-full max-w-5xl px-3 pb-28 pt-4 sm:px-5 lg:px-6">
       <Button
         size="sm"
         variant="outline"
@@ -312,7 +312,7 @@ export default function VariantView({ entry, onGoWrongbook, onGoHome, onBack }: 
           <div className="flex items-center gap-2">
             <span className="text-3xl leading-none">🔬</span>
             <div>
-              <h2 className="text-lg font-black text-[#4A443B]">举一反三</h2>
+              <h2 className="text-lg font-black text-[#3E4A5C]">举一反三</h2>
               <p className="text-xs font-bold text-gray-400">从一道错题出发，练透一个知识点</p>
             </div>
           </div>
@@ -324,7 +324,7 @@ export default function VariantView({ entry, onGoWrongbook, onGoHome, onBack }: 
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="mb-3 rounded-3xl border-2 border-gray-200 bg-white p-4">
         <div className="mb-2 flex items-center gap-2">
           <span className="text-base leading-none">📕</span>
-          <p className="text-sm font-black text-[#4A443B]">{fromWrong ? '原题 · 我的错题' : '原题 · 知识点练习'}</p>
+          <p className="text-sm font-black text-[#3E4A5C]">{fromWrong ? '原题 · 我的错题' : '原题 · 知识点练习'}</p>
           <span className="ml-auto rounded-md bg-mist-100 px-2 py-0.5 text-[11px] font-black text-mist-700">{subjectLabel}</span>
         </div>
         <p className="text-[15px] font-bold leading-relaxed text-gray-800">{snap.q}</p>
@@ -351,7 +351,7 @@ export default function VariantView({ entry, onGoWrongbook, onGoHome, onBack }: 
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }} className="mb-3 rounded-3xl border-2 border-lilac-200 bg-lilac-50/60 p-4">
         <div className="mb-2 flex items-center gap-2">
           <span className="text-base leading-none">✨</span>
-          <p className="text-sm font-black text-[#4A443B]">AI 学习助手</p>
+          <p className="text-sm font-black text-[#3E4A5C]">AI 学习助手</p>
           <span className="ml-auto rounded-md bg-lilac-100 px-2 py-0.5 text-[11px] font-black text-lilac-700">{tutorName}</span>
         </div>
         <div className="flex items-start gap-2">
@@ -426,14 +426,14 @@ export default function VariantView({ entry, onGoWrongbook, onGoHome, onBack }: 
             >
               <div className="mb-2 flex flex-wrap items-center gap-2">
                 <span className="text-base leading-none">{p.emoji}</span>
-                <p className="text-sm font-black text-[#4A443B]">{p.label}</p>
+                <p className="text-sm font-black text-[#3E4A5C]">{p.label}</p>
                 <span className="ml-auto rounded-md bg-gray-100 px-2 py-0.5 text-[11px] font-black text-gray-500">{p.unitName}</span>
               </div>
               <p className="text-[15px] font-bold leading-relaxed text-gray-800">{p.q}</p>
               <div className={`mt-3 grid gap-2 ${p.q.length > 0 && cur.options.length === 2 ? 'grid-cols-2' : 'grid-cols-1 sm:grid-cols-2'}`}>
                 {cur.options.map((opt, oi) => {
                   const base = 'relative flex min-h-[48px] items-center gap-2 rounded-2xl border-2 px-3 py-2 text-left text-sm font-bold transition-all active:scale-[0.98]'
-                  let cls = 'border-[#EDE4D3] bg-white text-gray-700 hover:border-[#89ACC7] hover:bg-[#E3EDF4]/40'
+                  let cls = 'border-[#E3EAF3] bg-white text-gray-700 hover:border-[#89ACC7] hover:bg-[#E3EDF4]/40'
                   if (cur.submitted) {
                     if (oi === cur.answer) cls = 'border-[#6B8DAB] bg-[#E3EDF4] text-[#456279]'
                     else if (oi === cur.picked) cls = 'border-[#D07566] bg-[#FAE0DB] text-[#B75E50]'

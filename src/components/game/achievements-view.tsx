@@ -25,7 +25,7 @@ export default function AchievementsView() {
   const report = weekReport(dayStats, today)
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-3 pb-24 pt-4">
+    <div className="mx-auto w-full max-w-5xl px-3 pb-24 pt-4 sm:px-5 lg:px-6">
       {/* 成就墙为底部第 5 个 tab，导航由底部栏承担，无需页内返回钮 */}
 
       {/* 数据总览 */}

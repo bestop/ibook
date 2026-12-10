@@ -383,7 +383,7 @@ export default function QuizView({ title, emoji, mode, items, onExit, onFinish }
           {current.options.map((opt, i) => {
             const base =
               'relative flex min-h-[52px] items-center gap-2 rounded-2xl border-2 px-3.5 py-2.5 text-left font-bold transition-all active:scale-[0.98]'
-            let cls = 'border-[#EDE4D3] bg-white hover:border-[#89ACC7] hover:bg-[#E3EDF4]/40 text-gray-700'
+            let cls = 'border-[#E3EAF3] bg-white hover:border-[#89ACC7] hover:bg-[#E3EDF4]/40 text-gray-700'
             if (answered) {
               if (i === current.answer) cls = 'border-[#9DC2AC] bg-[#EFF6F1] text-[#426A51]'
               else if (i === selected) cls = 'border-[#D07566] bg-[#FAE0DB] text-[#B75E50]'
@@ -464,14 +464,14 @@ export default function QuizView({ title, emoji, mode, items, onExit, onFinish }
       </div>
 
       {/* 底部：金币 + 下一题（答题时无底部导航，直接贴底并适配安全区） */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-[#EDE4D3] bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-[#E3EAF3] bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur">
         <div className="mx-auto flex max-w-2xl items-center justify-between gap-3 px-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="dl-sticker gloss-pill rounded-full px-3 py-1.5 text-sm font-black text-[#4A443B]">
+            <span className="dl-sticker gloss-pill rounded-full px-3 py-1.5 text-sm font-black text-[#3E4A5C]">
               🪙 本局 {coins}
             </span>
             {maxCombo >= 2 && (
-              <span className="dl-sticker gloss-pill rounded-full px-3 py-1.5 text-sm font-black text-[#4A443B]">
+              <span className="dl-sticker gloss-pill rounded-full px-3 py-1.5 text-sm font-black text-[#3E4A5C]">
                 🔥 ×{maxCombo}
               </span>
             )}

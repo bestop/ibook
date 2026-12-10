@@ -14,7 +14,7 @@ function Progress({
     <ProgressPrimitive.Root
       data-slot="progress"
       className={cn(
-        "bg-[#F3EAD7] relative h-4 w-full overflow-hidden rounded-full",
+        "bg-[#E9EFF6] relative h-4 w-full overflow-hidden rounded-full",
         className
       )}
       {...props}

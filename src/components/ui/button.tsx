@@ -14,11 +14,11 @@ const buttonVariants = cva(
         destructive:
           "bg-[#D07566] text-white rounded-2xl font-bold shadow-[0_4px_0_0_#B75E50] hover:bg-[#DE8E80] active:translate-y-[4px] active:shadow-[0_0_0_0_#B75E50] focus-visible:ring-[#D07566]/20",
         outline:
-          "border-2 border-[#EDE4D3] bg-white text-[#567794] rounded-2xl font-bold shadow-[0_4px_0_0_#EDE4D3] hover:bg-[#FDFBF6] hover:border-[#CCDDEA] active:translate-y-[4px] active:shadow-[0_0_0_0_#EDE4D3]",
+          "border-2 border-[#E3EAF3] bg-white text-[#567794] rounded-2xl font-bold shadow-[0_4px_0_0_#E3EAF3] hover:bg-[#F5F8FC] hover:border-[#CCDDEA] active:translate-y-[4px] active:shadow-[0_0_0_0_#E3EAF3]",
         secondary:
-          "bg-[#F7F2E7] text-[#4A443B] rounded-2xl font-bold shadow-[0_4px_0_0_#EDE4D3] hover:bg-[#F3EAD7] active:translate-y-[4px] active:shadow-[0_0_0_0_#EDE4D3]",
+          "bg-[#EEF3F9] text-[#3E4A5C] rounded-2xl font-bold shadow-[0_4px_0_0_#E3EAF3] hover:bg-[#E9EFF6] active:translate-y-[4px] active:shadow-[0_0_0_0_#E3EAF3]",
         ghost:
-          "hover:bg-[#F7F2E7] hover:text-[#4A443B] rounded-2xl",
+          "hover:bg-[#EEF3F9] hover:text-[#3E4A5C] rounded-2xl",
         link: "text-[#567794] underline-offset-4 hover:underline",
       },
       size: {

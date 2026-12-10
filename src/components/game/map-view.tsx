@@ -92,21 +92,21 @@ const SUBJECT_TIPS: Partial<Record<string, string>> = {
 }
 
 const UNIT_STYLES: Record<string, { card: string; badge: string; btn: string; locked: string }> = {
-  orange: { card: 'border-honey-300 bg-honey-50', badge: 'bg-honey-100 text-honey-700', btn: 'bg-honey-500 hover:bg-honey-600 shadow-[0_4px_0_0_rgba(74,60,42,0.18)]', locked: 'from-honey-100 to-honey-50' },
-  emerald: { card: 'border-sage-300 bg-sage-50', badge: 'bg-sage-100 text-sage-700', btn: 'bg-sage-500 hover:bg-sage-600 shadow-[0_4px_0_0_rgba(74,60,42,0.18)]', locked: 'from-sage-100 to-sage-50' },
-  sky: { card: 'border-mist-300 bg-mist-50', badge: 'bg-mist-100 text-mist-700', btn: 'bg-mist-500 hover:bg-mist-600 shadow-[0_4px_0_0_rgba(74,60,42,0.18)]', locked: 'from-mist-100 to-mist-50' },
-  rose: { card: 'border-salmon-300 bg-salmon-50', badge: 'bg-salmon-100 text-salmon-700', btn: 'bg-salmon-500 hover:bg-salmon-600 shadow-[0_4px_0_0_rgba(74,60,42,0.18)]', locked: 'from-salmon-100 to-salmon-50' },
-  violet: { card: 'border-lilac-300 bg-lilac-50', badge: 'bg-lilac-100 text-lilac-700', btn: 'bg-lilac-500 hover:bg-lilac-600 shadow-[0_4px_0_0_rgba(74,60,42,0.18)]', locked: 'from-lilac-100 to-lilac-50' },
-  teal: { card: 'border-seafoam-300 bg-seafoam-50', badge: 'bg-seafoam-100 text-seafoam-700', btn: 'bg-seafoam-500 hover:bg-seafoam-600 shadow-[0_4px_0_0_rgba(74,60,42,0.18)]', locked: 'from-seafoam-100 to-seafoam-50' },
-  amber: { card: 'border-apricot-300 bg-apricot-50', badge: 'bg-apricot-100 text-apricot-700', btn: 'bg-apricot-500 hover:bg-apricot-600 shadow-[0_4px_0_0_rgba(74,60,42,0.18)]', locked: 'from-apricot-100 to-apricot-50' },
-  lime: { card: 'border-olive-300 bg-olive-50', badge: 'bg-olive-100 text-olive-700', btn: 'bg-olive-500 hover:bg-olive-600 shadow-[0_4px_0_0_rgba(74,60,42,0.18)]', locked: 'from-olive-100 to-olive-50' },
-  cyan: { card: 'border-aqua-300 bg-aqua-50', badge: 'bg-aqua-100 text-aqua-700', btn: 'bg-aqua-500 hover:bg-aqua-600 shadow-[0_4px_0_0_rgba(74,60,42,0.18)]', locked: 'from-aqua-100 to-aqua-50' },
-  pink: { card: 'border-blush-300 bg-blush-50', badge: 'bg-blush-100 text-blush-700', btn: 'bg-blush-500 hover:bg-blush-600 shadow-[0_4px_0_0_rgba(74,60,42,0.18)]', locked: 'from-blush-100 to-blush-50' },
-  indigo: { card: 'border-iris-300 bg-iris-50', badge: 'bg-iris-100 text-iris-700', btn: 'bg-iris-500 hover:bg-iris-600 shadow-[0_4px_0_0_rgba(74,60,42,0.18)]', locked: 'from-iris-100 to-iris-50' },
-  fuchsia: { card: 'border-orchid-300 bg-orchid-50', badge: 'bg-orchid-100 text-orchid-700', btn: 'bg-orchid-500 hover:bg-orchid-600 shadow-[0_4px_0_0_rgba(74,60,42,0.18)]', locked: 'from-orchid-100 to-orchid-50' },
-  blue: { card: 'border-denim-300 bg-denim-50', badge: 'bg-denim-100 text-denim-700', btn: 'bg-denim-500 hover:bg-denim-600 shadow-[0_4px_0_0_rgba(74,60,42,0.18)]', locked: 'from-denim-100 to-denim-50' },
-  green: { card: 'border-moss-300 bg-moss-50', badge: 'bg-moss-100 text-moss-700', btn: 'bg-moss-500 hover:bg-moss-600 shadow-[0_4px_0_0_rgba(74,60,42,0.18)]', locked: 'from-moss-100 to-moss-50' },
-  red: { card: 'border-coral-300 bg-coral-50', badge: 'bg-coral-100 text-coral-700', btn: 'bg-coral-500 hover:bg-coral-600 shadow-[0_4px_0_0_rgba(74,60,42,0.18)]', locked: 'from-coral-100 to-coral-50' },
+  orange: { card: 'border-honey-300 bg-honey-50', badge: 'bg-honey-100 text-honey-700', btn: 'bg-honey-500 hover:bg-honey-600 shadow-[0_4px_0_0_rgba(58,82,102,0.18)]', locked: 'from-honey-100 to-honey-50' },
+  emerald: { card: 'border-sage-300 bg-sage-50', badge: 'bg-sage-100 text-sage-700', btn: 'bg-sage-500 hover:bg-sage-600 shadow-[0_4px_0_0_rgba(58,82,102,0.18)]', locked: 'from-sage-100 to-sage-50' },
+  sky: { card: 'border-mist-300 bg-mist-50', badge: 'bg-mist-100 text-mist-700', btn: 'bg-mist-500 hover:bg-mist-600 shadow-[0_4px_0_0_rgba(58,82,102,0.18)]', locked: 'from-mist-100 to-mist-50' },
+  rose: { card: 'border-salmon-300 bg-salmon-50', badge: 'bg-salmon-100 text-salmon-700', btn: 'bg-salmon-500 hover:bg-salmon-600 shadow-[0_4px_0_0_rgba(58,82,102,0.18)]', locked: 'from-salmon-100 to-salmon-50' },
+  violet: { card: 'border-lilac-300 bg-lilac-50', badge: 'bg-lilac-100 text-lilac-700', btn: 'bg-lilac-500 hover:bg-lilac-600 shadow-[0_4px_0_0_rgba(58,82,102,0.18)]', locked: 'from-lilac-100 to-lilac-50' },
+  teal: { card: 'border-seafoam-300 bg-seafoam-50', badge: 'bg-seafoam-100 text-seafoam-700', btn: 'bg-seafoam-500 hover:bg-seafoam-600 shadow-[0_4px_0_0_rgba(58,82,102,0.18)]', locked: 'from-seafoam-100 to-seafoam-50' },
+  amber: { card: 'border-apricot-300 bg-apricot-50', badge: 'bg-apricot-100 text-apricot-700', btn: 'bg-apricot-500 hover:bg-apricot-600 shadow-[0_4px_0_0_rgba(58,82,102,0.18)]', locked: 'from-apricot-100 to-apricot-50' },
+  lime: { card: 'border-olive-300 bg-olive-50', badge: 'bg-olive-100 text-olive-700', btn: 'bg-olive-500 hover:bg-olive-600 shadow-[0_4px_0_0_rgba(58,82,102,0.18)]', locked: 'from-olive-100 to-olive-50' },
+  cyan: { card: 'border-aqua-300 bg-aqua-50', badge: 'bg-aqua-100 text-aqua-700', btn: 'bg-aqua-500 hover:bg-aqua-600 shadow-[0_4px_0_0_rgba(58,82,102,0.18)]', locked: 'from-aqua-100 to-aqua-50' },
+  pink: { card: 'border-blush-300 bg-blush-50', badge: 'bg-blush-100 text-blush-700', btn: 'bg-blush-500 hover:bg-blush-600 shadow-[0_4px_0_0_rgba(58,82,102,0.18)]', locked: 'from-blush-100 to-blush-50' },
+  indigo: { card: 'border-iris-300 bg-iris-50', badge: 'bg-iris-100 text-iris-700', btn: 'bg-iris-500 hover:bg-iris-600 shadow-[0_4px_0_0_rgba(58,82,102,0.18)]', locked: 'from-iris-100 to-iris-50' },
+  fuchsia: { card: 'border-orchid-300 bg-orchid-50', badge: 'bg-orchid-100 text-orchid-700', btn: 'bg-orchid-500 hover:bg-orchid-600 shadow-[0_4px_0_0_rgba(58,82,102,0.18)]', locked: 'from-orchid-100 to-orchid-50' },
+  blue: { card: 'border-denim-300 bg-denim-50', badge: 'bg-denim-100 text-denim-700', btn: 'bg-denim-500 hover:bg-denim-600 shadow-[0_4px_0_0_rgba(58,82,102,0.18)]', locked: 'from-denim-100 to-denim-50' },
+  green: { card: 'border-moss-300 bg-moss-50', badge: 'bg-moss-100 text-moss-700', btn: 'bg-moss-500 hover:bg-moss-600 shadow-[0_4px_0_0_rgba(58,82,102,0.18)]', locked: 'from-moss-100 to-moss-50' },
+  red: { card: 'border-coral-300 bg-coral-50', badge: 'bg-coral-100 text-coral-700', btn: 'bg-coral-500 hover:bg-coral-600 shadow-[0_4px_0_0_rgba(58,82,102,0.18)]', locked: 'from-coral-100 to-coral-50' },
 }
 
 const SUBJECT_THEME = {
@@ -498,7 +498,7 @@ export default function MapView({ subject, onStartLevel, onStartDaily, onBackHom
   ]
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-3 pb-24 pt-3 sm:pt-5">
+    <div className="mx-auto w-full max-w-5xl px-3 pb-24 pt-3 sm:px-5 sm:pt-5 lg:px-6">
       {/* 返回科目选择 */}
       <Button
         variant="outline"
