@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: projectRoot,
   },
+  // 关闭开发模式左下角 N 角标（视觉核验时是黑色浮层干扰，用户不可见生产环境也无此物）
+  devIndicators: false,
   typescript: {
     ignoreBuildErrors: true,
   },

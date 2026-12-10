@@ -47,24 +47,25 @@ html {
    全局协调层：两端统一背景与中性影（高级优雅协调）
    ============================================ */
 
-/* 奶油白画布（Task 50 参考图对齐）：近白暖调 + 极淡点阵，
-   与浅雾霾蓝侧栏同属近白族，差异交给白卡与描边表达 */
+/* 奶油米黄画布（Task 50-R3 参考图对齐）：用户要求右侧背景略微发黄，
+   对齐参考图米黄手账底（FAE8C8 族的浅化 + 白内光提亮），
+   与侧栏 #FAF7EF 同暖调同亮度，白卡在米黄上更分明 */
 .dl-paper {
-  background-color: #faf8f4;
+  background-color: #faf6e9;
   background-image:
-    radial-gradient(circle, rgba(196, 188, 168, 0.10) 1.1px, rgba(196, 188, 168, 0) 2.1px) 0 0 / 44px 44px,
-    radial-gradient(circle at 12% 6%, rgba(255, 255, 255, 0.8) 0, rgba(255, 255, 255, 0) 20%),
-    radial-gradient(circle at 88% 9%, rgba(255, 255, 255, 0.7) 0, rgba(255, 255, 255, 0) 18%),
-    linear-gradient(180deg, #f8f6f1 0%, #faf8f4 40%, #faf8f4 70%, #f8f5ef 100%);
+    radial-gradient(circle, rgba(196, 184, 148, 0.12) 1.1px, rgba(196, 184, 148, 0) 2.1px) 0 0 / 44px 44px,
+    radial-gradient(circle at 12% 6%, rgba(255, 255, 255, 0.85) 0, rgba(255, 255, 255, 0) 22%),
+    radial-gradient(circle at 88% 9%, rgba(255, 255, 255, 0.75) 0, rgba(255, 255, 255, 0) 20%),
+    linear-gradient(180deg, #f8f2e0 0%, #faf6e9 40%, #faf6e9 70%, #f7f1e2 100%);
   background-attachment: fixed;
 }
 
-/* 首页横幅：浅杏黄奶油渐变 + 柔和内光（清新治愈手账开篇页） */
+/* 首页横幅：米黄手账扉页（对齐参考图 FAE8C8 族）+ 柔和内光 */
 .home-banner {
   background:
-    radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.6) 0, rgba(255, 255, 255, 0) 36%),
-    radial-gradient(circle at 8% 92%, rgba(255, 255, 255, 0.35) 0, rgba(255, 255, 255, 0) 28%),
-    linear-gradient(115deg, #fdf4e2 0%, #fae8c8 52%, #f6d9ae 100%);
+    radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.65) 0, rgba(255, 255, 255, 0) 38%),
+    radial-gradient(circle at 8% 92%, rgba(255, 255, 255, 0.4) 0, rgba(255, 255, 255, 0) 30%),
+    linear-gradient(115deg, #fbf2d8 0%, #fae8c8 52%, #f7dcb2 100%);
 }
 
 /* 手账内页细格：资料卡/知识面板可用的淡方格纸肌理 */

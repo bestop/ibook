@@ -4,10 +4,9 @@
  * 左侧导航栏（Task 39 网页版布局改版，参考家长提供的 App 布局截图）
  * 桌面端（≥lg）固定在左侧：用户卡 + 模块导航 + 底部萌宠装饰；
  * 窄屏不渲染（底部标签栏接管，移动端习惯不变）。
- * Task 50 参考图对齐（期末冲刺小书桌）：侧栏与内容区同为近白底色——
- * 侧栏用极浅雾霾蓝白（#F3F7FC），与右侧奶油白画布同亮度族，
- * 深墨字 + 浅蓝激活药丸（#D6E6FD），差异只由白卡与细描边表达，
- * 消除「左侧导航与右侧底色差异较大」的割裂感。
+ * Task 50-R3（参考图对齐）：侧栏与内容区同为暖米白底色（#FAF7EF 微黄，与画布 #FAF8F4 同族）——
+ * 深墨字 + 浅杏黄激活药丸（#F3E7D2，参考图米黄手账调），
+ * 差异只由白卡与细描边表达，两侧底色同亮度同暖调零割裂。
  * 菜单只挂真实板块：参考图中的「AI学习助手」暂无独立板块、「智能复习」已内含在
  * 智能错题本（SRS 复习计划）中，均不放假入口。
  */
@@ -57,13 +56,13 @@ export default function SideNav({ active, onNavigate, wrongCount, user, onOpenAc
   const gradeLabel = GRADE_LABELS[textbook.gradeNum] ?? `${textbook.gradeNum}年级`
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-[#E4EBF4] bg-[#F3F7FC] text-[#3E4A5C] lg:flex">
+    <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-[#EAE3D2] bg-[#FAF7EF] text-[#3E4A5C] lg:flex">
       {/* 品牌区（参考图同构：学习帽 + 站名） */}
-      <div className="mx-3 mt-4 mb-2 flex items-center gap-2.5 rounded-2xl bg-white px-3 py-2.5 shadow-[0_2px_10px_rgba(74,60,42,0.05)] ring-1 ring-[#E8EEF6]">
+      <div className="mx-3 mt-4 mb-2 flex items-center gap-2.5 rounded-2xl bg-white px-3 py-2.5 shadow-[0_2px_10px_rgba(74,60,42,0.05)] ring-1 ring-[#EFE8D8]">
         <span className="text-2xl leading-none">🎓</span>
         <div className="min-w-0">
           <p className="truncate text-sm font-black leading-tight text-[#2E3A4E]">童学冒险岛</p>
-          <p className="truncate text-[11px] font-bold text-[#8A96A8]">一至六年级 · 语数英闯关</p>
+          <p className="truncate text-[11px] font-bold text-[#9A9078]">一至六年级 · 语数英闯关</p>
         </div>
       </div>
 
@@ -73,7 +72,7 @@ export default function SideNav({ active, onNavigate, wrongCount, user, onOpenAc
           sfx.click()
           onOpenAccount()
         }}
-        className="mx-3 mb-2 flex items-center gap-2.5 rounded-2xl bg-white/80 p-2.5 text-left ring-1 ring-[#E8EEF6] transition-colors hover:bg-white"
+        className="mx-3 mb-2 flex items-center gap-2.5 rounded-2xl bg-white/80 p-2.5 text-left ring-1 ring-[#EFE8D8] transition-colors hover:bg-white"
         title="账号与云端同步"
       >
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FDF1EE] text-xl">
@@ -83,13 +82,13 @@ export default function SideNav({ active, onNavigate, wrongCount, user, onOpenAc
           <span className="block truncate text-sm font-black leading-tight text-[#2E3A4E]">
             {user?.nickname ?? '小冒险家'}
           </span>
-          <span className="mt-1 inline-flex items-center rounded-full bg-[#D6E6FD] px-2 py-0.5 text-[11px] font-black text-[#33567E]">
+          <span className="mt-1 inline-flex items-center rounded-full bg-[#F3E7D2] px-2 py-0.5 text-[11px] font-black text-[#996830]">
             {gradeLabel} ▾
           </span>
         </span>
       </button>
 
-      {/* 模块导航（参考图同构：浅蓝激活药丸 + 深墨字） */}
+      {/* 模块导航（参考图同构：浅杏黄激活药丸 + 深墨字） */}
       <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 py-1.5">
         {MENU.map((item) => {
           const isActive = active === item.key
@@ -102,18 +101,18 @@ export default function SideNav({ active, onNavigate, wrongCount, user, onOpenAc
               }}
               className={`relative flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-black transition-colors ${
                 isActive
-                  ? 'bg-[#D6E6FD] text-[#28456E] shadow-[0_2px_8px_rgba(107,141,171,0.18)]'
-                  : 'text-[#4E5A6E] hover:bg-white hover:text-[#2E3A4E]'
+                  ? 'bg-[#F3E7D2] text-[#7D5527] shadow-[0_2px_8px_rgba(188,128,58,0.18)]'
+                  : 'text-[#57503E] hover:bg-white hover:text-[#4A443B]'
               }`}
             >
               <span className="w-6 text-center text-lg leading-none">{item.emoji}</span>
               <span className="min-w-0 flex-1 text-left">{item.label}</span>
               {item.key === 'wrongbook' && wrongCount > 0 && (
-                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-coral-500 px-1.5 text-[10px] font-black leading-none text-white ring-2 ring-[#D6E6FD]">
+                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-coral-500 px-1.5 text-[10px] font-black leading-none text-white ring-2 ring-[#F3E7D2]">
                   {wrongCount > 99 ? '99+' : wrongCount}
                 </span>
               )}
-              {isActive && <span className="absolute right-2 h-1.5 w-1.5 rounded-full bg-[#6B8DAB]" />}
+              {isActive && <span className="absolute right-2 h-1.5 w-1.5 rounded-full bg-apricot-500" />}
             </button>
           )
         })}
@@ -132,7 +131,7 @@ export default function SideNav({ active, onNavigate, wrongCount, user, onOpenAc
             width={96}
             height={96}
             draggable={false}
-            className="h-24 w-24 rounded-3xl bg-white p-1.5 shadow-[0_8px_18px_rgba(74,60,42,0.10)] ring-1 ring-[#E8EEF6]"
+            className="h-24 w-24 rounded-3xl bg-white p-1.5 shadow-[0_8px_18px_rgba(74,60,42,0.10)] ring-1 ring-[#EFE8D8]"
           />
         )}
       </div>

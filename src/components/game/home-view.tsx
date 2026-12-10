@@ -18,6 +18,19 @@ import { SUBJECTS, subjectsFor } from '@/lib/questions'
 import type { SubjectId } from '@/lib/questions'
 import { useGame, subjectStats, totalStars, DAILY_GOAL_SECONDS, TASK_REWARDS, DEFAULT_REWARDS, ACHIEVEMENTS } from '@/lib/game'
 import type { TextbookChoice } from '@/lib/game'
+// Task 50-R3：hero 问候/日期文案（时段问候 + 中文日期行）
+function heroGreeting(hour: number): string {
+  if (hour < 6) return '夜深啦'
+  if (hour < 9) return '早上好'
+  if (hour < 12) return '上午好'
+  if (hour < 14) return '中午好'
+  if (hour < 18) return '下午好'
+  return '晚上好'
+}
+function heroDateLine(d: Date): string {
+  const week = ['日', '一', '二', '三', '四', '五', '六'][d.getDay()]
+  return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 · 星期${week}`
+}
 import { petLevelProgress, petStageIndexOf, PET_STAGES } from '@/lib/pet'
 import { sfx } from '@/lib/sound'
 import { toast } from '@/hooks/use-toast'
@@ -259,7 +272,8 @@ function TaskRow({
   )
 }
 
-// 横幅右上圆形小钮（参考图：圆底白 icon，hover 浮起）
+// 横幅右上圆形小钮（Task 50-R3 已移除使用：奖杯/链接钮去掉，hero 只留成长信息；保留定义供未来需要时恢复）
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function BannerRound({ emoji, label, onClick }: { emoji: string; label: string; onClick: () => void }) {
   return (
     <motion.button
@@ -294,6 +308,8 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
   const minutes = Math.floor(todaySeconds / 60)
   const pct = Math.min(100, (todaySeconds / DAILY_GOAL_SECONDS) * 100)
   const stars = totalStars(levels)
+  // hero 日期：手账扉页的当日日期行（渲染时取一次，不随分针跳）
+  const today = new Date()
 
   // 按筛选药丸（年级/册别/版本）筛选当前要展示的科目岛
   const visibleSubjects = subjectsFor(textbook)
@@ -324,6 +340,8 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
   }
 
   // 点分享钮：优先调起系统分享，不支持时复制链接并轻提示（与小程序「点小岛分享」同语义）
+  // Task 50-R3：hero 已去链接钮，保留函数供未来需要（eslint 豁免）
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const shareIsland = () => {
     const url = typeof window !== 'undefined' ? window.location.origin : ''
     if (typeof navigator !== 'undefined' && navigator.share) {
@@ -343,44 +361,59 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
   return (
     <div className="relative mx-auto w-full max-w-5xl px-3 pb-24 pt-4 sm:px-5 sm:pt-6 lg:px-6">
       <div className="relative z-10">
-        {/* 顶部横幅（参考图同构）：问候 + 陪伴副标题 + 右上圆钮 + 宠物气泡 */}
+        {/* 顶部横幅（参考图同构）：米黄手账扉页 + 时段问候/日期 + 成长简报 + 宠物气泡 */}
         <motion.section
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="home-banner relative overflow-hidden rounded-[1.75rem] border border-apricot-900/[0.08] p-5 shadow-[0_14px_34px_rgba(125,85,39,0.14)] sm:p-6"
+          className="home-banner relative overflow-hidden rounded-[1.75rem] border border-apricot-900/[0.08] p-5 shadow-[0_14px_34px_rgba(125,85,39,0.12)] sm:p-6"
         >
-          {/* 右上角装饰（阳光海岛主题：云朵与小帆船，与珊瑚橙侧栏同氛围） */}
-          <span aria-hidden className="pointer-events-none absolute right-2 top-2 select-none text-2xl opacity-80">☁️</span>
-          <span aria-hidden className="pointer-events-none absolute bottom-3 left-[42%] select-none text-xl opacity-60">⛵</span>
-
-          {/* 右上圆钮：成就墙 / 分享 */}
-          <div className="absolute right-4 top-4 flex gap-2 sm:right-5 sm:top-5">
-            <BannerRound emoji="🏆" label="成就墙" onClick={onOpenAchievements} />
-            <BannerRound emoji="🔗" label="分享给小伙伴" onClick={shareIsland} />
-          </div>
+          {/* 装饰：云朵与小帆船（手账角落小贴纸，低调不抢信息） */}
+          <span aria-hidden className="pointer-events-none absolute right-2 top-2 select-none text-2xl opacity-70">☁️</span>
+          <span aria-hidden className="pointer-events-none absolute bottom-3 left-[42%] select-none text-xl opacity-50">⛵</span>
 
           <div className="flex items-start gap-3">
-            <div className="min-w-0 flex-1 pt-1">
-              <div className="flex items-center gap-2.5">
-                <IconChip tone="sky" size="lg" round>🏝️</IconChip>
+            <div className="min-w-0 flex-1">
+              {/* 日期行：手账扉页的日期钢笔字 */}
+              <p className="text-[11px] font-black tracking-[0.12em] text-apricot-800/60">
+                {heroDateLine(today)}
+              </p>
+              <div className="mt-1 flex items-center gap-2.5">
+                <IconChip tone="sky" size="lg" round className="hidden sm:inline-flex">🏝️</IconChip>
                 <div className="min-w-0">
-                  <h1 className="truncate text-2xl font-black tracking-tight text-[#65441F] sm:text-3xl">
-                    嗨，{user?.nickname ?? '小岛民'}
+                  <h1 className="truncate text-xl font-black leading-snug tracking-tight text-[#65441F] sm:text-3xl">
+                    {heroGreeting(today.getHours())}，{user?.nickname ?? '小岛民'}
                   </h1>
-                  <p className="mt-1 truncate text-xs font-bold text-apricot-900/55 sm:text-sm">
+                  <p className="mt-0.5 truncate text-[11px] font-bold text-apricot-900/55 sm:mt-1 sm:text-sm">
                     {pet ? `每一次努力，都陪 ${pet.name} 一起成长` : '每一座小岛，都藏着新惊喜'}
                   </p>
                 </div>
               </div>
+
+              {/* 成长简报行：今日时长/星星/连续天数，信息从伙伴卡上提一层 */}
+              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                <span className="flex items-center gap-1 rounded-full bg-white/75 px-2.5 py-1 text-[11px] font-black text-apricot-800 shadow-[0_1px_4px_rgba(125,85,39,0.08)]">
+                  ⏱ 今日 {minutes} 分钟
+                </span>
+                <span className="flex items-center gap-1 rounded-full bg-white/75 px-2.5 py-1 text-[11px] font-black text-apricot-800 shadow-[0_1px_4px_rgba(125,85,39,0.08)]">
+                  ⭐ {stars} 颗星星
+                </span>
+                <span className="flex items-center gap-1 rounded-full bg-white/75 px-2.5 py-1 text-[11px] font-black text-apricot-800 shadow-[0_1px_4px_rgba(125,85,39,0.08)]">
+                  🔥 连续 {streak} 天
+                </span>
+                <span className="flex items-center gap-1 rounded-full bg-white/75 px-2.5 py-1 text-[11px] font-black text-apricot-800 shadow-[0_1px_4px_rgba(125,85,39,0.08)]">
+                  🪙 {coins} 金币
+                </span>
+              </div>
             </div>
-            {/* 右侧伙伴形象 + 白色气泡（参考图同构） */}
-            <div className="relative mr-1 shrink-0 pt-8 sm:mr-2">
+
+            {/* 右侧伙伴形象 + 白色气泡（参考图同构；未领养时手账贴纸插画） */}
+            <div className="relative mr-1 shrink-0 pt-6 sm:mr-2 sm:pt-8">
               {pet && petProg ? (
                 <>
                   <motion.div
                     animate={{ y: [0, -6, 0] }}
                     transition={{ repeat: Infinity, duration: 3.2, ease: 'easeInOut' }}
-                    className="drop-shadow-[0_10px_14px_rgba(125,85,39,0.25)]"
+                    className="drop-shadow-[0_10px_14px_rgba(125,85,39,0.22)]"
                   >
                     <PetAvatar kind={pet.kind} stage={petStageIndexOf(petProg.level)} size={92} />
                   </motion.div>
