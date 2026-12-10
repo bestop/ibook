@@ -278,7 +278,7 @@ export default function Home() {
       <div className={`flex min-h-screen w-full flex-1 flex-col ${view.name !== 'quiz' ? 'lg:pl-60' : ''}`}>
       {/* 顶部资源栏 */}
       {view.name !== 'quiz' && (
-        <header className="sticky top-0 z-40 border-b border-[#EAE3D2] bg-[#FAF7EF]/90 backdrop-blur">
+        <header className="sticky top-0 z-40 border-b border-[#ECE7DA] bg-[#FCFAF5]/90 backdrop-blur">
           <div className={`mx-auto flex w-full items-center justify-between gap-1 px-3 py-2.5 sm:px-5 ${view.name === 'home' ? 'max-w-5xl lg:px-6' : 'max-w-2xl'}`}>
             <div className="flex items-center gap-1.5">
               <IconChip tone="sky" size="sm" round>🏝️</IconChip>

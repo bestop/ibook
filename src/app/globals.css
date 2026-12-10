@@ -47,16 +47,16 @@ html {
    全局协调层：两端统一背景与中性影（高级优雅协调）
    ============================================ */
 
-/* 奶油米黄画布（Task 50-R3 参考图对齐）：用户要求右侧背景略微发黄，
-   对齐参考图米黄手账底（FAE8C8 族的浅化 + 白内光提亮），
-   与侧栏 #FAF7EF 同暖调同亮度，白卡在米黄上更分明 */
+/* 奶白暖调画布（Task 50-R4 参考图对齐）：用户反馈「背景略微发黄」过头，
+   收敛为近白暖调（奶白底 #FDFBF6，黄度仅 4~6），黄色只保留在 hero 横幅内部，
+   与侧栏同亮度同暖调，白卡与背景对比柔和 */
 .dl-paper {
-  background-color: #faf6e9;
+  background-color: #fdfbf6;
   background-image:
-    radial-gradient(circle, rgba(196, 184, 148, 0.12) 1.1px, rgba(196, 184, 148, 0) 2.1px) 0 0 / 44px 44px,
-    radial-gradient(circle at 12% 6%, rgba(255, 255, 255, 0.85) 0, rgba(255, 255, 255, 0) 22%),
-    radial-gradient(circle at 88% 9%, rgba(255, 255, 255, 0.75) 0, rgba(255, 255, 255, 0) 20%),
-    linear-gradient(180deg, #f8f2e0 0%, #faf6e9 40%, #faf6e9 70%, #f7f1e2 100%);
+    radial-gradient(circle, rgba(203, 194, 172, 0.10) 1.1px, rgba(203, 194, 172, 0) 2.1px) 0 0 / 44px 44px,
+    radial-gradient(circle at 12% 6%, rgba(255, 255, 255, 0.9) 0, rgba(255, 255, 255, 0) 22%),
+    radial-gradient(circle at 88% 9%, rgba(255, 255, 255, 0.8) 0, rgba(255, 255, 255, 0) 20%),
+    linear-gradient(180deg, #fbf8f0 0%, #fdfbf6 40%, #fdfbf6 70%, #faf7ee 100%);
   background-attachment: fixed;
 }
 
