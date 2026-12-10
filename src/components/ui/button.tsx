@@ -10,16 +10,16 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-[#58cc02] text-white rounded-2xl font-bold shadow-[0_4px_0_0_#58a700] hover:bg-[#6fe113] active:translate-y-[4px] active:shadow-[0_0_0_0_#58a700]",
+          "bg-[#6B8DAB] text-white rounded-2xl font-bold shadow-[0_4px_0_0_#3A5266] hover:bg-[#89ACC7] active:translate-y-[4px] active:shadow-[0_0_0_0_#3A5266]",
         destructive:
-          "bg-[#ff4b4b] text-white rounded-2xl font-bold shadow-[0_4px_0_0_#d63131] hover:bg-[#ff6060] active:translate-y-[4px] active:shadow-[0_0_0_0_#d63131] focus-visible:ring-[#ff4b4b]/20",
+          "bg-[#D07566] text-white rounded-2xl font-bold shadow-[0_4px_0_0_#B75E50] hover:bg-[#DE8E80] active:translate-y-[4px] active:shadow-[0_0_0_0_#B75E50] focus-visible:ring-[#D07566]/20",
         outline:
-          "border-2 border-[#e5e5e5] bg-white text-[#1cb0f6] rounded-2xl font-bold shadow-[0_4px_0_0_#e5e5e5] hover:bg-[#f7f7f7] hover:border-[#c9e9ff] active:translate-y-[4px] active:shadow-[0_0_0_0_#e5e5e5]",
+          "border-2 border-[#EDE4D3] bg-white text-[#567794] rounded-2xl font-bold shadow-[0_4px_0_0_#EDE4D3] hover:bg-[#FDFBF6] hover:border-[#CCDDEA] active:translate-y-[4px] active:shadow-[0_0_0_0_#EDE4D3]",
         secondary:
-          "bg-[#f7f7f7] text-[#3c3c3c] rounded-2xl font-bold shadow-[0_4px_0_0_#e5e5e5] hover:bg-[#f2f2f2] active:translate-y-[4px] active:shadow-[0_0_0_0_#e5e5e5]",
+          "bg-[#F7F2E7] text-[#4A443B] rounded-2xl font-bold shadow-[0_4px_0_0_#EDE4D3] hover:bg-[#F3EAD7] active:translate-y-[4px] active:shadow-[0_0_0_0_#EDE4D3]",
         ghost:
-          "hover:bg-[#f7f7f7] hover:text-[#3c3c3c] rounded-2xl",
-        link: "text-[#1cb0f6] underline-offset-4 hover:underline",
+          "hover:bg-[#F7F2E7] hover:text-[#4A443B] rounded-2xl",
+        link: "text-[#567794] underline-offset-4 hover:underline",
       },
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3",

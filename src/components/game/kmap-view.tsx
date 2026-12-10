@@ -29,9 +29,9 @@ interface KmapViewProps {
 
 // 单元卡状态配色（与小程序 uc-mastered/uc-weak/uc-new/uc-progress 同语义）
 const UNIT_TONE = {
-  mastered: { ring: 'border-emerald-300 bg-emerald-50/60', chip: 'bg-emerald-100 text-emerald-700', bar: 'bg-emerald-500', label: 'text-emerald-600' },
-  weak: { ring: 'border-rose-300 bg-rose-50/60', chip: 'bg-rose-100 text-rose-600', bar: 'bg-rose-500', label: 'text-rose-500' },
-  progress: { ring: 'border-sky-300 bg-sky-50/60', chip: 'bg-sky-100 text-sky-700', bar: 'bg-sky-500', label: 'text-sky-600' },
+  mastered: { ring: 'border-sage-300 bg-sage-50/60', chip: 'bg-sage-100 text-sage-700', bar: 'bg-sage-500', label: 'text-sage-600' },
+  weak: { ring: 'border-coral-300 bg-coral-50/60', chip: 'bg-coral-100 text-coral-600', bar: 'bg-coral-500', label: 'text-coral-500' },
+  progress: { ring: 'border-mist-300 bg-mist-50/60', chip: 'bg-mist-100 text-mist-700', bar: 'bg-mist-500', label: 'text-mist-600' },
   new: { ring: 'border-gray-200 bg-white', chip: 'bg-gray-100 text-gray-500', bar: 'bg-gray-300', label: 'text-gray-400' },
 } as const
 
@@ -134,16 +134,16 @@ export default function KmapView({ onStartLevel, onGoHome }: KmapViewProps) {
       </Button>
 
       {/* 头卡 */}
-      <div className="mb-3 rounded-3xl border-2 border-emerald-200 bg-white p-4 dl-shadow-lift">
+      <div className="mb-3 rounded-3xl border-2 border-sage-200 bg-white p-4 dl-shadow-lift">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <span className="text-3xl leading-none">🗺️</span>
             <div>
-              <h2 className="text-lg font-black text-[#3c3c3c]">知识地图</h2>
+              <h2 className="text-lg font-black text-[#4A443B]">知识地图</h2>
               <p className="text-xs font-bold text-gray-400">发现薄弱点，找到学习方向</p>
             </div>
           </div>
-          <span className="shrink-0 rounded-full bg-violet-100 px-2.5 py-1 text-xs font-black text-violet-600">✨ AI 推荐</span>
+          <span className="shrink-0 rounded-full bg-lilac-100 px-2.5 py-1 text-xs font-black text-lilac-600">✨ AI 推荐</span>
         </div>
       </div>
 
@@ -167,7 +167,7 @@ export default function KmapView({ onStartLevel, onGoHome }: KmapViewProps) {
                 }}
                 className={`flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full py-1.5 pl-3.5 pr-2 text-sm font-black transition-all ${
                   isActive
-                    ? 'bg-[#58cc02] text-white shadow-[0_2px_0_0_#58a700]'
+                    ? 'bg-[#6B8DAB] text-white shadow-[0_2px_0_0_#3A5266]'
                     : 'bg-white text-gray-500 ring-2 ring-gray-200'
                 }`}
               >
@@ -180,8 +180,8 @@ export default function KmapView({ onStartLevel, onGoHome }: KmapViewProps) {
                         title={`当前版本：${SHORT_PUB_LABEL[s.publisherKey as PubOptionKey] ?? ''}，点击切换`}
                         className={`rounded-full px-1.5 py-0.5 text-[10px] font-black transition-colors ${
                           isActive
-                            ? 'bg-white/85 text-emerald-700 hover:bg-white'
-                            : 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100 hover:bg-emerald-100'
+                            ? 'bg-white/85 text-sage-700 hover:bg-white'
+                            : 'bg-sage-50 text-sage-700 ring-1 ring-sage-100 hover:bg-sage-100'
                         }`}
                       >
                         {SHORT_PUB_LABEL[s.publisherKey as PubOptionKey] ?? '版本'} ▾
@@ -213,10 +213,10 @@ export default function KmapView({ onStartLevel, onGoHome }: KmapViewProps) {
       <div className="mb-3 rounded-3xl border-2 border-gray-200 bg-white p-4">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="flex flex-wrap items-center gap-1.5 text-sm font-black text-[#3c3c3c]">
+            <p className="flex flex-wrap items-center gap-1.5 text-sm font-black text-[#4A443B]">
               {active.grade}
               {active.name}
-              <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-black text-emerald-600 ring-1 ring-emerald-100">
+              <span className="rounded-full bg-sage-50 px-2 py-0.5 text-[10px] font-black text-sage-600 ring-1 ring-sage-100">
                 {SHORT_PUB_LABEL[active.publisherKey as PubOptionKey] ?? active.publisher}
               </span>
               {canSwitchVersion && <span className="text-[10px] font-bold text-gray-400">· 点 tab 徽标可切换版本</span>}
@@ -225,10 +225,10 @@ export default function KmapView({ onStartLevel, onGoHome }: KmapViewProps) {
               已通关 {data.completedUnits}/{data.units.length} 单元 · 掌握 {data.masteredCount}/{data.totalTags} 个考点
             </p>
           </div>
-          <p className="shrink-0 text-2xl font-black text-[#58cc02]">{data.progressPct}%</p>
+          <p className="shrink-0 text-2xl font-black text-[#6B8DAB]">{data.progressPct}%</p>
         </div>
         <div className="mt-2 h-3 overflow-hidden rounded-full bg-gray-100">
-          <div className="h-full rounded-full bg-[#58cc02] transition-all" style={{ width: `${data.progressPct}%` }} />
+          <div className="h-full rounded-full bg-[#6B8DAB] transition-all" style={{ width: `${data.progressPct}%` }} />
         </div>
         {data.currentUnitName && <p className="mt-2 text-xs font-bold text-gray-500">📍 当前学到：{data.currentUnitName}</p>}
       </div>
@@ -238,11 +238,11 @@ export default function KmapView({ onStartLevel, onGoHome }: KmapViewProps) {
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-4 rounded-3xl border-2 border-violet-200 bg-gradient-to-b from-violet-50 to-white p-4"
+          className="mb-4 rounded-3xl border-2 border-lilac-200 bg-gradient-to-b from-lilac-50 to-white p-4"
         >
-          <p className="text-xs font-black text-violet-500">✨ AI 推荐补漏</p>
-          <p className="mt-1.5 text-[15px] font-black leading-relaxed text-[#3c3c3c]">
-            优先复习 <span className="text-violet-600">{data.recommend.tag}</span>
+          <p className="text-xs font-black text-lilac-500">✨ AI 推荐补漏</p>
+          <p className="mt-1.5 text-[15px] font-black leading-relaxed text-[#4A443B]">
+            优先复习 <span className="text-lilac-600">{data.recommend.tag}</span>
           </p>
           <p className="mt-1 text-xs font-bold text-gray-500">前置知识：{data.recommend.prereq}</p>
           {data.recommend.unitName && <p className="mt-0.5 text-xs font-bold text-gray-500">来自单元：{data.recommend.unitName}</p>}
@@ -251,7 +251,7 @@ export default function KmapView({ onStartLevel, onGoHome }: KmapViewProps) {
           )}
           <Button
             onClick={() => startUnit(data.recommend!.unitIndex, data.recommend!.unitId)}
-            className="mt-3 w-full rounded-2xl bg-[#58cc02] py-3 font-black text-white shadow-[0_4px_0_0_#58a700] hover:bg-[#6fe113]"
+            className="mt-3 w-full rounded-2xl bg-[#6B8DAB] py-3 font-black text-white shadow-[0_4px_0_0_#3A5266] hover:bg-[#89ACC7]"
           >
             开始专项练习
           </Button>
@@ -259,7 +259,7 @@ export default function KmapView({ onStartLevel, onGoHome }: KmapViewProps) {
       )}
 
       {/* 单元目录 */}
-      <p className="mb-2 text-sm font-black text-[#3c3c3c]">📚 单元目录</p>
+      <p className="mb-2 text-sm font-black text-[#4A443B]">📚 单元目录</p>
       <div className="flex flex-col gap-3">
         {data.units.map((u, ui) => {
           const tone = UNIT_TONE[u.state]
@@ -277,7 +277,7 @@ export default function KmapView({ onStartLevel, onGoHome }: KmapViewProps) {
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-[15px] font-black text-[#3c3c3c]">
+                    <p className="text-[15px] font-black text-[#4A443B]">
                       {u.emoji} {u.name}
                     </p>
                     <span className={`rounded-full px-2 py-0.5 text-[11px] font-black ${tone.chip}`}>{u.stateLabel}</span>
@@ -318,7 +318,7 @@ export default function KmapView({ onStartLevel, onGoHome }: KmapViewProps) {
                 ) : (
                   <button
                     onClick={() => startUnit(ui, u.id)}
-                    className="w-full rounded-2xl bg-[#58cc02] py-3 text-sm font-black text-white shadow-[0_3px_0_0_#58a700] transition-all active:translate-y-[3px] active:shadow-none"
+                    className="w-full rounded-2xl bg-[#6B8DAB] py-3 text-sm font-black text-white shadow-[0_3px_0_0_#3A5266] transition-all active:translate-y-[3px] active:shadow-none"
                   >
                     ✏️ 同步练习
                   </button>

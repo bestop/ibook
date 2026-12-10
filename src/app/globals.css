@@ -8,30 +8,35 @@ html {
 }
 
 /* ============================================
-   Duolingo-style Design Tokens（多邻国设计令牌）
-   主色猫头鹰绿 + 3D 按压按钮 + 描边卡片 + 药丸进度
+   学习手账设计令牌（Task 50 换装：奶油白 × 雾霾蓝 × 浅杏黄）
+   清新治愈手账风：暖纸底 + 雾霾蓝主行动 + 浅杏黄暖点缀，
+   圆角卡片承载色彩；成功/纠错保留柔和鼠尾草绿与珊瑚红。
    ============================================ */
 :root {
-  /* 色彩：主色 */
-  --dl-owl-green:        #58CC02;
-  --dl-owl-green-deep:   #58A700;
-  --dl-owl-green-light:  #89E219;
-  --dl-owl-green-pale:   #DBF8C5;
-  /* 色彩：次级强调 */
-  --dl-streak-orange:    #FF9600;
-  --dl-gem-pink:         #CE82FF;
-  --dl-eel-blue:         #1CB0F6;
-  --dl-cardinal-red:     #FF4B4B;
-  --dl-bee-yellow:       #FFC800;
-  /* 色彩：表面与文字 */
-  --dl-snow:             #FFFFFF;
-  --dl-eel:              #F7F7F7;
-  --dl-swan:             #E5E5E5;
-  --dl-ink:              #3C3C3C;
-  --dl-ink-soft:         #777777;
-  --dl-ink-mute:         #AFAFAF;
+  /* 色彩：主色雾霾蓝（行动/进度/强调） */
+  --dl-mist:         #6B8DAB;
+  --dl-mist-deep:    #3A5266;
+  --dl-mist-light:   #89ACC7;
+  --dl-mist-pale:    #E3EDF4;
+  /* 色彩：浅杏黄（暖点缀/金币/奖励） */
+  --dl-apricot:      #E7B365;
+  --dl-apricot-deep: #7D5527;
+  --dl-apricot-pale: #FAECD2;
+  /* 色彩：柔和功能色 */
+  --dl-sage:         #649878;   /* 答对/完成/成功 */
+  --dl-sage-pale:    #EFF6F1;
+  --dl-coral:        #D07566;   /* 答错/提醒/红点 */
+  --dl-coral-pale:   #FDF1EE;
+  /* 表面与文字（暖奶油族） */
+  --dl-cream:        #FAF5EA;   /* 页面奶油白 */
+  --dl-cream-deep:   #F3EAD7;
+  --dl-snow:         #FFFFFF;
+  --dl-swan:         #EFE6D6;   /* 暖描边/分隔 */
+  --dl-ink:          #4A443B;   /* 暖墨色正文 */
+  --dl-ink-soft:     #8A8172;
+  --dl-ink-mute:     #B8AE9C;
   /* 圆角与深度 */
-  --dl-radius-card:      18px;
+  --dl-radius-card:      20px;
   --dl-radius-button:    16px;
   --dl-depth:            4px;
   /* 动效 */
@@ -42,44 +47,72 @@ html {
    全局协调层：两端统一背景与中性影（高级优雅协调）
    ============================================ */
 
-/* 奶油暖纸底（Task 40 参考图配色）：米白内容区与深绿侧栏成套，
+/* 奶油暖纸底（Task 50 学习手账）：更干净的奶油白 + 细点阵内页肌理，
    全站唯一页面底色，卡片承担色彩、底色保持安静 */
 .dl-paper {
-  background-color: #f7f4ec;
+  background-color: #faf5ea;
   background-image:
-    radial-gradient(circle, rgba(255, 255, 255, 0.55) 1.5px, rgba(255, 255, 255, 0) 2.5px) 0 0 / 46px 46px,
-    radial-gradient(circle at 12% 6%, rgba(255, 255, 255, 0.7) 0, rgba(255, 255, 255, 0) 16%),
-    radial-gradient(circle at 88% 9%, rgba(255, 255, 255, 0.6) 0, rgba(255, 255, 255, 0) 15%),
-    linear-gradient(180deg, #f3f1e8 0%, #f7f4ec 30%, #f6f3ea 62%, #f2eee2 100%);
+    radial-gradient(circle, rgba(216, 200, 168, 0.18) 1.2px, rgba(216, 200, 168, 0) 2.2px) 0 0 / 44px 44px,
+    radial-gradient(circle at 12% 6%, rgba(255, 255, 255, 0.75) 0, rgba(255, 255, 255, 0) 18%),
+    radial-gradient(circle at 88% 9%, rgba(255, 255, 255, 0.65) 0, rgba(255, 255, 255, 0) 16%),
+    linear-gradient(180deg, #f7f1e3 0%, #faf5ea 32%, #f9f4e8 64%, #f5eedd 100%);
   background-attachment: fixed;
 }
 
-/* 参考图同构首页横幅：浅珊瑚橘渐变 + 柔和内光（与珊瑚橙侧栏成套，Task 42），右上装饰由组件层承担 */
+/* 首页横幅：浅杏黄奶油渐变 + 柔和内光（清新治愈手账开篇页） */
 .home-banner {
   background:
-    radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.55) 0, rgba(255, 255, 255, 0) 34%),
-    linear-gradient(115deg, #fff3e9 0%, #ffe7d4 52%, #ffd9bd 100%);
+    radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.6) 0, rgba(255, 255, 255, 0) 36%),
+    radial-gradient(circle at 8% 92%, rgba(255, 255, 255, 0.35) 0, rgba(255, 255, 255, 0) 28%),
+    linear-gradient(115deg, #fdf4e2 0%, #fae8c8 52%, #f6d9ae 100%);
 }
 
-/* 简洁高级白卡：细边 + 柔影（替代彩边硬描边，首页与列表卡通用） */
+/* 手账内页细格：资料卡/知识面板可用的淡方格纸肌理 */
+.dl-grid-paper {
+  background-color: #fffdf8;
+  background-image:
+    linear-gradient(rgba(139, 141, 158, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 141, 158, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* 简洁高级白卡：暖细边 + 柔影（奶油手账的卡片基底） */
 .home-card {
   background: #ffffff;
-  border: 1px solid rgba(47, 62, 53, 0.07);
-  box-shadow: 0 10px 28px rgba(47, 62, 53, 0.07), 0 2px 6px rgba(47, 62, 53, 0.04);
+  border: 1px solid rgba(74, 68, 59, 0.08);
+  box-shadow: 0 10px 28px rgba(74, 60, 42, 0.07), 0 2px 6px rgba(74, 60, 42, 0.04);
+}
+
+/* 手账纸胶带：贴在卡片/标题上的半透明斜胶带装饰 */
+.dl-tape {
+  display: inline-block;
+  height: 12px;
+  width: 74px;
+  background: repeating-linear-gradient(45deg, rgba(139, 172, 199, 0.45) 0 6px, rgba(139, 172, 199, 0.28) 6px 12px);
+  box-shadow: 0 1px 2px rgba(74, 60, 42, 0.08);
+  transform: rotate(-2deg);
+  opacity: 0.9;
+}
+
+/* 手账贴纸徽章：白底虚线描边小贴纸（标签/口号用） */
+.dl-sticker-badge {
+  background: #fffdf8;
+  border: 1.5px dashed rgba(107, 141, 171, 0.45);
+  box-shadow: 0 2px 6px rgba(74, 60, 42, 0.08);
 }
 
 /* 卡片中性平底影：统一替代各页彩色硬底影（色彩只留描边/图标/按钮） */
-.dl-shadow-flat { box-shadow: 0 4px 0 0 rgba(60, 60, 60, 0.07); }
-.dl-shadow-lift { box-shadow: 0 6px 0 0 rgba(60, 60, 60, 0.05), 0 14px 28px rgba(47, 62, 53, 0.06); }
+.dl-shadow-flat { box-shadow: 0 4px 0 0 rgba(74, 60, 42, 0.07); }
+.dl-shadow-lift { box-shadow: 0 6px 0 0 rgba(74, 60, 42, 0.05), 0 14px 28px rgba(74, 60, 42, 0.06); }
 
 /* 白底贴纸胶囊：顶栏/状态/底部信息条统一材质（emoji 自带色彩点缀） */
 .dl-sticker {
-  background: #ffffff;
+  background: #fffdf8;
   border: 2px solid var(--dl-swan);
-  box-shadow: 0 2px 0 0 rgba(60, 60, 60, 0.06);
+  box-shadow: 0 2px 0 0 rgba(74, 60, 42, 0.06);
 }
 
-/* 多邻国风主按钮：3D 底边按压（压下去底边消失，像真按键） */
+/* 手账主按钮：雾霾蓝 3D 底边按压（压下去底边消失，像真按键） */
 .dl-btn {
   display: inline-flex;
   align-items: center;
@@ -89,15 +122,15 @@ html {
   font-weight: 800;
   letter-spacing: 0.8px;
   color: var(--dl-snow);
-  background: var(--dl-owl-green);
+  background: var(--dl-mist);
   border: none;
   border-radius: var(--dl-radius-button);
-  box-shadow: 0 var(--dl-depth) 0 0 var(--dl-owl-green-deep);
+  box-shadow: 0 var(--dl-depth) 0 0 var(--dl-mist-deep);
   cursor: pointer;
   user-select: none;
   transition: transform 100ms ease, background 200ms ease, box-shadow 100ms ease;
 }
-.dl-btn:hover { background: var(--dl-owl-green-light); }
+.dl-btn:hover { background: var(--dl-mist-light); }
 .dl-btn:active {
   transform: translateY(var(--dl-depth));
   box-shadow: none;
@@ -110,7 +143,7 @@ html {
   transform: none;
 }
 
-/* 多邻国风卡片：白底 + 2px 灰描边 + 平底影 */
+/* 手账卡片：白底 + 暖描边 + 平底影 */
 .dl-card {
   background: var(--dl-snow);
   border: 2px solid var(--dl-swan);
@@ -118,17 +151,17 @@ html {
   box-shadow: 0 2px 0 var(--dl-swan);
 }
 
-/* 多邻国风药丸进度条 */
+/* 手账药丸进度条：奶油槽 + 雾霾蓝进度 */
 .dl-progress {
   width: 100%;
   height: 16px;
-  background: var(--dl-swan);
+  background: var(--dl-cream-deep);
   border-radius: 9999px;
   overflow: hidden;
 }
 .dl-progress__fill {
   height: 100%;
-  background: var(--dl-owl-green);
+  background: var(--dl-mist);
   border-radius: 9999px;
   transition: width 200ms var(--dl-ease-spring);
 }
@@ -149,11 +182,11 @@ html {
     box-sizing: border-box;
     border-radius: 30%;
     line-height: 1;
-    background: var(--ico-bg, var(--dl-owl-green-pale));
+    background: var(--ico-bg, var(--dl-mist-pale));
     box-shadow:
       inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
       inset 0 -3px 0 rgba(0, 0, 0, 0.055),
-      0 3px 0 var(--ico-edge, var(--dl-owl-green-deep));
+      0 3px 0 var(--ico-edge, var(--dl-mist-deep));
   }
   /* 光泽面：顶部弧形高光，轻微拟物但不油腻 */
   .ico-chip::before {
@@ -178,31 +211,31 @@ html {
   /* 尺寸档：xs 角标 / sm 行内胶囊 / md 导航与标题 / lg 贴片 / xl 英雄 */
   .ico-xs {
     width: 24px; height: 24px; font-size: 14px;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -2px 0 rgba(0,0,0,.055), 0 2px 0 var(--ico-edge, var(--dl-owl-green-deep));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -2px 0 rgba(0,0,0,.055), 0 2px 0 var(--ico-edge, var(--dl-mist-deep));
   }
   .ico-sm {
     width: 30px; height: 30px; font-size: 18px;
-    box-shadow: inset 0 1.5px 0 rgba(255,255,255,.65), inset 0 -2px 0 rgba(0,0,0,.055), 0 2px 0 var(--ico-edge, var(--dl-owl-green-deep));
+    box-shadow: inset 0 1.5px 0 rgba(255,255,255,.65), inset 0 -2px 0 rgba(0,0,0,.055), 0 2px 0 var(--ico-edge, var(--dl-mist-deep));
   }
   .ico-md { width: 36px; height: 36px; font-size: 22px; }
   .ico-lg {
     width: 60px; height: 60px; font-size: 36px;
-    box-shadow: inset 0 2px 0 rgba(255,255,255,.65), inset 0 -3px 0 rgba(0,0,0,.055), 0 4px 0 var(--ico-edge, var(--dl-owl-green-deep));
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.65), inset 0 -3px 0 rgba(0,0,0,.055), 0 4px 0 var(--ico-edge, var(--dl-mist-deep));
   }
   .ico-xl {
     width: 96px; height: 96px; font-size: 58px;
-    box-shadow: inset 0 3px 0 rgba(255,255,255,.6), inset 0 -4px 0 rgba(0,0,0,.055), 0 5px 0 var(--ico-edge, var(--dl-owl-green-deep));
+    box-shadow: inset 0 3px 0 rgba(255,255,255,.6), inset 0 -4px 0 rgba(0,0,0,.055), 0 5px 0 var(--ico-edge, var(--dl-mist-deep));
   }
   /* 色调：彩色扁平 = 浅彩底 + 同系饱和底边（多邻国官方色系派生） */
-  .ico-green  { --ico-bg: #DBF8C5; --ico-edge: #58CC02; }
-  .ico-amber  { --ico-bg: #FFF3C2; --ico-edge: #FFC800; }
-  .ico-orange { --ico-bg: #FFE9CF; --ico-edge: #FF9600; }
-  .ico-red    { --ico-bg: #FFDFE0; --ico-edge: #FF4B4B; }
-  .ico-pink   { --ico-bg: #FFE3F1; --ico-edge: #FF67A0; }
-  .ico-sky    { --ico-bg: #DCF4FF; --ico-edge: #1CB0F6; }
-  .ico-violet { --ico-bg: #F1E6FF; --ico-edge: #CE82FF; }
-  .ico-teal   { --ico-bg: #DAF6F0; --ico-edge: #23BFA6; }
-  .ico-gray   { --ico-bg: #F1F1F1; --ico-edge: #C9C9C9; }
+  .ico-green { --ico-bg: #E3EDF4; --ico-edge: #6B8DAB; }
+  .ico-amber { --ico-bg: #FAECD2; --ico-edge: #D99C48; }
+  .ico-orange { --ico-bg: #FBE8CB; --ico-edge: #C08A3E; }
+  .ico-red { --ico-bg: #FAE0DB; --ico-edge: #C26A5E; }
+  .ico-pink { --ico-bg: #FAE5E8; --ico-edge: #D27B8B; }
+  .ico-sky { --ico-bg: #E3EDF4; --ico-edge: #7495B2; }
+  .ico-violet { --ico-bg: #EDE7F4; --ico-edge: #9A7FB6; }
+  .ico-teal { --ico-bg: #DCEBE1; --ico-edge: #649878; }
+  .ico-gray { --ico-bg: #F3EFE6; --ico-edge: #C9BFA9; }
   /* 通用光泽材质：任意彩色胶囊加顶部高光 + 底部收影（不动布局与字色） */
   .gloss-pill {
     box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 0 rgba(0, 0, 0, 0.06);
@@ -218,6 +251,153 @@ button, [role="button"] {
 }
 
 @custom-variant dark (&:is(.dark *));
+
+/* Task 50 学习手账色板：奶油白/雾霾蓝/浅杏黄 + 柔和功能色族。
+   具名 token 供组件以 bg-mist-500 / text-apricot-700 等类名引用，
+   与 :root 的 --dl-* 手写令牌同源同值。 */
+@theme {
+  --color-cream-50: #FDFBF6;
+  --color-cream-100: #FAF5EA;
+  --color-cream-200: #F3EAD7;
+  --color-mist-50: #F2F6FA;
+  --color-mist-100: #E3EDF4;
+  --color-mist-200: #CCDDEA;
+  --color-mist-300: #AAC6DA;
+  --color-mist-400: #89ACC7;
+  --color-mist-500: #6B8DAB;
+  --color-mist-600: #567794;
+  --color-mist-700: #456279;
+  --color-mist-800: #3A5266;
+  --color-mist-900: #304454;
+  --color-apricot-50: #FDF7EC;
+  --color-apricot-100: #FAECD2;
+  --color-apricot-200: #F5DCAE;
+  --color-apricot-300: #EFC987;
+  --color-apricot-400: #E7B365;
+  --color-apricot-500: #D99C48;
+  --color-apricot-600: #BC803A;
+  --color-apricot-700: #996830;
+  --color-apricot-800: #7D5527;
+  --color-apricot-900: #65441F;
+  --color-sage-50: #EFF6F1;
+  --color-sage-100: #DCEBE1;
+  --color-sage-200: #BED8C8;
+  --color-sage-300: #9DC2AC;
+  --color-sage-400: #7FAE92;
+  --color-sage-500: #649878;
+  --color-sage-600: #528263;
+  --color-sage-700: #426A51;
+  --color-sage-800: #375744;
+  --color-sage-900: #2D4738;
+  --color-coral-50: #FDF1EE;
+  --color-coral-100: #FAE0DB;
+  --color-coral-200: #F3C4BB;
+  --color-coral-300: #E8A99D;
+  --color-coral-400: #DE8E80;
+  --color-coral-500: #D07566;
+  --color-coral-600: #B75E50;
+  --color-coral-700: #984A3F;
+  --color-coral-800: #7E3D34;
+  --color-coral-900: #67322B;
+  --color-lilac-50: #F7F4FA;
+  --color-lilac-100: #EDE7F4;
+  --color-lilac-200: #DCD0E9;
+  --color-lilac-300: #C7B4DA;
+  --color-lilac-400: #B098C9;
+  --color-lilac-500: #9A7FB6;
+  --color-lilac-600: #816799;
+  --color-lilac-700: #6B537E;
+  --color-lilac-800: #594668;
+  --color-lilac-900: #4A3A56;
+  --color-blush-50: #FDF4F5;
+  --color-blush-100: #FAE5E8;
+  --color-blush-200: #F4CDD3;
+  --color-blush-300: #EAAFB8;
+  --color-blush-400: #E093A1;
+  --color-blush-500: #D27B8B;
+  --color-blush-600: #B86575;
+  --color-blush-700: #99515F;
+  --color-blush-800: #7E434E;
+  --color-blush-900: #673741;
+  /* 科目岛主题补充族（15 族一岛一色，全部降饱和融入手账调性） */
+  --color-honey-50: #FDF6E9;
+  --color-honey-100: #FAECD4;
+  --color-honey-200: #F4DCBB;
+  --color-honey-300: #ECC79A;
+  --color-honey-400: #E3B57E;
+  --color-honey-500: #D9A05B;
+  --color-honey-600: #BC854A;
+  --color-honey-700: #996C3C;
+  --color-seafoam-50: #F0F8F5;
+  --color-seafoam-100: #E0F1EC;
+  --color-seafoam-200: #C6E4DB;
+  --color-seafoam-300: #A6D2C5;
+  --color-seafoam-400: #8AC2B2;
+  --color-seafoam-500: #6FAF9F;
+  --color-seafoam-600: #5C9486;
+  --color-seafoam-700: #4B7A6F;
+  --color-olive-50: #F5F7E8;
+  --color-olive-100: #EBEFD3;
+  --color-olive-200: #DBE2B4;
+  --color-olive-300: #C4CD96;
+  --color-olive-400: #AFBC77;
+  --color-olive-500: #9BAA5E;
+  --color-olive-600: #818F4C;
+  --color-olive-700: #6A753F;
+  --color-aqua-50: #F1F9FA;
+  --color-aqua-100: #E4F2F5;
+  --color-aqua-200: #CFE6EB;
+  --color-aqua-300: #B0D4DD;
+  --color-aqua-400: #97C6D2;
+  --color-aqua-500: #7FB5C4;
+  --color-aqua-600: #6A99A8;
+  --color-aqua-700: #57808E;
+  --color-iris-50: #F5F5FA;
+  --color-iris-100: #EAEBF4;
+  --color-iris-200: #D3D6EA;
+  --color-iris-300: #B8BDDC;
+  --color-iris-400: #A2A9D0;
+  --color-iris-500: #8B93C0;
+  --color-iris-600: #757DA6;
+  --color-iris-700: #61688A;
+  --color-orchid-50: #FAF4FB;
+  --color-orchid-100: #F5EAF7;
+  --color-orchid-200: #EAD8EE;
+  --color-orchid-300: #DAC1E0;
+  --color-orchid-400: #CCABD4;
+  --color-orchid-500: #BC93C6;
+  --color-orchid-600: #A37CAD;
+  --color-orchid-700: #886590;
+  --color-denim-50: #F1F5F9;
+  --color-denim-100: #E3EAF2;
+  --color-denim-200: #CBD7E5;
+  --color-denim-300: #AEBFD3;
+  --color-denim-400: #93A9C4;
+  --color-denim-500: #7A93B5;
+  --color-denim-600: #677E9C;
+  --color-denim-700: #556982;
+  --color-moss-50: #F0F6ED;
+  --color-moss-100: #E2ECDC;
+  --color-moss-200: #C6D8BD;
+  --color-moss-300: #A8BF9C;
+  --color-moss-400: #91AC83;
+  --color-moss-500: #7C9A6E;
+  --color-moss-600: #68825C;
+  --color-moss-700: #566B4C;
+  --color-salmon-50: #FDF6F5;
+  --color-salmon-100: #FAECEA;
+  --color-salmon-200: #F3D9D6;
+  --color-salmon-300: #EBC2BE;
+  --color-salmon-400: #E2ACA7;
+  --color-salmon-500: #D89792;
+  --color-salmon-600: #BE7F7A;
+  --color-salmon-700: #9E6864;
+  --color-ink: #4A443B;
+  --color-ink-soft: #8A8172;
+  --color-ink-mute: #B8AE9C;
+  --color-line: #EDE4D3;
+}
+
 
 @theme inline {
   --color-background: var(--background);

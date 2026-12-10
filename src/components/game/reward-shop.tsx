@@ -25,8 +25,8 @@ function fmtTime(at: number): string {
 
 function CouponTicket({ record }: { record: RedeemRecord }) {
   return (
-    <div className="relative overflow-hidden rounded-2xl border-2 border-dashed border-violet-300 bg-white p-4">
-      <div className="absolute inset-y-0 left-14 w-px border-l-2 border-dashed border-violet-200" />
+    <div className="relative overflow-hidden rounded-2xl border-2 border-dashed border-lilac-300 bg-white p-4">
+      <div className="absolute inset-y-0 left-14 w-px border-l-2 border-dashed border-lilac-200" />
       <div className="flex items-center gap-4">
         <span className="w-10 shrink-0 text-center text-4xl">{record.emoji}</span>
         <div className="min-w-0 flex-1 pl-2">
@@ -38,9 +38,9 @@ function CouponTicket({ record }: { record: RedeemRecord }) {
           </p>
         </div>
         {record.fulfilled ? (
-          <span className="shrink-0 rounded-full bg-emerald-100 px-3 py-1.5 text-xs font-black text-emerald-600">已兑现 ✅</span>
+          <span className="shrink-0 rounded-full bg-sage-100 px-3 py-1.5 text-xs font-black text-sage-600">已兑现 ✅</span>
         ) : (
-          <span className="shrink-0 rounded-full bg-amber-100 px-3 py-1.5 text-xs font-black text-amber-600">待兑现 🎫</span>
+          <span className="shrink-0 rounded-full bg-apricot-100 px-3 py-1.5 text-xs font-black text-apricot-600">待兑现 🎫</span>
         )}
       </div>
     </div>
@@ -89,7 +89,7 @@ export default function RewardShop() {
       <motion.section
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-3xl border-2 border-violet-200 bg-white p-5 text-center dl-shadow-lift"
+        className="rounded-3xl border-2 border-lilac-200 bg-white p-5 text-center dl-shadow-lift"
       >
         <motion.span
           animate={{ rotate: [0, -8, 8, 0] }}
@@ -98,13 +98,13 @@ export default function RewardShop() {
         >
           <IconChip tone="red" size="xl" round>🎁</IconChip>
         </motion.span>
-        <h2 className="mt-1 text-xl font-black text-[#3c3c3c] sm:text-2xl">礼物屋</h2>
-        <p className="mt-1 text-xs font-bold text-violet-500 sm:text-sm">
+        <h2 className="mt-1 text-xl font-black text-[#4A443B] sm:text-2xl">礼物屋</h2>
+        <p className="mt-1 text-xs font-bold text-lilac-500 sm:text-sm">
           攒金币 → 换奖励 → 请爸爸妈妈兑现，说到做到哦！
         </p>
         <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs font-black">
-          <span className="flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-amber-600 shadow-sm"><IconChip tone="amber" size="xs">🪙</IconChip>我的金币：{coins}</span>
-          <span className="flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-violet-600 shadow-sm"><IconChip tone="violet" size="xs">🎫</IconChip>待兑现：{pendingCount} 张</span>
+          <span className="flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-apricot-600 shadow-sm"><IconChip tone="amber" size="xs">🪙</IconChip>我的金币：{coins}</span>
+          <span className="flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-lilac-600 shadow-sm"><IconChip tone="violet" size="xs">🎫</IconChip>待兑现：{pendingCount} 张</span>
         </div>
       </motion.section>
 
@@ -121,16 +121,16 @@ export default function RewardShop() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.04 * i }}
-              className="relative rounded-3xl border-2 border-violet-200 bg-white p-4 dl-shadow-flat"
+              className="relative rounded-3xl border-2 border-lilac-200 bg-white p-4 dl-shadow-flat"
             >
               <div className="flex items-center gap-3">
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-violet-50 text-4xl">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-lilac-50 text-4xl">
                   {r.emoji}
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-base font-black text-gray-800">{r.name}</p>
                   <p className="mt-0.5 truncate text-xs font-bold text-gray-400">{r.desc}</p>
-                  <p className="mt-1 text-sm font-black text-amber-600">🪙 {r.cost}</p>
+                  <p className="mt-1 text-sm font-black text-apricot-600">🪙 {r.cost}</p>
                 </div>
               </div>
               {r.custom && (
@@ -153,7 +153,7 @@ export default function RewardShop() {
                 }}
                 className={`mt-3 w-full rounded-2xl py-3 font-black text-white ${
                   enough
-                    ? 'bg-gradient-to-b from-violet-400 to-violet-500 shadow-[0_4px_0_0_rgba(109,40,217,0.45)] hover:from-violet-500 hover:to-violet-600'
+                    ? 'bg-gradient-to-b from-lilac-400 to-lilac-500 shadow-[0_4px_0_0_rgba(129,103,153,0.45)] hover:from-lilac-500 hover:to-lilac-600'
                     : 'bg-gray-200 text-gray-400 shadow-none'
                 }`}
               >
@@ -172,7 +172,7 @@ export default function RewardShop() {
             sfx.click()
             setAddOpen(true)
           }}
-          className="rounded-2xl border-2 border-dashed border-violet-300 bg-violet-50/60 px-6 py-4 font-black text-violet-600"
+          className="rounded-2xl border-2 border-dashed border-lilac-300 bg-lilac-50/60 px-6 py-4 font-black text-lilac-600"
         >
           ＋ 家长添加自定义奖励
         </Button>
@@ -182,7 +182,7 @@ export default function RewardShop() {
       <h3 className="mb-3 mt-6 flex items-center gap-2 text-base font-black text-gray-800 sm:text-lg">
         <IconChip tone="amber" size="md">🎫</IconChip> 我的券包
         {pendingCount > 0 && (
-          <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-black text-amber-600">{pendingCount} 张待兑现</span>
+          <span className="rounded-full bg-apricot-100 px-2 py-0.5 text-xs font-black text-apricot-600">{pendingCount} 张待兑现</span>
         )}
       </h3>
       {redeemLog.length === 0 ? (
@@ -198,7 +198,7 @@ export default function RewardShop() {
             record.fulfilled ? (
               <CouponTicket key={record.id} record={record} />
             ) : (
-              <motion.div key={record.id} className="rounded-2xl border-2 border-amber-200 bg-white p-4 dl-shadow-flat">
+              <motion.div key={record.id} className="rounded-2xl border-2 border-apricot-200 bg-white p-4 dl-shadow-flat">
                 <CouponTicketInner record={record} onFulfill={() => markRedeemFulfilled(record.id)} />
               </motion.div>
             )
@@ -219,15 +219,15 @@ export default function RewardShop() {
             <DialogDescription className="text-center text-sm font-bold leading-relaxed">
               {confirming?.emoji} {confirming?.name}
               <br />
-              将花费 <span className="font-black text-amber-600">{confirming?.cost} 金币</span>
-              ，兑换后余额 <span className="font-black text-amber-600">{coins - (confirming?.cost ?? 0)}</span> 金币
+              将花费 <span className="font-black text-apricot-600">{confirming?.cost} 金币</span>
+              ，兑换后余额 <span className="font-black text-apricot-600">{coins - (confirming?.cost ?? 0)}</span> 金币
             </DialogDescription>
           </DialogHeader>
           <div className="flex gap-2">
             <Button variant="outline" onClick={() => setConfirming(null)} className="flex-1 rounded-2xl border-2 py-3 font-black">
               再想想
             </Button>
-            <Button onClick={doRedeem} className="flex-1 rounded-2xl bg-violet-500 py-3 font-black text-white shadow-[0_4px_0_0_rgba(109,40,217,0.45)] hover:bg-violet-600">
+            <Button onClick={doRedeem} className="flex-1 rounded-2xl bg-lilac-500 py-3 font-black text-white shadow-[0_4px_0_0_rgba(129,103,153,0.45)] hover:bg-lilac-600">
               确定兑换！
             </Button>
           </div>
@@ -236,13 +236,13 @@ export default function RewardShop() {
 
       {/* 兑换成功弹窗 */}
       <Dialog open={!!lastRecord} onOpenChange={(o) => !o && setLastRecord(null)}>
-        <DialogContent className="max-w-xs rounded-3xl bg-gradient-to-b from-violet-50 to-fuchsia-50">
+        <DialogContent className="max-w-xs rounded-3xl bg-gradient-to-b from-lilac-50 to-blush-50">
           <DialogHeader>
-            <DialogTitle className="text-center text-lg font-black text-violet-700">🎉 兑换成功！</DialogTitle>
+            <DialogTitle className="text-center text-lg font-black text-lilac-700">🎉 兑换成功！</DialogTitle>
             <DialogDescription asChild>
               <div className="mt-1 text-left">
                 {lastRecord && <CouponTicket record={lastRecord} />}
-                <p className="mt-3 text-center text-xs font-bold text-violet-500">
+                <p className="mt-3 text-center text-xs font-bold text-lilac-500">
                   把这张券给爸爸妈妈看，让愿望快点实现吧！
                 </p>
               </div>
@@ -253,7 +253,7 @@ export default function RewardShop() {
               sfx.click()
               setLastRecord(null)
             }}
-            className="w-full rounded-2xl bg-violet-500 py-3 font-black text-white shadow-[0_4px_0_0_rgba(109,40,217,0.45)] hover:bg-violet-600"
+            className="w-full rounded-2xl bg-lilac-500 py-3 font-black text-white shadow-[0_4px_0_0_rgba(129,103,153,0.45)] hover:bg-lilac-600"
           >
             太棒了，收好券！
           </Button>
@@ -303,7 +303,7 @@ export default function RewardShop() {
                     onClick={() => setForm({ ...form, emoji: e })}
                     aria-label={`选择图标 ${e}`}
                     className={`flex h-10 w-10 items-center justify-center rounded-xl transition-transform ${
-                      form.emoji === e ? 'scale-110 bg-violet-100 ring-2 ring-violet-400' : 'bg-gray-50 active:scale-90'
+                      form.emoji === e ? 'scale-110 bg-lilac-100 ring-2 ring-lilac-400' : 'bg-gray-50 active:scale-90'
                     }`}
                   >
                     <IconChip tone="amber" size="xs">{e}</IconChip>
@@ -311,7 +311,7 @@ export default function RewardShop() {
                 ))}
               </div>
             </div>
-            <Button onClick={submitCustom} className="w-full rounded-2xl bg-violet-500 py-3 font-black text-white shadow-[0_4px_0_0_rgba(109,40,217,0.45)] hover:bg-violet-600">
+            <Button onClick={submitCustom} className="w-full rounded-2xl bg-lilac-500 py-3 font-black text-white shadow-[0_4px_0_0_rgba(129,103,153,0.45)] hover:bg-lilac-600">
               发布奖励 ✨
             </Button>
           </div>
@@ -330,7 +330,7 @@ function CouponTicketInner({ record, onFulfill }: { record: RedeemRecord; onFulf
           sfx.click()
           onFulfill()
         }}
-        className="mt-2 w-full rounded-2xl bg-emerald-500 py-2.5 text-sm font-black text-white shadow-[0_3px_0_0_rgba(5,150,105,0.4)] hover:bg-emerald-600"
+        className="mt-2 w-full rounded-2xl bg-sage-500 py-2.5 text-sm font-black text-white shadow-[0_3px_0_0_rgba(100,152,120,0.4)] hover:bg-sage-600"
       >
         👨‍👩‍👧 爸爸妈妈已兑现 ✓
       </Button>

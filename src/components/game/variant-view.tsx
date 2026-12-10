@@ -262,7 +262,7 @@ export default function VariantView({ entry, onGoWrongbook, onGoHome, onBack }: 
             sfx.click()
             onGoHome()
           }}
-          className="mt-2 rounded-2xl bg-[#58cc02] px-6 py-4 font-black text-white shadow-[0_4px_0_0_#58a700] hover:bg-[#6fe113]"
+          className="mt-2 rounded-2xl bg-[#6B8DAB] px-6 py-4 font-black text-white shadow-[0_4px_0_0_#3A5266] hover:bg-[#89ACC7]"
         >
           去闯关
         </Button>
@@ -307,16 +307,16 @@ export default function VariantView({ entry, onGoWrongbook, onGoHome, onBack }: 
       </Button>
 
       {/* 头卡 */}
-      <div className="mb-4 rounded-3xl border-2 border-violet-200 bg-white p-4 dl-shadow-lift">
+      <div className="mb-4 rounded-3xl border-2 border-lilac-200 bg-white p-4 dl-shadow-lift">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <span className="text-3xl leading-none">🔬</span>
             <div>
-              <h2 className="text-lg font-black text-[#3c3c3c]">举一反三</h2>
+              <h2 className="text-lg font-black text-[#4A443B]">举一反三</h2>
               <p className="text-xs font-bold text-gray-400">从一道错题出发，练透一个知识点</p>
             </div>
           </div>
-          {snap.tag && <span className="shrink-0 rounded-full bg-orange-100 px-2.5 py-1 text-xs font-black text-orange-700">{snap.tag}</span>}
+          {snap.tag && <span className="shrink-0 rounded-full bg-apricot-100 px-2.5 py-1 text-xs font-black text-apricot-700">{snap.tag}</span>}
         </div>
       </div>
 
@@ -324,8 +324,8 @@ export default function VariantView({ entry, onGoWrongbook, onGoHome, onBack }: 
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="mb-3 rounded-3xl border-2 border-gray-200 bg-white p-4">
         <div className="mb-2 flex items-center gap-2">
           <span className="text-base leading-none">📕</span>
-          <p className="text-sm font-black text-[#3c3c3c]">{fromWrong ? '原题 · 我的错题' : '原题 · 知识点练习'}</p>
-          <span className="ml-auto rounded-md bg-sky-100 px-2 py-0.5 text-[11px] font-black text-sky-700">{subjectLabel}</span>
+          <p className="text-sm font-black text-[#4A443B]">{fromWrong ? '原题 · 我的错题' : '原题 · 知识点练习'}</p>
+          <span className="ml-auto rounded-md bg-mist-100 px-2 py-0.5 text-[11px] font-black text-mist-700">{subjectLabel}</span>
         </div>
         <p className="text-[15px] font-bold leading-relaxed text-gray-800">{snap.q}</p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -333,31 +333,31 @@ export default function VariantView({ entry, onGoWrongbook, onGoHome, onBack }: 
             <div
               key={i}
               className={`flex min-h-[44px] items-center gap-2 rounded-2xl border-2 px-3 py-2 text-sm font-bold ${
-                i === snap.answer ? 'border-[#58cc02] bg-[#dbf8c5] text-[#3f8f00]' : 'border-gray-200 bg-white text-gray-600'
+                i === snap.answer ? 'border-[#6B8DAB] bg-[#E3EDF4] text-[#456279]' : 'border-gray-200 bg-white text-gray-600'
               }`}
             >
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#e5f5ff] text-xs font-black text-[#1899d6]">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E3EDF4] text-xs font-black text-[#567794]">
                 {snap.type === 'judge' ? '' : LETTERS[i]}
               </span>
               <span className="leading-snug">{opt}</span>
             </div>
           ))}
         </div>
-        <p className="mt-2 rounded-xl bg-emerald-50 px-3 py-2 text-sm font-bold text-emerald-700">✅ 正确答案：{answerText}</p>
+        <p className="mt-2 rounded-xl bg-sage-50 px-3 py-2 text-sm font-bold text-sage-700">✅ 正确答案：{answerText}</p>
         {snap.explain && <p className="mt-1.5 text-xs leading-relaxed text-gray-500">💡 {snap.explain}</p>}
       </motion.div>
 
       {/* AI 学习助手（与小程序同构：逐步提示 / 换一种方法讲 / 我再想想） */}
-      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }} className="mb-3 rounded-3xl border-2 border-violet-200 bg-violet-50/60 p-4">
+      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }} className="mb-3 rounded-3xl border-2 border-lilac-200 bg-lilac-50/60 p-4">
         <div className="mb-2 flex items-center gap-2">
           <span className="text-base leading-none">✨</span>
-          <p className="text-sm font-black text-[#3c3c3c]">AI 学习助手</p>
-          <span className="ml-auto rounded-md bg-violet-100 px-2 py-0.5 text-[11px] font-black text-violet-700">{tutorName}</span>
+          <p className="text-sm font-black text-[#4A443B]">AI 学习助手</p>
+          <span className="ml-auto rounded-md bg-lilac-100 px-2 py-0.5 text-[11px] font-black text-lilac-700">{tutorName}</span>
         </div>
         <div className="flex items-start gap-2">
           <span className="text-3xl leading-none">{tutorEmoji}</span>
           <div className="rounded-2xl rounded-tl-sm bg-white px-3 py-2 shadow-sm">
-            <p className="text-xs font-black text-violet-600">{tutorName}</p>
+            <p className="text-xs font-black text-lilac-600">{tutorName}</p>
             <p className="text-sm font-bold text-gray-600">别急，我陪你一步步想。先看看下面的提示～</p>
           </div>
         </div>
@@ -374,7 +374,7 @@ export default function VariantView({ entry, onGoWrongbook, onGoHome, onBack }: 
               sfx.click()
               setHintLevel((v) => v + 1)
             }}
-            className="rounded-full bg-white px-3 py-1.5 text-xs font-black text-violet-600 shadow-sm transition-transform active:scale-90"
+            className="rounded-full bg-white px-3 py-1.5 text-xs font-black text-lilac-600 shadow-sm transition-transform active:scale-90"
           >
             💡 给我一点提示
           </button>
@@ -384,7 +384,7 @@ export default function VariantView({ entry, onGoWrongbook, onGoHome, onBack }: 
               setHintLevel(-1) // 换一种方法讲：覆盖为换角度文案
               setPractices((ps) => ps)
             }}
-            className="rounded-full bg-white px-3 py-1.5 text-xs font-black text-violet-600 shadow-sm transition-transform active:scale-90"
+            className="rounded-full bg-white px-3 py-1.5 text-xs font-black text-lilac-600 shadow-sm transition-transform active:scale-90"
           >
             🔁 换一种方法讲
           </button>
@@ -393,7 +393,7 @@ export default function VariantView({ entry, onGoWrongbook, onGoHome, onBack }: 
               sfx.click()
               setHintLevel(0)
             }}
-            className="rounded-full bg-white px-3 py-1.5 text-xs font-black text-violet-600 shadow-sm transition-transform active:scale-90"
+            className="rounded-full bg-white px-3 py-1.5 text-xs font-black text-lilac-600 shadow-sm transition-transform active:scale-90"
           >
             🤔 我再想想
           </button>
@@ -404,9 +404,9 @@ export default function VariantView({ entry, onGoWrongbook, onGoHome, onBack }: 
             换个角度想：这道题的关键是「{snap.tag}」。先回忆课本里的例题，再对照这道题的条件，看看能不能用同样的方法。
           </div>
         )}
-        <p className="mt-2.5 text-sm font-bold leading-relaxed text-violet-700">✨ {analysis}</p>
+        <p className="mt-2.5 text-sm font-bold leading-relaxed text-lilac-700">✨ {analysis}</p>
         {cause ? (
-          <p className="mt-1 text-xs font-black text-violet-500">已标记错因：{cause}</p>
+          <p className="mt-1 text-xs font-black text-lilac-500">已标记错因：{cause}</p>
         ) : (
           <p className="mt-1 text-xs font-bold text-gray-400">去错题本给这道题标一个错因，分析会更准</p>
         )}
@@ -426,20 +426,20 @@ export default function VariantView({ entry, onGoWrongbook, onGoHome, onBack }: 
             >
               <div className="mb-2 flex flex-wrap items-center gap-2">
                 <span className="text-base leading-none">{p.emoji}</span>
-                <p className="text-sm font-black text-[#3c3c3c]">{p.label}</p>
+                <p className="text-sm font-black text-[#4A443B]">{p.label}</p>
                 <span className="ml-auto rounded-md bg-gray-100 px-2 py-0.5 text-[11px] font-black text-gray-500">{p.unitName}</span>
               </div>
               <p className="text-[15px] font-bold leading-relaxed text-gray-800">{p.q}</p>
               <div className={`mt-3 grid gap-2 ${p.q.length > 0 && cur.options.length === 2 ? 'grid-cols-2' : 'grid-cols-1 sm:grid-cols-2'}`}>
                 {cur.options.map((opt, oi) => {
                   const base = 'relative flex min-h-[48px] items-center gap-2 rounded-2xl border-2 px-3 py-2 text-left text-sm font-bold transition-all active:scale-[0.98]'
-                  let cls = 'border-[#e5e5e5] bg-white text-gray-700 hover:border-[#89e219] hover:bg-[#dbf8c5]/40'
+                  let cls = 'border-[#EDE4D3] bg-white text-gray-700 hover:border-[#89ACC7] hover:bg-[#E3EDF4]/40'
                   if (cur.submitted) {
-                    if (oi === cur.answer) cls = 'border-[#58cc02] bg-[#dbf8c5] text-[#3f8f00]'
-                    else if (oi === cur.picked) cls = 'border-[#ff4b4b] bg-[#ffdfe0] text-[#d63131]'
+                    if (oi === cur.answer) cls = 'border-[#6B8DAB] bg-[#E3EDF4] text-[#456279]'
+                    else if (oi === cur.picked) cls = 'border-[#D07566] bg-[#FAE0DB] text-[#B75E50]'
                     else cls = 'border-gray-200 bg-gray-50 text-gray-400 opacity-60'
                   } else if (cur.picked === oi) {
-                    cls = 'border-[#1cb0f6] bg-[#ddf4ff] text-[#1899d6]'
+                    cls = 'border-[#6B8DAB] bg-[#E3EDF4] text-[#567794]'
                   }
                   return (
                     <button key={oi} disabled={cur.submitted} onClick={() => pickOption(pi, oi)} className={`${base} ${cls}`}>
@@ -447,12 +447,12 @@ export default function VariantView({ entry, onGoWrongbook, onGoHome, onBack }: 
                         <span
                           className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-black ${
                             cur.submitted && oi === cur.answer
-                              ? 'bg-[#58cc02] text-white'
+                              ? 'bg-[#6B8DAB] text-white'
                               : cur.submitted && oi === cur.picked
-                                ? 'bg-[#ff4b4b] text-white'
+                                ? 'bg-[#D07566] text-white'
                                 : cur.picked === oi
-                                  ? 'bg-[#1cb0f6] text-white'
-                                  : 'bg-[#e5f5ff] text-[#1899d6]'
+                                  ? 'bg-[#6B8DAB] text-white'
+                                  : 'bg-[#E3EDF4] text-[#567794]'
                           }`}
                         >
                           {LETTERS[oi]}
@@ -464,7 +464,7 @@ export default function VariantView({ entry, onGoWrongbook, onGoHome, onBack }: 
                 })}
               </div>
               {cur.submitted && (
-                <p className={`mt-2 rounded-xl px-3 py-2 text-sm font-bold leading-relaxed ${cur.picked === cur.answer ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-600'}`}>
+                <p className={`mt-2 rounded-xl px-3 py-2 text-sm font-bold leading-relaxed ${cur.picked === cur.answer ? 'bg-sage-50 text-sage-700' : 'bg-coral-50 text-coral-600'}`}>
                   {cur.picked === cur.answer ? '🎉 答对啦！' : `再想想～正确答案：${cur.options[cur.answer]}`}
                   {cur.explain ? ` ${cur.explain}` : ''}
                 </p>
@@ -483,7 +483,7 @@ export default function VariantView({ entry, onGoWrongbook, onGoHome, onBack }: 
             className={`mt-4 w-full rounded-2xl py-4 text-lg font-black text-white ${
               submitted
                 ? 'bg-gray-300'
-                : 'bg-[#58cc02] shadow-[0_4px_0_0_#58a700] hover:bg-[#6fe113]'
+                : 'bg-[#6B8DAB] shadow-[0_4px_0_0_#3A5266] hover:bg-[#89ACC7]'
             }`}
           >
             {submitted ? `已提交 · 答对 ${practices.filter((p) => p.picked === p.answer).length}/${practices.length}` : '提交练习'}
@@ -512,7 +512,7 @@ export default function VariantView({ entry, onGoWrongbook, onGoHome, onBack }: 
                     toast({ title: `已标记错因：${c.name}` })
                   }}
                   className={`rounded-full px-3 py-1.5 text-xs font-black transition-transform active:scale-90 ${
-                    on ? 'bg-violet-500 text-white shadow-sm' : 'bg-gray-100 text-gray-500'
+                    on ? 'bg-lilac-500 text-white shadow-sm' : 'bg-gray-100 text-gray-500'
                   }`}
                 >
                   {c.name}

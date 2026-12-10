@@ -124,7 +124,7 @@ function QrLoginView({ onBack, onDone }: { onBack: () => void; onDone: (p: Cloud
         </DialogDescription>
       </DialogHeader>
       <div className="flex flex-col items-center gap-3 py-1">
-        <div className="relative flex h-52 w-52 items-center justify-center overflow-hidden rounded-2xl border-2 border-amber-200 bg-white">
+        <div className="relative flex h-52 w-52 items-center justify-center overflow-hidden rounded-2xl border-2 border-apricot-200 bg-white">
           {qrUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={qrUrl} alt="微信扫码登录二维码" className="h-full w-full object-contain" />
@@ -137,7 +137,7 @@ function QrLoginView({ onBack, onDone }: { onBack: () => void; onDone: (p: Cloud
               <Button
                 disabled={busy}
                 onClick={handleRefresh}
-                className="rounded-2xl bg-[#58cc02] font-black text-white shadow-[0_4px_0_0_#58a700] hover:bg-[#6fe113]"
+                className="rounded-2xl bg-[#6B8DAB] font-black text-white shadow-[0_4px_0_0_#3A5266] hover:bg-[#89ACC7]"
               >
                 {busy ? '刷新中…' : '刷新二维码'}
               </Button>
@@ -150,14 +150,14 @@ function QrLoginView({ onBack, onDone }: { onBack: () => void; onDone: (p: Cloud
           )}
         </div>
         {phase === 'ready' && (
-          <p className="animate-pulse text-sm font-bold text-emerald-600">等待微信扫码确认…</p>
+          <p className="animate-pulse text-sm font-bold text-sage-600">等待微信扫码确认…</p>
         )}
         <button
           onClick={() => {
             sfx.click()
             onBack()
           }}
-          className="text-sm font-bold text-sky-600 hover:underline"
+          className="text-sm font-bold text-mist-600 hover:underline"
         >
           ← 使用账号密码登录
         </button>
@@ -327,13 +327,13 @@ export default function UserDialog({ open, onOpenChange }: { open: boolean; onOp
             ) : (
               <>
             {/* 双 Tab：登录 / 注册新账号（注册多一步确认密码，防止小朋友手误把自己锁在外面） */}
-            <div className="grid grid-cols-2 gap-1 rounded-2xl bg-amber-50 p-1">
+            <div className="grid grid-cols-2 gap-1 rounded-2xl bg-apricot-50 p-1">
               <button
                 onClick={() => {
                   sfx.click()
                   setTab('signin')
                 }}
-                className={`rounded-xl py-2 text-sm font-black transition-colors ${tab === 'signin' ? 'bg-white text-orange-600 shadow-sm' : 'text-gray-500 hover:text-orange-500'}`}
+                className={`rounded-xl py-2 text-sm font-black transition-colors ${tab === 'signin' ? 'bg-white text-apricot-600 shadow-sm' : 'text-gray-500 hover:text-apricot-500'}`}
               >
                 登录
               </button>
@@ -342,7 +342,7 @@ export default function UserDialog({ open, onOpenChange }: { open: boolean; onOp
                   sfx.click()
                   setTab('register')
                 }}
-                className={`rounded-xl py-2 text-sm font-black transition-colors ${tab === 'register' ? 'bg-white text-orange-600 shadow-sm' : 'text-gray-500 hover:text-orange-500'}`}
+                className={`rounded-xl py-2 text-sm font-black transition-colors ${tab === 'register' ? 'bg-white text-apricot-600 shadow-sm' : 'text-gray-500 hover:text-apricot-500'}`}
               >
                 注册新账号
               </button>
@@ -353,7 +353,7 @@ export default function UserDialog({ open, onOpenChange }: { open: boolean; onOp
                 maxLength={24}
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="h-11 rounded-2xl border-2 border-amber-200 font-bold"
+                className="h-11 rounded-2xl border-2 border-apricot-200 font-bold"
               />
               <Input
                 type="password"
@@ -364,7 +364,7 @@ export default function UserDialog({ open, onOpenChange }: { open: boolean; onOp
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') (tab === 'signin' ? handleLogin : handleRegister)()
                 }}
-                className="h-11 rounded-2xl border-2 border-amber-200 font-bold"
+                className="h-11 rounded-2xl border-2 border-apricot-200 font-bold"
               />
               {tab === 'register' && (
                 <Input
@@ -376,13 +376,13 @@ export default function UserDialog({ open, onOpenChange }: { open: boolean; onOp
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') handleRegister()
                   }}
-                  className="h-11 rounded-2xl border-2 border-amber-200 font-bold"
+                  className="h-11 rounded-2xl border-2 border-apricot-200 font-bold"
                 />
               )}
               <Button
                 disabled={busy}
                 onClick={tab === 'signin' ? handleLogin : handleRegister}
-                className="w-full rounded-2xl bg-[#58cc02] py-3 font-black text-white shadow-[0_4px_0_0_#58a700] hover:bg-[#6fe113]"
+                className="w-full rounded-2xl bg-[#6B8DAB] py-3 font-black text-white shadow-[0_4px_0_0_#3A5266] hover:bg-[#89ACC7]"
               >
                 {busy ? (tab === 'signin' ? '登录中…' : '注册中…') : tab === 'signin' ? '登录' : '注册并登录'}
               </Button>
@@ -402,7 +402,7 @@ export default function UserDialog({ open, onOpenChange }: { open: boolean; onOp
                   sfx.click()
                   setTab('qr')
                 }}
-                className="w-full rounded-2xl border-2 border-emerald-200 bg-emerald-50 py-3 font-black text-emerald-700 hover:bg-emerald-100"
+                className="w-full rounded-2xl border-2 border-sage-200 bg-sage-50 py-3 font-black text-sage-700 hover:bg-sage-100"
               >
                 📱 微信扫码登录
               </Button>
@@ -430,7 +430,7 @@ export default function UserDialog({ open, onOpenChange }: { open: boolean; onOp
                         setEmoji(a)
                       }}
                       className={`h-9 w-9 rounded-xl text-xl transition-transform ${
-                        currentEmoji === a ? 'scale-110 bg-amber-200 ring-2 ring-orange-400' : 'bg-gray-100 hover:bg-amber-100'
+                        currentEmoji === a ? 'scale-110 bg-apricot-200 ring-2 ring-apricot-400' : 'bg-gray-100 hover:bg-apricot-100'
                       }`}
                     >
                       {a}
@@ -445,10 +445,10 @@ export default function UserDialog({ open, onOpenChange }: { open: boolean; onOp
                   maxLength={12}
                   value={nick || profile?.nickname || ''}
                   onChange={(e) => setNick(e.target.value)}
-                  className="h-11 rounded-2xl border-2 border-amber-200 font-bold"
+                  className="h-11 rounded-2xl border-2 border-apricot-200 font-bold"
                 />
               </div>
-              <div className="rounded-2xl bg-amber-50 p-3 text-sm font-bold text-amber-700">
+              <div className="rounded-2xl bg-apricot-50 p-3 text-sm font-bold text-apricot-700">
                 ☁️ 云端同步：{lastPushText() ? `上次同步 ${lastPushText()}` : '还没有同步过'}
                 {profile?.username ? ` · 网页账号 ${profile.username}` : ''}
               </div>
@@ -457,14 +457,14 @@ export default function UserDialog({ open, onOpenChange }: { open: boolean; onOp
                   variant="outline"
                   disabled={busy}
                   onClick={handleSaveProfile}
-                  className="rounded-2xl border-amber-300 font-black text-amber-700 hover:bg-amber-50"
+                  className="rounded-2xl border-apricot-300 font-black text-apricot-700 hover:bg-apricot-50"
                 >
                   保存资料
                 </Button>
                 <Button
                   disabled={busy}
                   onClick={handleSync}
-                  className="rounded-2xl bg-[#58cc02] font-black text-white shadow-[0_4px_0_0_#58a700] hover:bg-[#6fe113]"
+                  className="rounded-2xl bg-[#6B8DAB] font-black text-white shadow-[0_4px_0_0_#3A5266] hover:bg-[#89ACC7]"
                 >
                   立即同步
                 </Button>
@@ -476,11 +476,11 @@ export default function UserDialog({ open, onOpenChange }: { open: boolean; onOp
                     setSwitching(true)
                     setTab('qr') // 切换账号也回到默认扫码视图
                   }}
-                  className="text-sky-600 hover:underline"
+                  className="text-mist-600 hover:underline"
                 >
                   切换账号
                 </button>
-                <button onClick={handleLogout} disabled={busy} className="text-gray-400 hover:text-rose-500">
+                <button onClick={handleLogout} disabled={busy} className="text-gray-400 hover:text-coral-500">
                   退出登录
                 </button>
               </div>
@@ -493,7 +493,7 @@ export default function UserDialog({ open, onOpenChange }: { open: boolean; onOp
             href="/admin"
             target="_blank"
             rel="noreferrer"
-            className="text-xs font-bold text-gray-400 hover:text-sky-600 hover:underline"
+            className="text-xs font-bold text-gray-400 hover:text-mist-600 hover:underline"
           >
             🛡️ 管理后台
           </a>

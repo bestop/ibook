@@ -37,12 +37,12 @@ function AdoptFlow() {
         <motion.p animate={{ rotate: [0, -6, 6, 0] }} transition={{ repeat: Infinity, duration: 2.4 }} className="text-5xl">
           🥚
         </motion.p>
-        <h1 className="mt-2 text-2xl font-black text-[#3c3c3c]">遇见你的冒险伙伴</h1>
+        <h1 className="mt-2 text-2xl font-black text-[#4A443B]">遇见你的冒险伙伴</h1>
         <p className="mt-1 text-sm font-bold text-gray-500">
           完成学习任务就能帮它长大，还能解锁专属冒险剧情！
         </p>
         {coins >= FEED_COST && (
-          <p className="mt-1 text-xs font-bold text-amber-600">🪙 领养后可用金币喂食，让伙伴保持好心情</p>
+          <p className="mt-1 text-xs font-bold text-apricot-600">🪙 领养后可用金币喂食，让伙伴保持好心情</p>
         )}
       </motion.div>
 
@@ -65,7 +65,7 @@ function AdoptFlow() {
                 setName('')
               }}
               className={`rounded-3xl border-2 bg-white p-4 text-center transition-all ${
-                active ? 'border-orange-400 shadow-[0_8px_0_0_rgba(251,146,60,0.4)] ring-4 ring-orange-200' : 'border-gray-200 shadow-[0_5px_0_0_rgba(0,0,0,0.06)]'
+                active ? 'border-apricot-400 shadow-[0_8px_0_0_rgba(217,156,72,0.4)] ring-4 ring-apricot-200' : 'border-gray-200 shadow-[0_5px_0_0_rgba(0,0,0,0.06)]'
               }`}
             >
               <motion.span
@@ -79,12 +79,12 @@ function AdoptFlow() {
               <p className="mt-0.5 whitespace-pre-line text-xs font-bold text-gray-500">{opt.desc}</p>
               <div className="mt-2 flex flex-wrap justify-center gap-1">
                 {opt.traits.map((t) => (
-                  <span key={t} className={`rounded-full px-2 py-0.5 text-[10px] font-black ${active ? 'bg-orange-100 text-orange-600' : 'bg-gray-100 text-gray-400'}`}>
+                  <span key={t} className={`rounded-full px-2 py-0.5 text-[10px] font-black ${active ? 'bg-apricot-100 text-apricot-600' : 'bg-gray-100 text-gray-400'}`}>
                     {t}
                   </span>
                 ))}
               </div>
-              {active && <p className="mt-2 text-xs font-black text-orange-500">✓ 就决定是它啦！</p>}
+              {active && <p className="mt-2 text-xs font-black text-apricot-500">✓ 就决定是它啦！</p>}
             </motion.button>
           )
         })}
@@ -93,7 +93,7 @@ function AdoptFlow() {
       {/* 第二步：起名字 */}
       <AnimatePresence>
         {kind && (
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mt-4 rounded-3xl border-2 border-amber-200 bg-white p-4">
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mt-4 rounded-3xl border-2 border-apricot-200 bg-white p-4">
             <p className="text-sm font-black text-gray-700">给它取个名字吧（最多 8 个字）</p>
             <div className="mt-2 flex items-center gap-2">
               <PetAvatar kind={kind} stage={1} size={40} />
@@ -102,7 +102,7 @@ function AdoptFlow() {
                 onChange={(e) => setName(e.target.value.slice(0, 8))}
                 placeholder={kind === 'dog' ? '比如：旺旺' : '比如：喵喵'}
                 maxLength={8}
-                className="w-full flex-1 rounded-2xl border-2 border-gray-200 px-4 py-2.5 font-black text-gray-700 outline-none transition-colors focus:border-orange-400"
+                className="w-full flex-1 rounded-2xl border-2 border-gray-200 px-4 py-2.5 font-black text-gray-700 outline-none transition-colors focus:border-apricot-400"
               />
             </div>
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -113,7 +113,7 @@ function AdoptFlow() {
                     sfx.click()
                     setName(n)
                   }}
-                  className={`rounded-full px-3 py-1 text-xs font-black transition-colors ${name === n ? 'bg-orange-500 text-white' : 'bg-amber-50 text-amber-600 hover:bg-amber-100'}`}
+                  className={`rounded-full px-3 py-1 text-xs font-black transition-colors ${name === n ? 'bg-apricot-500 text-white' : 'bg-apricot-50 text-apricot-600 hover:bg-apricot-100'}`}
                 >
                   {n}
                 </button>
@@ -125,7 +125,7 @@ function AdoptFlow() {
                 sfx.coin()
                 adoptPet(kind, name)
               }}
-              className="mt-3 w-full rounded-2xl bg-[#58cc02] py-4 text-base font-black text-white shadow-[0_4px_0_0_#58a700] hover:bg-[#6fe113]"
+              className="mt-3 w-full rounded-2xl bg-[#6B8DAB] py-4 text-base font-black text-white shadow-[0_4px_0_0_#3A5266] hover:bg-[#89ACC7]"
             >
               🎉 领养{name.trim() || (kind === 'dog' ? '旺旺' : '喵喵')}，开始冒险！
             </Button>
@@ -169,12 +169,12 @@ function StoryReader({ chapter, petKind, petName, onClose }: { chapter: StoryCha
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: 40, opacity: 0 }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-xl overflow-hidden rounded-3xl border-4 border-amber-300 bg-gradient-to-b from-amber-50 to-orange-50 shadow-2xl"
+        className="w-full max-w-xl overflow-hidden rounded-3xl border-4 border-apricot-300 bg-gradient-to-b from-apricot-50 to-apricot-50 shadow-2xl"
       >
         {/* 章节头 */}
-        <div className="flex items-center justify-between border-b-2 border-amber-200 bg-white/70 px-4 py-3">
+        <div className="flex items-center justify-between border-b-2 border-apricot-200 bg-white/70 px-4 py-3">
           <div>
-            <p className="text-[10px] font-black tracking-widest text-amber-500">
+            <p className="text-[10px] font-black tracking-widest text-apricot-500">
               《{STORY_BOOK_TITLE[petKind]}》第 {chapter.index} 章
             </p>
             <p className="text-lg font-black text-gray-800">{chapter.title}</p>
@@ -196,7 +196,7 @@ function StoryReader({ chapter, petKind, petName, onClose }: { chapter: StoryCha
               {l.who !== '旁白' && <span className="shrink-0 text-3xl">{l.emoji}</span>}
               <div className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 ${l.who === '旁白' ? 'bg-white/60 text-center' : 'bg-white shadow-sm'}`}>
                 {l.who !== '旁白' && (
-                  <p className="text-[11px] font-black text-orange-500">
+                  <p className="text-[11px] font-black text-apricot-500">
                     {l.who}
                     {l.who === petName && '（你的伙伴）'}
                   </p>
@@ -209,15 +209,15 @@ function StoryReader({ chapter, petKind, petName, onClose }: { chapter: StoryCha
         </div>
 
         {/* 底部推进 */}
-        <div className="border-t-2 border-amber-200 bg-white/70 px-4 py-3">
+        <div className="border-t-2 border-apricot-200 bg-white/70 px-4 py-3">
           <div className="mb-2 flex items-center justify-center gap-1">
             {chapter.lines.map((_, i) => (
-              <span key={i} className={`h-1.5 rounded-full transition-all ${i <= idx ? 'w-5 bg-orange-400' : 'w-1.5 bg-gray-200'}`} />
+              <span key={i} className={`h-1.5 rounded-full transition-all ${i <= idx ? 'w-5 bg-apricot-400' : 'w-1.5 bg-gray-200'}`} />
             ))}
           </div>
           <Button
             onClick={next}
-            className="w-full rounded-2xl bg-[#58cc02] py-3 font-black text-white shadow-[0_4px_0_0_#58a700] hover:bg-[#6fe113]"
+            className="w-full rounded-2xl bg-[#6B8DAB] py-3 font-black text-white shadow-[0_4px_0_0_#3A5266] hover:bg-[#89ACC7]"
           >
             {isLast ? '📖 合上书本，收下这段冒险！' : '下一句 ▶'}
           </Button>
@@ -296,7 +296,7 @@ export default function PetView() {
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-3xl border-2 border-sky-200 bg-gradient-to-b from-sky-100 via-sky-50 to-emerald-50 p-5 text-center dl-shadow-lift"
+        className="relative overflow-hidden rounded-3xl border-2 border-mist-200 bg-gradient-to-b from-mist-100 via-mist-50 to-sage-50 p-5 text-center dl-shadow-lift"
       >
         {/* 装饰云朵 */}
         <span className="pointer-events-none absolute left-4 top-3 text-2xl opacity-70">☁️</span>
@@ -347,21 +347,21 @@ export default function PetView() {
 
         <p className="mt-1 text-lg font-black text-gray-800">
           {pet.name}
-          <span className="ml-2 text-xs font-black text-sky-500">{stage.name} · {stage.title}</span>
+          <span className="ml-2 text-xs font-black text-mist-500">{stage.name} · {stage.title}</span>
         </p>
         <p className="text-xs font-bold text-gray-400">{stage.desc}</p>
 
         {/* 等级与经验条 */}
         <div className="mx-auto mt-3 max-w-sm">
-          <div className="flex items-center justify-between text-xs font-black text-sky-600">
+          <div className="flex items-center justify-between text-xs font-black text-mist-600">
             <span>Lv.{prog.level}{prog.level >= PET_MAX_LEVEL ? ' · 满级传说！' : ''}</span>
             <span className="text-gray-400">{prog.level >= PET_MAX_LEVEL ? '冒险之心仍在燃烧' : `距离 Lv.${prog.level + 1} 还差 ${prog.need - prog.cur} 经验`}</span>
           </div>
-          <div className="mt-1 h-3 overflow-hidden rounded-full bg-sky-100 ring-1 ring-sky-200">
+          <div className="mt-1 h-3 overflow-hidden rounded-full bg-mist-100 ring-1 ring-mist-200">
             <motion.div
               animate={{ width: `${Math.round(prog.pct * 100)}%` }}
               transition={{ type: 'spring', stiffness: 120, damping: 20 }}
-              className="h-full rounded-full bg-gradient-to-r from-sky-400 to-emerald-400"
+              className="h-full rounded-full bg-gradient-to-r from-mist-400 to-sage-400"
             />
           </div>
         </div>
@@ -369,28 +369,28 @@ export default function PetView() {
 
       {/* 喂养区 */}
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }} className="mt-3 grid grid-cols-2 gap-3">
-        <div className="rounded-3xl border-2 border-rose-200 bg-white p-4">
-          <p className="text-xs font-black text-rose-500">🍖 心情值</p>
+        <div className="rounded-3xl border-2 border-coral-200 bg-white p-4">
+          <p className="text-xs font-black text-coral-500">🍖 心情值</p>
           <p className="mt-1 text-2xl font-black tabular-nums text-gray-800">{pet.mood}<span className="text-sm text-gray-400">/{MOOD_MAX}</span></p>
-          <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-rose-100">
+          <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-coral-100">
             <motion.div
               animate={{ width: `${pet.mood}%` }}
               transition={{ type: 'spring', stiffness: 120, damping: 20 }}
-              className="h-full rounded-full bg-gradient-to-r from-rose-400 to-orange-400"
+              className="h-full rounded-full bg-gradient-to-r from-coral-400 to-apricot-400"
             />
           </div>
           <p className="mt-1.5 text-[11px] font-bold leading-snug text-gray-400">每天会慢慢下降（不会饿坏），喂食可恢复</p>
         </div>
-        <div className="flex flex-col justify-between rounded-3xl border-2 border-amber-200 bg-white p-4">
+        <div className="flex flex-col justify-between rounded-3xl border-2 border-apricot-200 bg-white p-4">
           <div>
-            <p className="text-xs font-black text-amber-600">🪙 喂食（{FEED_COST} 金币/次）</p>
+            <p className="text-xs font-black text-apricot-600">🪙 喂食（{FEED_COST} 金币/次）</p>
             <p className="mt-1 text-sm font-black text-gray-700">今日还可喂 {feedLeft} 次</p>
             <p className="text-[11px] font-bold text-gray-400">喂一次心情 +30</p>
           </div>
           <Button
             onClick={handleFeed}
             disabled={feedLeft <= 0 || coins < FEED_COST}
-            className="mt-2 w-full rounded-2xl bg-amber-500 py-2.5 text-sm font-black text-white shadow-[0_4px_0_0_rgba(217,119,6,0.5)] hover:bg-amber-600 disabled:opacity-40"
+            className="mt-2 w-full rounded-2xl bg-apricot-500 py-2.5 text-sm font-black text-white shadow-[0_4px_0_0_rgba(188,128,58,0.5)] hover:bg-apricot-600 disabled:opacity-40"
           >
             {feedLeft <= 0 ? '今日已喂饱' : '投喂小零食'}
           </Button>
@@ -398,7 +398,7 @@ export default function PetView() {
       </motion.div>
 
       {/* 经验来源提示 */}
-      <div className="mt-3 rounded-2xl bg-sky-50 px-4 py-2.5 text-[11px] font-bold leading-relaxed text-sky-700">
+      <div className="mt-3 rounded-2xl bg-mist-50 px-4 py-2.5 text-[11px] font-bold leading-relaxed text-mist-700">
         <p className="font-black">💡 {pet.name}的经验来自你的学习：通关 +20/30/40（按星级）· 每日挑战 +25 · 复习完成 +15 · 消灭错题 +3/题 · 签到 +10 · 玩满 20 分钟 +20</p>
       </div>
 
@@ -408,7 +408,7 @@ export default function PetView() {
           <h2 className="text-base font-black text-gray-800">
             📚 专属剧情《{STORY_BOOK_TITLE[pet.kind]}》
           </h2>
-          <span className="rounded-full bg-violet-100 px-2.5 py-0.5 text-xs font-black text-violet-600">
+          <span className="rounded-full bg-lilac-100 px-2.5 py-0.5 text-xs font-black text-lilac-600">
             已读 {readCount}/{PET_STORIES[pet.kind].length}
           </span>
         </div>
@@ -429,7 +429,7 @@ export default function PetView() {
                   setReading(ch)
                 }}
                 className={`flex w-full items-center gap-3 rounded-2xl border-2 p-3 text-left transition-colors ${
-                  ch.locked ? 'border-gray-100 bg-gray-50' : read ? 'border-emerald-200 bg-emerald-50/60 hover:bg-emerald-50' : 'border-violet-200 bg-white hover:bg-violet-50'
+                  ch.locked ? 'border-gray-100 bg-gray-50' : read ? 'border-sage-200 bg-sage-50/60 hover:bg-sage-50' : 'border-lilac-200 bg-white hover:bg-lilac-50'
                 }`}
               >
                 <span className={`shrink-0 text-3xl leading-none ${ch.locked ? 'opacity-30 grayscale' : ''}`}>
@@ -439,11 +439,11 @@ export default function PetView() {
                   <p className={`truncate text-sm font-black ${ch.locked ? 'text-gray-400' : 'text-gray-800'}`}>
                     第 {ch.index} 章 · {ch.locked ? '？？？？？' : ch.title}
                   </p>
-                  <p className={`text-[11px] font-bold ${ch.locked ? 'text-gray-400' : read ? 'text-emerald-500' : 'text-violet-500'}`}>
+                  <p className={`text-[11px] font-bold ${ch.locked ? 'text-gray-400' : read ? 'text-sage-500' : 'text-lilac-500'}`}>
                     {ch.locked ? `宠物 Lv.${unlockLv} 解锁` : read ? '已读完这段冒险' : '新章节！点开阅读'}
                   </p>
                 </div>
-                {!ch.locked && !read && <span className="shrink-0 rounded-full bg-violet-500 px-2 py-0.5 text-[10px] font-black text-white">NEW</span>}
+                {!ch.locked && !read && <span className="shrink-0 rounded-full bg-lilac-500 px-2 py-0.5 text-[10px] font-black text-white">NEW</span>}
               </motion.button>
             )
           })}

@@ -246,7 +246,7 @@ export default function QuizView({ title, emoji, mode, items, onExit, onFinish }
         <div className="flex items-center gap-1">
           {mode === 'review' ? (
             // 复习模式不扣命：红心位改展示「答对即掌握」徽标（与小程序同构）
-            <span className="gloss-pill rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-700">📚 答对即掌握</span>
+            <span className="gloss-pill rounded-full bg-sage-100 px-2.5 py-0.5 text-xs font-bold text-sage-700">📚 答对即掌握</span>
           ) : (
             Array.from({ length: LIVES }).map((_, i) => (
               <motion.span
@@ -263,13 +263,13 @@ export default function QuizView({ title, emoji, mode, items, onExit, onFinish }
 
       {/* 进度 + 时间 */}
       <div className="flex items-center gap-3">
-        <span className="shrink-0 text-sm font-black text-orange-600">
+        <span className="shrink-0 text-sm font-black text-apricot-600">
           {idx + 1}/{total}
         </span>
         <Progress value={((idx + (answered ? 1 : 0)) / total) * 100} className="h-3 flex-1" />
         <span
           className={`shrink-0 rounded-full px-2.5 py-1 text-sm font-black tabular-nums ${
-            timeRatio > 0.5 ? 'bg-emerald-100 text-emerald-700' : timeRatio > 0.25 ? 'bg-amber-100 text-amber-700' : 'bg-rose-100 text-rose-700 animate-pulse'
+            timeRatio > 0.5 ? 'bg-sage-100 text-sage-700' : timeRatio > 0.25 ? 'bg-apricot-100 text-apricot-700' : 'bg-coral-100 text-coral-700 animate-pulse'
           }`}
         >
           ⏰ {timeLeft}s
@@ -283,10 +283,10 @@ export default function QuizView({ title, emoji, mode, items, onExit, onFinish }
         <motion.div
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-2xl border-2 border-sky-200 bg-sky-50 px-4 py-2.5"
+          className="rounded-2xl border-2 border-mist-200 bg-mist-50 px-4 py-2.5"
         >
           <div className="flex items-center justify-between gap-2">
-            <p className="flex min-w-0 items-center gap-2 text-xs font-black text-sky-700">
+            <p className="flex min-w-0 items-center gap-2 text-xs font-black text-mist-700">
               <span className="text-base leading-none">📚</span>
               <span className="truncate">本关考点：{levelTags.join(' · ')}</span>
             </p>
@@ -295,12 +295,12 @@ export default function QuizView({ title, emoji, mode, items, onExit, onFinish }
                 sfx.click()
                 setTipOpen(false)
               }}
-              className="shrink-0 rounded-full bg-sky-100 px-2.5 py-0.5 text-[11px] font-black text-sky-500 transition-transform active:scale-90"
+              className="shrink-0 rounded-full bg-mist-100 px-2.5 py-0.5 text-[11px] font-black text-mist-500 transition-transform active:scale-90"
             >
               知道了
             </button>
           </div>
-          <p className="mt-0.5 text-[11px] font-bold text-sky-400">先看一眼考点，答题时想想每道题属于哪一类！</p>
+          <p className="mt-0.5 text-[11px] font-bold text-mist-400">先看一眼考点，答题时想想每道题属于哪一类！</p>
         </motion.div>
       )}
 
@@ -311,7 +311,7 @@ export default function QuizView({ title, emoji, mode, items, onExit, onFinish }
             initial={{ scale: 0, y: -20 }}
             animate={{ scale: 1, y: 0 }}
             exit={{ scale: 0, opacity: 0 }}
-            className="mx-auto rounded-full bg-gradient-to-r from-[#ff9600] to-[#f43f5e] px-4 py-1 text-sm font-black text-white shadow-lg"
+            className="mx-auto rounded-full bg-gradient-to-r from-[#D99C48] to-[#D27B8B] px-4 py-1 text-sm font-black text-white shadow-lg"
           >
             🔥 连击 ×{combo} · 每题额外 +5 金币！
           </motion.div>
@@ -337,8 +337,8 @@ export default function QuizView({ title, emoji, mode, items, onExit, onFinish }
             <div
               className="rounded-3xl px-7 py-4 text-3xl font-extrabold text-white sm:text-4xl"
               style={{
-                background: 'linear-gradient(135deg, #FFC800 0%, #FF9600 50%, #FF4B4B 100%)',
-                boxShadow: '0 8px 0 0 rgba(180,90,0,0.4), 0 20px 40px rgba(255,150,0,0.4)',
+                background: 'linear-gradient(135deg, #E7B365 0%, #D99C48 50%, #D07566 100%)',
+                boxShadow: '0 8px 0 0 rgba(125,85,39,0.4), 0 20px 40px rgba(188,128,58,0.4)',
                 textShadow: '0 2px 0 rgba(0,0,0,0.2)',
               }}
             >
@@ -357,11 +357,11 @@ export default function QuizView({ title, emoji, mode, items, onExit, onFinish }
         className="dl-card p-4 sm:p-6"
       >
         <div className="mb-3 flex items-center gap-2">
-          <span className="rounded-lg bg-orange-100 px-2 py-0.5 text-xs font-bold text-orange-700">
+          <span className="rounded-lg bg-apricot-100 px-2 py-0.5 text-xs font-bold text-apricot-700">
             {current.question.tag}
           </span>
           {current.question.type === 'judge' && (
-            <span className="rounded-lg bg-teal-100 px-2 py-0.5 text-xs font-bold text-teal-700">判断题</span>
+            <span className="rounded-lg bg-sage-100 px-2 py-0.5 text-xs font-bold text-sage-700">判断题</span>
           )}
           {canSpeak && (
             <button
@@ -383,10 +383,10 @@ export default function QuizView({ title, emoji, mode, items, onExit, onFinish }
           {current.options.map((opt, i) => {
             const base =
               'relative flex min-h-[52px] items-center gap-2 rounded-2xl border-2 px-3.5 py-2.5 text-left font-bold transition-all active:scale-[0.98]'
-            let cls = 'border-[#e5e5e5] bg-white hover:border-[#89e219] hover:bg-[#dbf8c5]/40 text-gray-700'
+            let cls = 'border-[#EDE4D3] bg-white hover:border-[#89ACC7] hover:bg-[#E3EDF4]/40 text-gray-700'
             if (answered) {
-              if (i === current.answer) cls = 'border-[#58cc02] bg-[#dbf8c5] text-[#3f8f00]'
-              else if (i === selected) cls = 'border-[#ff4b4b] bg-[#ffdfe0] text-[#d63131]'
+              if (i === current.answer) cls = 'border-[#9DC2AC] bg-[#EFF6F1] text-[#426A51]'
+              else if (i === selected) cls = 'border-[#D07566] bg-[#FAE0DB] text-[#B75E50]'
               else cls = 'border-gray-200 bg-gray-50 text-gray-400 opacity-60'
             }
             return (
@@ -397,7 +397,7 @@ export default function QuizView({ title, emoji, mode, items, onExit, onFinish }
                 className={`${base} ${cls}`}
               >
                 {current.question.type !== 'judge' && (
-                  <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-black ${answered && i === current.answer ? 'bg-[#58cc02] text-white' : answered && i === selected ? 'bg-[#ff4b4b] text-white' : 'bg-[#e5f5ff] text-[#1899d6]'}`}>
+                  <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-black ${answered && i === current.answer ? 'bg-[#649878] text-white' : answered && i === selected ? 'bg-[#D07566] text-white' : 'bg-[#E3EDF4] text-[#567794]'}`}>
                     {LETTERS[i]}
                   </span>
                 )}
@@ -417,11 +417,11 @@ export default function QuizView({ title, emoji, mode, items, onExit, onFinish }
             >
               <div
                 className={`mt-4 rounded-2xl border p-3.5 ${
-                  isCorrect ? 'border-emerald-200 bg-emerald-50' : 'border-rose-200 bg-rose-50'
+                  isCorrect ? 'border-sage-200 bg-sage-50' : 'border-coral-200 bg-coral-50'
                 }`}
               >
                 <div className={`mb-1 flex items-start justify-between gap-2`}>
-                  <p className={`font-black ${isCorrect ? 'text-emerald-600' : 'text-rose-600'}`}>
+                  <p className={`font-black ${isCorrect ? 'text-sage-600' : 'text-coral-600'}`}>
                     {feedbackTitle || (isCorrect ? (combo >= 3 ? '🔥 太棒了，连击中！' : '✅ 答对啦！') : selected === null ? '⏰ 时间到！' : '💪 答错了，看解析记住它')}
                   </p>
                   {canSpeak && (
@@ -437,7 +437,7 @@ export default function QuizView({ title, emoji, mode, items, onExit, onFinish }
                 <p className="text-sm leading-relaxed text-gray-600">{current.question.explain}</p>
                 {/* 宠物应援条：解析卡内轻量气泡（借鉴聪聪学堂 Mascot reaction，与小程序同构） */}
                 {petCheerText && (
-                  <div className="mt-2 rounded-xl bg-violet-50 px-3 py-2 text-sm font-bold text-violet-600">
+                  <div className="mt-2 rounded-xl bg-lilac-50 px-3 py-2 text-sm font-bold text-lilac-600">
                     {cheers.petFace(pet?.kind)} {petCheerText}
                   </div>
                 )}
@@ -454,7 +454,7 @@ export default function QuizView({ title, emoji, mode, items, onExit, onFinish }
             initial={{ opacity: 0, y: 10, scale: 0.8 }}
             animate={{ opacity: 1, y: -30, scale: 1 }}
             exit={{ opacity: 0 }}
-            className="pointer-events-none fixed left-1/2 top-1/3 z-50 -translate-x-1/2 rounded-full bg-amber-400 px-4 py-2 font-black text-white shadow-lg"
+            className="pointer-events-none fixed left-1/2 top-1/3 z-50 -translate-x-1/2 rounded-full bg-apricot-400 px-4 py-2 font-black text-white shadow-lg"
           >
             🪙 {gainFloat}
           </motion.div>
@@ -464,14 +464,14 @@ export default function QuizView({ title, emoji, mode, items, onExit, onFinish }
       </div>
 
       {/* 底部：金币 + 下一题（答题时无底部导航，直接贴底并适配安全区） */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-[#e5e5e5] bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-[#EDE4D3] bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur">
         <div className="mx-auto flex max-w-2xl items-center justify-between gap-3 px-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="dl-sticker gloss-pill rounded-full px-3 py-1.5 text-sm font-black text-[#3c3c3c]">
+            <span className="dl-sticker gloss-pill rounded-full px-3 py-1.5 text-sm font-black text-[#4A443B]">
               🪙 本局 {coins}
             </span>
             {maxCombo >= 2 && (
-              <span className="dl-sticker gloss-pill rounded-full px-3 py-1.5 text-sm font-black text-[#3c3c3c]">
+              <span className="dl-sticker gloss-pill rounded-full px-3 py-1.5 text-sm font-black text-[#4A443B]">
                 🔥 ×{maxCombo}
               </span>
             )}
@@ -479,10 +479,10 @@ export default function QuizView({ title, emoji, mode, items, onExit, onFinish }
           {answered && (
             <Button
               onClick={next}
-              className={`min-w-[110px] rounded-2xl px-6 py-3 text-base font-black text-white shadow-[0_4px_0_0_#d63131] ${
+              className={`min-w-[110px] rounded-2xl px-6 py-3 text-base font-black text-white shadow-[0_4px_0_0_#B75E50] ${
                 lives <= 0 && mode !== 'review'
-                  ? 'bg-[#ff4b4b] hover:bg-[#ff6060]'
-                  : 'bg-[#58cc02] shadow-[0_4px_0_0_#58a700] hover:bg-[#6fe113]'
+                  ? 'bg-[#D07566] hover:bg-[#DE8E80]'
+                  : 'bg-[#6B8DAB] shadow-[0_4px_0_0_#3A5266] hover:bg-[#89ACC7]'
               }`}
             >
               {lives <= 0 && mode !== 'review' ? '查看结果 →' : isLast ? '完成 →' : '下一题 →'}

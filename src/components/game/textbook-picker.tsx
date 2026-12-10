@@ -117,7 +117,7 @@ export default function TextbookPicker() {
           sfx.click()
           setOpen(true)
         }}
-        className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border-2 border-violet-200 bg-white px-2 py-1 text-xs font-black text-violet-600 shadow-[0_3px_0_0_rgba(139,92,246,0.25)] transition-transform active:translate-y-[2px] active:shadow-none sm:px-3 sm:text-sm"
+        className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border-2 border-lilac-200 bg-white px-2 py-1 text-xs font-black text-lilac-600 shadow-[0_3px_0_0_rgba(139,92,246,0.25)] transition-transform active:translate-y-[2px] active:shadow-none sm:px-3 sm:text-sm"
         aria-label="选择年级、册别和出版社"
         title="点击切换年级 / 上下册 / 出版社"
       >
@@ -125,7 +125,7 @@ export default function TextbookPicker() {
         <span>
           {gradeText}·{TERM_LABELS[textbook.term]}
         </span>
-        <span className="hidden text-[10px] text-violet-400 sm:inline">▼</span>
+        <span className="hidden text-[10px] text-lilac-400 sm:inline">▼</span>
       </motion.button>
 
       <Dialog open={open} onOpenChange={setOpen}>
@@ -160,7 +160,7 @@ export default function TextbookPicker() {
                       onClick={() => pick({ gradeNum: g.num })}
                       className={`rounded-2xl border-2 px-4 py-2 text-sm font-black transition-transform active:translate-y-[2px] ${
                         active
-                          ? 'border-violet-400 bg-violet-500 text-white shadow-[0_3px_0_0_rgba(124,58,237,0.45)]'
+                          ? 'border-lilac-400 bg-lilac-500 text-white shadow-[0_3px_0_0_rgba(129,103,153,0.45)]'
                           : 'border-gray-200 bg-white text-gray-600 shadow-sm'
                       }`}
                     >
@@ -175,7 +175,7 @@ export default function TextbookPicker() {
             <div>
               <p className="mb-2 text-sm font-black text-gray-700">🗓️ 上下册</p>
               {textbook.term === 'b' && (
-                <p className="mb-2 text-[11px] font-bold text-violet-400">下册已开放统编语文一至六年级（六年级含六三制/五四学制）、人教版数学与 PEP 英语（六三制）、沪教版数学、英语（五四学制）以及北师大版与苏教版数学一至六年级（低年级为新教材/过渡期目录）～</p>
+                <p className="mb-2 text-[11px] font-bold text-lilac-400">下册已开放统编语文一至六年级（六年级含六三制/五四学制）、人教版数学与 PEP 英语（六三制）、沪教版数学、英语（五四学制）以及北师大版与苏教版数学一至六年级（低年级为新教材/过渡期目录）～</p>
               )}
               <div className="flex flex-wrap gap-2">
                 {(['a', 'b'] as const).map((term) => {
@@ -186,7 +186,7 @@ export default function TextbookPicker() {
                       onClick={() => pick({ term })}
                       className={`rounded-2xl border-2 px-4 py-2 text-sm font-black transition-transform active:translate-y-[2px] ${
                         active
-                          ? 'border-violet-400 bg-violet-500 text-white shadow-[0_3px_0_0_rgba(124,58,237,0.45)]'
+                          ? 'border-lilac-400 bg-lilac-500 text-white shadow-[0_3px_0_0_rgba(129,103,153,0.45)]'
                           : 'border-gray-200 bg-white text-gray-600 shadow-sm'
                       }`}
                     >
@@ -201,10 +201,10 @@ export default function TextbookPicker() {
             <div>
               <p className="mb-2 text-sm font-black text-gray-700">🏢 {textbook.term === 'b' ? '版本' : textbook.gradeNum === 6 ? '学制版本' : '出版社'}</p>
               {textbook.term === 'a' && textbook.gradeNum === 6 && (
-                <p className="mb-2 text-[11px] font-bold text-violet-400">六年级上册：六三制为人教社（统编语文 + 人教数学 + PEP英语），五四学制为沪教社（沪教数学 + 英语，预备年级），另有北师大版数学与苏教版数学；选好版本再开岛哦～</p>
+                <p className="mb-2 text-[11px] font-bold text-lilac-400">六年级上册：六三制为人教社（统编语文 + 人教数学 + PEP英语），五四学制为沪教社（沪教数学 + 英语，预备年级），另有北师大版数学与苏教版数学；选好版本再开岛哦～</p>
               )}
               {textbook.term === 'a' && textbook.gradeNum < 6 && (
-                <p className="mb-2 text-[11px] font-bold text-violet-400">一至五年级数学有「沪教版」「人教版」「北师大版」「苏教版」四个版本（北师大版一～三年级选用 2024/2025 秋新教材目录，四～六年级为现行版目录；苏教版一～六年级上册为现行版目录，一二三年级新教材过渡期知识体系一致）；人教版数学选用 2024～2026 秋季新版教材，英语分沪教版与 PEP 新版；语文为统编教材，选好版本再开岛哦～</p>
+                <p className="mb-2 text-[11px] font-bold text-lilac-400">一至五年级数学有「沪教版」「人教版」「北师大版」「苏教版」四个版本（北师大版一～三年级选用 2024/2025 秋新教材目录，四～六年级为现行版目录；苏教版一～六年级上册为现行版目录，一二三年级新教材过渡期知识体系一致）；人教版数学选用 2024～2026 秋季新版教材，英语分沪教版与 PEP 新版；语文为统编教材，选好版本再开岛哦～</p>
               )}
               <div className="flex flex-col gap-2">
                 {availablePublisherOptions(textbook.gradeNum, textbook.term).map((p) => {
@@ -215,7 +215,7 @@ export default function TextbookPicker() {
                       onClick={() => pick({ publisher: p.key })}
                       className={`flex items-center justify-between rounded-2xl border-2 px-4 py-2.5 text-sm font-black transition-transform active:translate-y-[2px] ${
                         active
-                          ? 'border-violet-400 bg-violet-500 text-white shadow-[0_3px_0_0_rgba(124,58,237,0.45)]'
+                          ? 'border-lilac-400 bg-lilac-500 text-white shadow-[0_3px_0_0_rgba(129,103,153,0.45)]'
                           : 'border-gray-200 bg-white text-gray-600 shadow-sm'
                       }`}
                     >
@@ -228,14 +228,14 @@ export default function TextbookPicker() {
             </div>
 
             {/* 当前组合预览 */}
-            <div className="rounded-2xl bg-amber-50 p-3">
-              <p className="text-xs font-black text-amber-700">
+            <div className="rounded-2xl bg-apricot-50 p-3">
+              <p className="text-xs font-black text-apricot-700">
                 🗺️ {GRADE_LABELS[textbook.gradeNum] ?? textbook.gradeNum + '年级'}
                 {TERM_LABELS[textbook.term]}
                 （{textbook.publisher === 'all' ? availablePublisherOptions(textbook.gradeNum, textbook.term)[0].label : availablePublisherOptions(textbook.gradeNum, textbook.term).find((p) => p.key === textbook.publisher)?.label ?? '全部版本'}）
                 已开岛 {visibleSubjects.length} 个科目岛 · 共 {visibleSubjects.reduce((n, s) => n + s.units.length, 0)} 关
               </p>
-              <p className="mt-1 text-[11px] font-bold text-amber-500">
+              <p className="mt-1 text-[11px] font-bold text-apricot-500">
                 {visibleSubjects.map((s) => `${s.emoji}${s.name}`).join(' · ') || '🚧 暂无教材，换个组合试试～'}
               </p>
             </div>

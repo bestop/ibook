@@ -239,12 +239,12 @@ export default function Home() {
 
   if (!hydrated) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-[#f3f1e8] to-[#eee9db]">
+      <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-[#F7F1E3] to-[#F3EAD7]">
         <div className="flex flex-col items-center gap-3">
           <motion.span animate={{ scale: [1, 1.2, 1] }} transition={{ repeat: Infinity, duration: 1.2 }} className="inline-flex">
             <IconChip tone="sky" size="xl" round>🏝️</IconChip>
           </motion.span>
-          <p className="font-black text-emerald-700">童学冒险岛加载中…</p>
+          <p className="font-black text-sage-700">童学冒险岛加载中…</p>
         </div>
       </div>
     )
@@ -278,11 +278,11 @@ export default function Home() {
       <div className={`flex min-h-screen w-full flex-1 flex-col ${view.name !== 'quiz' ? 'lg:pl-60' : ''}`}>
       {/* 顶部资源栏 */}
       {view.name !== 'quiz' && (
-        <header className="sticky top-0 z-40 border-b-2 border-[#e5e5e5] bg-white/85 backdrop-blur">
+        <header className="sticky top-0 z-40 border-b-2 border-[#EDE4D3] bg-white/85 backdrop-blur">
           <div className={`mx-auto flex w-full items-center justify-between gap-1 px-3 py-2.5 sm:px-5 ${view.name === 'home' ? 'max-w-5xl lg:px-6' : 'max-w-2xl'}`}>
             <div className="flex items-center gap-1.5">
               <IconChip tone="sky" size="sm" round>🏝️</IconChip>
-              <h1 className="hidden text-lg font-black tracking-tight text-[#3c3c3c] sm:block">童学冒险岛</h1>
+              <h1 className="hidden text-lg font-black tracking-tight text-[#4A443B] sm:block">童学冒险岛</h1>
               {/* 首页已内嵌参考图筛选药丸（年级/册别/版本），顶栏不再重复展示 */}
               {view.name !== 'home' && <TextbookPicker />}
             </div>
@@ -290,13 +290,13 @@ export default function Home() {
               {/* 首页金币/星星/连签已收进「今日 20 分钟」胶囊卡，顶栏不再重复展示 */}
               {view.name !== 'home' && (
                 <>
-                  <span className="dl-sticker gloss-pill shrink-0 whitespace-nowrap rounded-full px-1.5 py-1 text-xs font-black text-[#3c3c3c] sm:px-2" title="金币（各岛通用，可在礼物屋兑换亲子奖励）">
+                  <span className="dl-sticker gloss-pill shrink-0 whitespace-nowrap rounded-full px-1.5 py-1 text-xs font-black text-[#4A443B] sm:px-2" title="金币（各岛通用，可在礼物屋兑换亲子奖励）">
                     🪙 {coins}
                   </span>
-                  <span className="dl-sticker gloss-pill shrink-0 whitespace-nowrap rounded-full px-1.5 py-1 text-xs font-black text-[#3c3c3c] sm:px-2" title="星星总数（所有科目）">
+                  <span className="dl-sticker gloss-pill shrink-0 whitespace-nowrap rounded-full px-1.5 py-1 text-xs font-black text-[#4A443B] sm:px-2" title="星星总数（所有科目）">
                     ⭐ {stars}
                   </span>
-                  <span className="dl-sticker gloss-pill shrink-0 whitespace-nowrap rounded-full px-1.5 py-1 text-xs font-black text-[#3c3c3c] sm:px-2" title="连续签到">
+                  <span className="dl-sticker gloss-pill shrink-0 whitespace-nowrap rounded-full px-1.5 py-1 text-xs font-black text-[#4A443B] sm:px-2" title="连续签到">
                     🔥 {streak}天
                   </span>
                 </>
@@ -316,7 +316,7 @@ export default function Home() {
                 }}
                 aria-label="账号与云端同步"
                 title="账号与云端同步"
-                className="dl-sticker shrink-0 max-w-[6rem] truncate rounded-full px-1.5 py-1 text-xs font-black text-[#3c3c3c] transition-transform active:scale-90 sm:px-2"
+                className="dl-sticker shrink-0 max-w-[6rem] truncate rounded-full px-1.5 py-1 text-xs font-black text-[#4A443B] transition-transform active:scale-90 sm:px-2"
               >
                 {cloudUser ? `${cloudUser.avatarEmoji || '🧒'} ${cloudUser.nickname || '我的账号'}` : '🧒 登录'}
               </button>
@@ -339,20 +339,20 @@ export default function Home() {
                     </DialogDescription>
                   </DialogHeader>
                   <div className="space-y-3 text-sm leading-relaxed text-gray-600">
-                    <div className="rounded-2xl bg-amber-50 p-3">
-                      <p className="flex items-center gap-2 font-black text-amber-700"><IconChip tone="sky" size="sm">⏰</IconChip>每天 20 分钟</p>
+                    <div className="rounded-2xl bg-apricot-50 p-3">
+                      <p className="flex items-center gap-2 font-black text-apricot-700"><IconChip tone="sky" size="sm">⏰</IconChip>每天 20 分钟</p>
                       <p>1 关 ≈ 10 题 ≈ 5-8 分钟。推荐「闯 2 关 + 复习错题 + 每日挑战」，98 个科目岛可搭配着玩，时长自动累计。</p>
                     </div>
-                    <div className="rounded-2xl bg-emerald-50 p-3">
-                      <p className="flex items-center gap-2 font-black text-emerald-700"><IconChip tone="green" size="sm">🎁</IconChip>奖励与惩罚</p>
+                    <div className="rounded-2xl bg-sage-50 p-3">
+                      <p className="flex items-center gap-2 font-black text-sage-700"><IconChip tone="green" size="sm">🎁</IconChip>奖励与惩罚</p>
                       <p>答对 +10 金币、连击再 +5，通关按星级 +20/50/100；每关 3 颗❤️，答错或超时扣 1 颗，用完闯关失败、本局金币减半，错题自动进错题本、复习答对才能「消灭」。</p>
                     </div>
-                    <div className="rounded-2xl bg-violet-50 p-3">
-                      <p className="flex items-center gap-2 font-black text-violet-700"><IconChip tone="violet" size="sm">👪</IconChip>礼物屋与宠物</p>
+                    <div className="rounded-2xl bg-lilac-50 p-3">
+                      <p className="flex items-center gap-2 font-black text-lilac-700"><IconChip tone="violet" size="sm">👪</IconChip>礼物屋与宠物</p>
                       <p>金币可在礼物屋兑换亲子奖励，生成兑换券、家长兑现后点「已兑现」；宠物页领养猫狗伙伴，通关、挑战、复习、签到都涨经验，升级会进化。</p>
                     </div>
-                    <div className="rounded-2xl bg-sky-50 p-3">
-                      <p className="flex items-center gap-2 font-black text-sky-700"><IconChip tone="amber" size="sm">💡</IconChip>小贴士</p>
+                    <div className="rounded-2xl bg-mist-50 p-3">
+                      <p className="flex items-center gap-2 font-black text-mist-700"><IconChip tone="amber" size="sm">💡</IconChip>小贴士</p>
                       <p>全对 3 星、错 1 题 2 星，鼓励孩子冲 3 星；进度自动保存，登录后云端跨端同步，可与孩子约定金币/星星目标小奖励。</p>
                     </div>
                   </div>
@@ -451,7 +451,7 @@ export default function Home() {
       {/* 底部导航（窄屏；桌面端由左侧导航栏接管） */}
       {showTabBar && (
         <nav
-          className="sticky bottom-0 z-40 border-t-2 border-[#e5e5e5] bg-white/95 backdrop-blur lg:hidden"
+          className="sticky bottom-0 z-40 border-t-2 border-[#EDE4D3] bg-white/95 backdrop-blur lg:hidden"
           style={{ paddingBottom: 'max(0.25rem, env(safe-area-inset-bottom))' }}
         >
           <div className="mx-auto grid w-full max-w-2xl grid-cols-6">
@@ -465,7 +465,7 @@ export default function Home() {
                     setView({ name: tab.key } as View)
                   }}
                   className={`relative flex flex-col items-center gap-0.5 py-3 text-xs font-black transition-colors ${
-                    active ? 'text-[#58a700]' : 'text-gray-400 hover:text-gray-600'
+                    active ? 'text-[#3A5266]' : 'text-gray-400 hover:text-gray-600'
                   }`}
                 >
                   <span className="relative transition-transform">
@@ -473,13 +473,13 @@ export default function Home() {
                       {tab.emoji}
                     </IconChip>
                     {tab.key === 'wrongbook' && wrongCount > 0 && (
-                      <span className="absolute -right-2.5 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-black leading-none text-white ring-2 ring-white">
+                      <span className="absolute -right-2.5 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-coral-500 px-1 text-[10px] font-black leading-none text-white ring-2 ring-white">
                         {wrongCount > 99 ? '99+' : wrongCount}
                       </span>
                     )}
                   </span>
                   {tab.label}
-                  {active && <span className="absolute inset-x-4 top-0 h-0.5 rounded-full bg-[#58cc02]" />}
+                  {active && <span className="absolute inset-x-4 top-0 h-0.5 rounded-full bg-[#6B8DAB]" />}
                 </button>
               )
             })}
@@ -506,12 +506,12 @@ export default function Home() {
               animate={{ scale: 1, y: 0 }}
               transition={{ type: 'spring', stiffness: 300, damping: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xs rounded-3xl border-4 border-amber-300 bg-gradient-to-b from-amber-50 to-orange-50 p-6 text-center shadow-2xl"
+              className="w-full max-w-xs rounded-3xl border-4 border-apricot-300 bg-gradient-to-b from-apricot-50 to-apricot-50 p-6 text-center shadow-2xl"
             >
               <motion.span animate={{ rotate: [0, -8, 8, 0], scale: [1, 1.15, 1] }} transition={{ repeat: Infinity, duration: 1.6 }} className="flex justify-center">
                 <IconChip tone="amber" size="xl" round>{achievementPopup.emoji}</IconChip>
               </motion.span>
-              <p className="mt-2 text-xs font-black tracking-widest text-amber-600">🎉 成就解锁</p>
+              <p className="mt-2 text-xs font-black tracking-widest text-apricot-600">🎉 成就解锁</p>
               <p className="mt-1 text-xl font-black text-gray-800">{achievementPopup.name}</p>
               <p className="mt-1 text-sm font-bold text-gray-500">{achievementPopup.desc}</p>
               <Button
@@ -519,7 +519,7 @@ export default function Home() {
                   sfx.coin()
                   markSeen()
                 }}
-                className="mt-4 w-full rounded-2xl bg-[#58cc02] py-3 font-black text-white shadow-[0_4px_0_0_#58a700] hover:bg-[#6fe113]"
+                className="mt-4 w-full rounded-2xl bg-[#6B8DAB] py-3 font-black text-white shadow-[0_4px_0_0_#3A5266] hover:bg-[#89ACC7]"
               >
                 太棒了！收下 🪙
               </Button>
@@ -542,14 +542,14 @@ export default function Home() {
               animate={{ scale: 1, y: 0 }}
               transition={{ type: 'spring', stiffness: 300, damping: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xs rounded-3xl border-4 border-sky-300 bg-gradient-to-b from-sky-50 to-emerald-50 p-6 text-center shadow-2xl"
+              className="w-full max-w-xs rounded-3xl border-4 border-mist-300 bg-gradient-to-b from-mist-50 to-sage-50 p-6 text-center shadow-2xl"
             >
               {petEvent.type === 'levelup' ? (
                 <>
                   <motion.div animate={{ scale: [1, 1.12, 1], rotate: [0, -5, 5, 0] }} transition={{ repeat: Infinity, duration: 1.8 }} className="flex justify-center drop-shadow-[0_8px_12px_rgba(0,0,0,0.12)]">
                     <PetAvatar kind={petEvent.petKind} stage={petStageIndexOf(petEvent.level)} size={112} />
                   </motion.div>
-                  <p className="mt-2 text-xs font-black tracking-widest text-sky-600">🐾 宠物升级</p>
+                  <p className="mt-2 text-xs font-black tracking-widest text-mist-600">🐾 宠物升级</p>
                   <p className="mt-1 text-xl font-black text-gray-800">
                     {petEvent.petName} 升到 Lv.{petEvent.level}！
                   </p>
@@ -560,7 +560,7 @@ export default function Home() {
                   </p>
                   <Button
                     onClick={closePetEvent}
-                    className="mt-4 w-full rounded-2xl bg-sky-500 py-3 font-black text-white shadow-[0_4px_0_0_rgba(14,165,233,0.5)] hover:bg-sky-600"
+                    className="mt-4 w-full rounded-2xl bg-mist-500 py-3 font-black text-white shadow-[0_4px_0_0_rgba(86,119,148,0.5)] hover:bg-mist-600"
                   >
                     和 {petEvent.petName} 一起加油！
                   </Button>
@@ -574,9 +574,9 @@ export default function Home() {
                         <motion.span animate={{ y: [0, -6, 0] }} transition={{ repeat: Infinity, duration: 1.8 }} className="flex justify-center">
                           <IconChip tone="violet" size="xl" round>📖</IconChip>
                         </motion.span>
-                        <p className="mt-2 text-xs font-black tracking-widest text-violet-600">✨ 解锁新剧情</p>
+                        <p className="mt-2 text-xs font-black tracking-widest text-lilac-600">✨ 解锁新剧情</p>
                         <p className="mt-1 text-lg font-black text-gray-800">《{STORY_BOOK_TITLE[petEvent.petKind]}》第 {ch?.index ?? '?'} 章</p>
-                        <p className="mt-1 text-base font-black text-violet-500">{ch?.title ?? '神秘的新冒险'}</p>
+                        <p className="mt-1 text-base font-black text-lilac-500">{ch?.title ?? '神秘的新冒险'}</p>
                         <p className="mt-1 text-sm font-bold text-gray-500">{pet?.name ?? '你的伙伴'}想给你讲这段冒险故事！</p>
                         <Button
                           onClick={() => {
@@ -584,7 +584,7 @@ export default function Home() {
                             closePetEvent()
                             setView({ name: 'pet' })
                           }}
-                          className="mt-4 w-full rounded-2xl bg-violet-500 py-3 font-black text-white shadow-[0_4px_0_0_rgba(139,92,246,0.5)] hover:bg-violet-600"
+                          className="mt-4 w-full rounded-2xl bg-lilac-500 py-3 font-black text-white shadow-[0_4px_0_0_rgba(139,92,246,0.5)] hover:bg-lilac-600"
                         >
                           📖 去读故事
                         </Button>

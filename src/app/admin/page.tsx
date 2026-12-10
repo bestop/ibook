@@ -119,9 +119,9 @@ const shortUid = (uid: string) => (uid.length > 20 ? uid.slice(0, 17) + '…' : 
 
 function SourceBadge({ source }: { source: string }) {
   const map: Record<string, { label: string; cls: string }> = {
-    wechat: { label: '微信', cls: 'bg-emerald-100 text-emerald-700' },
-    web: { label: '网页', cls: 'bg-sky-100 text-sky-700' },
-    local: { label: '本机', cls: 'bg-amber-100 text-amber-700' },
+    wechat: { label: '微信', cls: 'bg-sage-100 text-sage-700' },
+    web: { label: '网页', cls: 'bg-mist-100 text-mist-700' },
+    local: { label: '本机', cls: 'bg-apricot-100 text-apricot-700' },
   }
   const it = map[source] || { label: source || '未知', cls: 'bg-gray-100 text-gray-600' }
   return <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-bold ${it.cls}`}>{it.label}</span>
@@ -254,8 +254,8 @@ function LoginView({ onOk }: { onOk: (s: Session, mustChange: boolean) => void }
               className="h-11 rounded-xl"
             />
           </div>
-          {err && <p className="text-sm font-bold text-rose-600">{err}</p>}
-          <Button type="submit" disabled={busy || !username || !password} className="h-11 w-full rounded-xl bg-[#58cc02] text-base font-black text-white shadow-[0_4px_0_0_#46a302] hover:bg-[#61e002]">
+          {err && <p className="text-sm font-bold text-coral-600">{err}</p>}
+          <Button type="submit" disabled={busy || !username || !password} className="h-11 w-full rounded-xl bg-[#6B8DAB] text-base font-black text-white shadow-[0_4px_0_0_#3A5266] hover:bg-[#89ACC7]">
             {busy ? '登录中…' : '登 录'}
           </Button>
         </div>
@@ -354,7 +354,7 @@ function ChangePasswordDialog({
             <Label htmlFor="cp-new2">确认新密码</Label>
             <Input id="cp-new2" type="password" value={confirm2} onChange={(e) => setConfirm2(e.target.value)} className="rounded-xl" autoComplete="new-password" />
           </div>
-          {err && <p className="text-sm font-bold text-rose-600">{err}</p>}
+          {err && <p className="text-sm font-bold text-coral-600">{err}</p>}
         </div>
         <DialogFooter className="gap-2">
           {forced && (
@@ -367,7 +367,7 @@ function ChangePasswordDialog({
             </Button>
           )}
           {!forced && <Button variant="outline" onClick={() => { reset(); onClose() }} disabled={busy}>取消</Button>}
-          <Button onClick={submit} disabled={busy || !oldPassword || !newPassword} className="bg-[#58cc02] font-black text-white shadow-[0_4px_0_0_#46a302] hover:bg-[#61e002]">
+          <Button onClick={submit} disabled={busy || !oldPassword || !newPassword} className="bg-[#6B8DAB] font-black text-white shadow-[0_4px_0_0_#3A5266] hover:bg-[#89ACC7]">
             {busy ? '提交中…' : '确认修改'}
           </Button>
         </DialogFooter>
@@ -614,10 +614,10 @@ function UsersTab({ onChanged, onUnauthorized }: { onChanged: () => void; onUnau
                       <Button variant="ghost" size="sm" className="h-8 px-2 text-xs" onClick={() => openCred(u)} title="设置/重置网页登录账号">
                         <KeyRound className="mr-0.5 h-3.5 w-3.5" /> {u.hasWebLogin ? '改密' : '设账'}
                       </Button>
-                      <Button variant="ghost" size="sm" className="h-8 px-2 text-xs text-amber-600" onClick={() => setConfirm({ kind: 'revoke', row: u })} title="踢下线">
+                      <Button variant="ghost" size="sm" className="h-8 px-2 text-xs text-apricot-600" onClick={() => setConfirm({ kind: 'revoke', row: u })} title="踢下线">
                         <Ban className="h-3.5 w-3.5" />
                       </Button>
-                      <Button variant="ghost" size="sm" className="h-8 px-2 text-xs text-rose-600" onClick={() => setConfirm({ kind: 'delete', row: u })} title="删除">
+                      <Button variant="ghost" size="sm" className="h-8 px-2 text-xs text-coral-600" onClick={() => setConfirm({ kind: 'delete', row: u })} title="删除">
                         <Trash2 className="h-3.5 w-3.5" />
                       </Button>
                     </div>
@@ -681,14 +681,14 @@ function UsersTab({ onChanged, onUnauthorized }: { onChanged: () => void; onUnau
                     <Label htmlFor="nick-edit">修改昵称（≤12 字，跨端同步）</Label>
                     <Input id="nick-edit" value={nicknameDraft} onChange={(e) => setNicknameDraft(e.target.value)} className="rounded-xl" />
                   </div>
-                  <Button onClick={saveNickname} disabled={busyDetail} className="rounded-xl bg-[#58cc02] font-black text-white shadow-[0_4px_0_0_#46a302] hover:bg-[#61e002]">
+                  <Button onClick={saveNickname} disabled={busyDetail} className="rounded-xl bg-[#6B8DAB] font-black text-white shadow-[0_4px_0_0_#3A5266] hover:bg-[#89ACC7]">
                     保存
                   </Button>
                 </div>
 
                 {/* 云端存档 */}
-                <div className="rounded-2xl bg-sky-50 p-3">
-                  <p className="text-xs font-bold text-sky-600">☁️ 云端存档</p>
+                <div className="rounded-2xl bg-mist-50 p-3">
+                  <p className="text-xs font-bold text-mist-600">☁️ 云端存档</p>
                   <p className="mt-1 font-bold">
                     {detail.save ? `rev ${detail.save.rev} · ${fmtTime(detail.save.savedAt)} · ${fmtKB(detail.save.bytes)}` : '尚无云端存档'}
                   </p>
@@ -703,7 +703,7 @@ function UsersTab({ onChanged, onUnauthorized }: { onChanged: () => void; onUnau
                       <div key={t.token} className="flex items-center justify-between gap-2 rounded-xl bg-white px-3 py-1.5 text-xs">
                         <span className="font-mono text-gray-500">{t.token}</span>
                         <span className="shrink-0 font-bold">
-                          {t.platform === 'web' ? '网页' : '小程序'} · {t.revoked ? <span className="text-gray-400">已吊销</span> : <span className="text-emerald-600">活跃</span>} · 最后活跃 {fmtTime(t.lastSeenAt)}
+                          {t.platform === 'web' ? '网页' : '小程序'} · {t.revoked ? <span className="text-gray-400">已吊销</span> : <span className="text-sage-600">活跃</span>} · 最后活跃 {fmtTime(t.lastSeenAt)}
                         </span>
                       </div>
                     ))}
@@ -736,7 +736,7 @@ function UsersTab({ onChanged, onUnauthorized }: { onChanged: () => void; onUnau
             {credUser?.hasWebLogin && (
               <button
                 type="button"
-                className="text-xs font-bold text-rose-500 underline-offset-2 hover:underline"
+                className="text-xs font-bold text-coral-500 underline-offset-2 hover:underline"
                 onClick={() => credUser && setConfirm({ kind: 'clear', row: credUser })}
               >
                 解除网页登录账号（而非重置）
@@ -747,7 +747,7 @@ function UsersTab({ onChanged, onUnauthorized }: { onChanged: () => void; onUnau
             <Button variant="outline" onClick={() => setCredUser(null)} disabled={credBusy}>
               取消
             </Button>
-            <Button onClick={submitCred} disabled={credBusy || !credUsername || !credPassword} className="bg-[#58cc02] font-black text-white shadow-[0_4px_0_0_#46a302] hover:bg-[#61e002]">
+            <Button onClick={submitCred} disabled={credBusy || !credUsername || !credPassword} className="bg-[#6B8DAB] font-black text-white shadow-[0_4px_0_0_#3A5266] hover:bg-[#89ACC7]">
               {credBusy ? '提交中…' : '保存'}
             </Button>
           </DialogFooter>
@@ -875,7 +875,7 @@ function AdminsTab({ meId, onUnauthorized }: { meId: string; onUnauthorized: () 
         <p className="text-sm font-bold text-gray-500">
           管理员可管理用户与管理员；运营（staff）仅可管理用户。
         </p>
-        <Button onClick={() => setAddOpen(true)} className="h-10 shrink-0 rounded-xl bg-[#58cc02] font-black text-white shadow-[0_4px_0_0_#46a302] hover:bg-[#61e002]">
+        <Button onClick={() => setAddOpen(true)} className="h-10 shrink-0 rounded-xl bg-[#6B8DAB] font-black text-white shadow-[0_4px_0_0_#3A5266] hover:bg-[#89ACC7]">
           <UserPlus className="mr-1 h-4 w-4" /> 新增
         </Button>
       </div>
@@ -907,7 +907,7 @@ function AdminsTab({ meId, onUnauthorized }: { meId: string; onUnauthorized: () 
                   {a.id === meId && <Badge variant="secondary" className="ml-2">我</Badge>}
                 </TableCell>
                 <TableCell>
-                  <Badge variant={a.role === 'admin' ? 'default' : 'outline'} className={a.role === 'admin' ? 'bg-[#1cb0f6] font-bold text-white' : 'font-bold text-gray-500'}>
+                  <Badge variant={a.role === 'admin' ? 'default' : 'outline'} className={a.role === 'admin' ? 'bg-[#6B8DAB] font-bold text-white' : 'font-bold text-gray-500'}>
                     {a.role === 'admin' ? '管理员' : '运营'}
                   </Badge>
                 </TableCell>
@@ -919,7 +919,7 @@ function AdminsTab({ meId, onUnauthorized }: { meId: string; onUnauthorized: () 
                     <Button variant="ghost" size="sm" className="h-8 px-2 text-xs" onClick={() => { setResetRow(a); setResetPassword('') }}>
                       <KeyRound className="mr-0.5 h-3.5 w-3.5" /> 重置密码
                     </Button>
-                    <Button variant="ghost" size="sm" className="h-8 px-2 text-xs text-rose-600 disabled:opacity-40" disabled={a.id === meId} onClick={() => setDelRow(a)} title={a.id === meId ? '不能删除自己' : '删除'}>
+                    <Button variant="ghost" size="sm" className="h-8 px-2 text-xs text-coral-600 disabled:opacity-40" disabled={a.id === meId} onClick={() => setDelRow(a)} title={a.id === meId ? '不能删除自己' : '删除'}>
                       <Trash2 className="h-3.5 w-3.5" />
                     </Button>
                   </div>
@@ -955,7 +955,7 @@ function AdminsTab({ meId, onUnauthorized }: { meId: string; onUnauthorized: () 
                     type="button"
                     onClick={() => setAddRole(r)}
                     className={`flex-1 rounded-xl border-2 px-3 py-2 text-sm font-black transition-colors ${
-                      addRole === r ? 'border-[#58cc02] bg-[#e8f8dc] text-[#4aa302]' : 'border-gray-200 bg-white text-gray-400'
+                      addRole === r ? 'border-[#6B8DAB] bg-[#e8f8dc] text-[#4aa302]' : 'border-gray-200 bg-white text-gray-400'
                     }`}
                   >
                     {r === 'admin' ? '管理员（可管管理员）' : '运营（仅管用户）'}
@@ -968,7 +968,7 @@ function AdminsTab({ meId, onUnauthorized }: { meId: string; onUnauthorized: () 
             <Button variant="outline" onClick={() => setAddOpen(false)} disabled={addBusy}>
               取消
             </Button>
-            <Button onClick={submitAdd} disabled={addBusy || !addUsername || !addPassword} className="bg-[#58cc02] font-black text-white shadow-[0_4px_0_0_#46a302] hover:bg-[#61e002]">
+            <Button onClick={submitAdd} disabled={addBusy || !addUsername || !addPassword} className="bg-[#6B8DAB] font-black text-white shadow-[0_4px_0_0_#3A5266] hover:bg-[#89ACC7]">
               {addBusy ? '创建中…' : '创建'}
             </Button>
           </DialogFooter>
@@ -992,7 +992,7 @@ function AdminsTab({ meId, onUnauthorized }: { meId: string; onUnauthorized: () 
             <Button variant="outline" onClick={() => setResetRow(null)} disabled={resetBusy}>
               取消
             </Button>
-            <Button onClick={submitReset} disabled={resetBusy || !resetPassword} className="bg-[#58cc02] font-black text-white shadow-[0_4px_0_0_#46a302] hover:bg-[#61e002]">
+            <Button onClick={submitReset} disabled={resetBusy || !resetPassword} className="bg-[#6B8DAB] font-black text-white shadow-[0_4px_0_0_#3A5266] hover:bg-[#89ACC7]">
               {resetBusy ? '提交中…' : '确认重置'}
             </Button>
           </DialogFooter>

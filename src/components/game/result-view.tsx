@@ -129,9 +129,9 @@ export default function ResultView({ subject, mode, levelId, result, onRetry, on
       <motion.div
         initial={{ scale: 0.6, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        className="w-full rounded-3xl border-2 border-orange-200 bg-white p-6 text-center dl-shadow-lift sm:p-8"
+        className="w-full rounded-3xl border-2 border-apricot-200 bg-white p-6 text-center dl-shadow-lift sm:p-8"
       >
-        <h1 className={`text-2xl font-black sm:text-3xl ${passed ? 'text-orange-600' : 'text-rose-500'}`}>
+        <h1 className={`text-2xl font-black sm:text-3xl ${passed ? 'text-apricot-600' : 'text-coral-500'}`}>
           {title}
         </h1>
 
@@ -144,7 +144,7 @@ export default function ResultView({ subject, mode, levelId, result, onRetry, on
                 initial={{ scale: 0, rotate: -60 }}
                 animate={stars > i ? { scale: 1, rotate: 0 } : { scale: 0.6, opacity: 0.2 }}
                 transition={{ delay: 0.5 + i * 0.3, type: 'spring', stiffness: 260 }}
-                style={stars > i ? { filter: 'drop-shadow(0 0 8px rgba(251,191,36,0.8))' } : undefined}
+                style={stars > i ? { filter: 'drop-shadow(0 0 8px rgba(231,179,101,0.8))' } : undefined}
               >
                 <IconChip tone={stars > i ? 'amber' : 'gray'} size="lg" round className="h-16 w-16 text-4xl sm:h-20 sm:w-20 sm:text-5xl">
                   {stars > i ? '⭐' : '☆'}
@@ -157,27 +157,27 @@ export default function ResultView({ subject, mode, levelId, result, onRetry, on
         <p className="mt-3 text-sm font-bold text-gray-500">{encourage}</p>
 
         {/* 金币结算 */}
-        <div className="mt-5 rounded-2xl bg-amber-50 p-4">
-          <p className="text-xs font-black uppercase tracking-wide text-amber-600">金币结算</p>
+        <div className="mt-5 rounded-2xl bg-apricot-50 p-4">
+          <p className="text-xs font-black uppercase tracking-wide text-apricot-600">金币结算</p>
           <div className="mt-2 flex flex-col gap-1.5 text-sm font-bold text-gray-600">
             <div className="flex justify-between">
               <span>🪙 答题所得</span>
               <span className="tabular-nums">+{penalty ? result.coinsEarned : payout}</span>
             </div>
             {levelBonus > 0 && (
-              <div className="flex justify-between text-amber-700">
+              <div className="flex justify-between text-apricot-700">
                 <span>{mode === 'level' ? `⭐ 通关奖励（${stars} 星）` : mode === 'daily' ? '🎲 挑战完成奖励' : '🎯 复习完成奖励'}</span>
                 <span className="tabular-nums">+{levelBonus}</span>
               </div>
             )}
             {penalty && (
-              <div className="flex justify-between text-rose-600">
+              <div className="flex justify-between text-coral-600">
                 <span>💔 生命耗尽 · 金币减半惩罚</span>
                 <span className="tabular-nums">−{result.coinsEarned - payout}</span>
               </div>
             )}
             {pet && petGain > 0 && (
-              <div className="flex justify-between text-sky-600">
+              <div className="flex justify-between text-mist-600">
                 <span className="flex items-center gap-1.5">
                   <img src={`/pet/${pet.kind}-s${petStageIndexOf(petLevelOf(pet.exp))}.svg`} alt="" width={22} height={22} className="inline-block" draggable={false} />
                   {pet.name}获得经验
@@ -186,11 +186,11 @@ export default function ResultView({ subject, mode, levelId, result, onRetry, on
               </div>
             )}
             {!pet && (
-              <div className="flex justify-between text-sky-600/60">
+              <div className="flex justify-between text-mist-600/60">
                 <span>🐾 领养宠物后，学习会变成它的成长经验</span>
               </div>
             )}
-            <div className="mt-1 flex justify-between border-t border-amber-200 pt-2 text-base font-black text-amber-700">
+            <div className="mt-1 flex justify-between border-t border-apricot-200 pt-2 text-base font-black text-apricot-700">
               <span>本次共获得</span>
               <span className="tabular-nums">+{payout + levelBonus} 🪙</span>
             </div>
@@ -200,18 +200,18 @@ export default function ResultView({ subject, mode, levelId, result, onRetry, on
 
         {/* 答题数据 */}
         <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-          <div className="rounded-2xl bg-emerald-50 p-3">
-            <p className="text-xl font-black text-emerald-600">{result.correct}/{result.answered}</p>
+          <div className="rounded-2xl bg-sage-50 p-3">
+            <p className="text-xl font-black text-sage-600">{result.correct}/{result.answered}</p>
             <p className="text-xs font-bold text-gray-500">答对题数</p>
           </div>
-          <div className="rounded-2xl bg-orange-50 p-3">
-            <p className="text-xl font-black text-orange-600">
+          <div className="rounded-2xl bg-apricot-50 p-3">
+            <p className="text-xl font-black text-apricot-600">
               {result.answered ? Math.round((result.correct / result.answered) * 100) : 0}%
             </p>
             <p className="text-xs font-bold text-gray-500">正确率</p>
           </div>
-          <div className={`rounded-2xl p-3 ${result.wrongIds.length ? 'bg-rose-50' : 'bg-gray-50'}`}>
-            <p className={`text-xl font-black ${result.wrongIds.length ? 'text-rose-600' : 'text-gray-500'}`}>
+          <div className={`rounded-2xl p-3 ${result.wrongIds.length ? 'bg-coral-50' : 'bg-gray-50'}`}>
+            <p className={`text-xl font-black ${result.wrongIds.length ? 'text-coral-600' : 'text-gray-500'}`}>
               {result.wrongIds.length}
             </p>
             <p className="text-xs font-bold text-gray-500">错题收录</p>
@@ -219,12 +219,12 @@ export default function ResultView({ subject, mode, levelId, result, onRetry, on
         </div>
 
         {result.wrongIds.length > 0 && (
-          <p className="mt-3 rounded-xl bg-rose-50 px-3 py-2 text-xs font-bold text-rose-500">
+          <p className="mt-3 rounded-xl bg-coral-50 px-3 py-2 text-xs font-bold text-coral-500">
             📌 答错的题已经收进「错题本」了，去复习答对就能消灭它们！
           </p>
         )}
         {pet && petGain > 0 && (
-          <p className="mt-3 flex items-center gap-1.5 rounded-xl bg-sky-50 px-3 py-2 text-xs font-bold text-sky-600">
+          <p className="mt-3 flex items-center gap-1.5 rounded-xl bg-mist-50 px-3 py-2 text-xs font-bold text-mist-600">
             <img src={`/pet/${pet.kind}-s${petStageIndexOf(petLevelOf(pet.exp))}.svg`} alt="" width={26} height={26} className="shrink-0" draggable={false} />
             <span>{pet.name}也获得了 {petGain} 点成长经验！去「宠物」页看看它，说不定升级或解锁了新剧情哦～</span>
           </p>
@@ -235,14 +235,14 @@ export default function ResultView({ subject, mode, levelId, result, onRetry, on
       <div className="flex w-full flex-col gap-2.5 sm:flex-row sm:justify-center">
         <Button
           onClick={onRetry}
-          className="rounded-2xl bg-[#58cc02] px-8 py-5 text-base font-black text-white shadow-[0_4px_0_0_#58a700] hover:bg-[#6fe113]"
+          className="rounded-2xl bg-[#6B8DAB] px-8 py-5 text-base font-black text-white shadow-[0_4px_0_0_#3A5266] hover:bg-[#89ACC7]"
         >
           🔁 {passed ? '再玩一次' : '再来挑战'}
         </Button>
         {passed && mode === 'level' && nextUnit && (
           <Button
             onClick={onHome}
-            className="rounded-2xl bg-emerald-500 px-8 py-5 text-base font-black text-white shadow-[0_4px_0_0_rgba(16,185,129,0.5)] hover:bg-emerald-600"
+            className="rounded-2xl bg-sage-500 px-8 py-5 text-base font-black text-white shadow-[0_4px_0_0_rgba(100,152,120,0.5)] hover:bg-sage-600"
           >
             🏰 回地图闯下一关
           </Button>

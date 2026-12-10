@@ -17,56 +17,56 @@ interface WrongBookProps {
 }
 
 const SUBJECT_BADGE = {
-  chinese1: 'bg-pink-100 text-pink-700',
-  chinese2: 'bg-rose-100 text-rose-700',
-  chinese3: 'bg-amber-100 text-amber-700',
-  chinese4: 'bg-rose-100 text-rose-700',
-  chinese: 'bg-orange-100 text-orange-700',
-  chinese6: 'bg-blue-100 text-blue-700',
-  chinese54: 'bg-green-100 text-green-700',
-  chinese1b: 'bg-pink-100 text-pink-700',
-  chinese2b: 'bg-rose-100 text-rose-700',
-  chinese3b: 'bg-amber-100 text-amber-700',
-  chinese4b: 'bg-teal-100 text-teal-700',
-  chinese5b: 'bg-lime-100 text-lime-700',
-  chinese6b: 'bg-blue-100 text-blue-700',
-  chinese54b: 'bg-green-100 text-green-700',
-  math1rjb: 'bg-orange-100 text-orange-700',
-  math2rjb: 'bg-emerald-100 text-emerald-700',
-  math3rjb: 'bg-red-100 text-red-700',
-  math4rjb: 'bg-amber-100 text-amber-700',
-  math5rjb: 'bg-blue-100 text-blue-700',
-  math6rjb: 'bg-red-100 text-red-700',
-  math1b: 'bg-indigo-100 text-indigo-700',
-  math2b: 'bg-violet-100 text-violet-700',
-  math3b: 'bg-lime-100 text-lime-700',
-  math4b: 'bg-violet-100 text-violet-700',
-  math5b: 'bg-emerald-100 text-emerald-700',
-  math54b: 'bg-indigo-100 text-indigo-700',
-  math1: 'bg-indigo-100 text-indigo-700',
-  math2: 'bg-violet-100 text-violet-700',
-  math3: 'bg-lime-100 text-lime-700',
-  math4: 'bg-violet-100 text-violet-700',
-  math: 'bg-emerald-100 text-emerald-700',
-  math6: 'bg-red-100 text-red-700',
-  math54: 'bg-indigo-100 text-indigo-700',
-  math1rj: 'bg-orange-100 text-orange-700',
-  math2rj: 'bg-emerald-100 text-emerald-700',
-  math3rj: 'bg-red-100 text-red-700',
-  math4rj: 'bg-amber-100 text-amber-700',
-  math5rj: 'bg-blue-100 text-blue-700',
-  english1: 'bg-fuchsia-100 text-fuchsia-700',
-  english2: 'bg-sky-100 text-sky-700',
-  english3: 'bg-cyan-100 text-cyan-700',
-  english4: 'bg-teal-100 text-teal-700',
-  english: 'bg-sky-100 text-sky-700',
-  english6: 'bg-sky-100 text-sky-700',
-  english1rj: 'bg-pink-100 text-pink-700',
-  english2rj: 'bg-amber-100 text-amber-700',
-  english3rj: 'bg-orange-100 text-orange-700',
-  english4rj: 'bg-lime-100 text-lime-700',
-  english5rj: 'bg-indigo-100 text-indigo-700',
-  english6rj: 'bg-violet-100 text-violet-700',
+  chinese1: 'bg-blush-100 text-blush-700',
+  chinese2: 'bg-coral-100 text-coral-700',
+  chinese3: 'bg-apricot-100 text-apricot-700',
+  chinese4: 'bg-coral-100 text-coral-700',
+  chinese: 'bg-apricot-100 text-apricot-700',
+  chinese6: 'bg-mist-100 text-mist-700',
+  chinese54: 'bg-sage-100 text-sage-700',
+  chinese1b: 'bg-blush-100 text-blush-700',
+  chinese2b: 'bg-coral-100 text-coral-700',
+  chinese3b: 'bg-apricot-100 text-apricot-700',
+  chinese4b: 'bg-sage-100 text-sage-700',
+  chinese5b: 'bg-sage-100 text-sage-700',
+  chinese6b: 'bg-mist-100 text-mist-700',
+  chinese54b: 'bg-sage-100 text-sage-700',
+  math1rjb: 'bg-apricot-100 text-apricot-700',
+  math2rjb: 'bg-sage-100 text-sage-700',
+  math3rjb: 'bg-coral-100 text-coral-700',
+  math4rjb: 'bg-apricot-100 text-apricot-700',
+  math5rjb: 'bg-mist-100 text-mist-700',
+  math6rjb: 'bg-coral-100 text-coral-700',
+  math1b: 'bg-mist-100 text-mist-700',
+  math2b: 'bg-lilac-100 text-lilac-700',
+  math3b: 'bg-sage-100 text-sage-700',
+  math4b: 'bg-lilac-100 text-lilac-700',
+  math5b: 'bg-sage-100 text-sage-700',
+  math54b: 'bg-mist-100 text-mist-700',
+  math1: 'bg-mist-100 text-mist-700',
+  math2: 'bg-lilac-100 text-lilac-700',
+  math3: 'bg-sage-100 text-sage-700',
+  math4: 'bg-lilac-100 text-lilac-700',
+  math: 'bg-sage-100 text-sage-700',
+  math6: 'bg-coral-100 text-coral-700',
+  math54: 'bg-mist-100 text-mist-700',
+  math1rj: 'bg-apricot-100 text-apricot-700',
+  math2rj: 'bg-sage-100 text-sage-700',
+  math3rj: 'bg-coral-100 text-coral-700',
+  math4rj: 'bg-apricot-100 text-apricot-700',
+  math5rj: 'bg-mist-100 text-mist-700',
+  english1: 'bg-blush-100 text-blush-700',
+  english2: 'bg-mist-100 text-mist-700',
+  english3: 'bg-mist-100 text-mist-700',
+  english4: 'bg-sage-100 text-sage-700',
+  english: 'bg-mist-100 text-mist-700',
+  english6: 'bg-mist-100 text-mist-700',
+  english1rj: 'bg-blush-100 text-blush-700',
+  english2rj: 'bg-apricot-100 text-apricot-700',
+  english3rj: 'bg-apricot-100 text-apricot-700',
+  english4rj: 'bg-sage-100 text-sage-700',
+  english5rj: 'bg-mist-100 text-mist-700',
+  english6rj: 'bg-lilac-100 text-lilac-700',
 } as const
 
 export default function WrongBook({ onStartReview, onOpenVariant, onBack }: WrongBookProps) {
@@ -169,17 +169,17 @@ export default function WrongBook({ onStartReview, onOpenVariant, onBack }: Wron
       >
         ← 返回
       </Button>
-      <div className="mb-4 rounded-3xl border-2 border-rose-200 bg-white p-4 dl-shadow-lift">
+      <div className="mb-4 rounded-3xl border-2 border-coral-200 bg-white p-4 dl-shadow-lift">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <h2 className="flex items-center gap-2 text-lg font-black text-[#3c3c3c]"><span className="text-2xl leading-none">📕</span>错题集中营</h2>
-            <p className="mt-0.5 text-xs font-bold text-rose-500">
+            <h2 className="flex items-center gap-2 text-lg font-black text-[#4A443B]"><span className="text-2xl leading-none">📕</span>错题集中营</h2>
+            <p className="mt-0.5 text-xs font-bold text-coral-500">
               共 {wrongQuestions.length} 道错题待消灭 · 复习时答对 1 题就能消灭它，还有金币拿！
             </p>
           </div>
           <Button
             onClick={startReview}
-            className="shrink-0 rounded-2xl bg-rose-500 px-5 py-3 font-black text-white shadow-[0_4px_0_0_rgba(244,63,94,0.4)] hover:bg-rose-600"
+            className="shrink-0 rounded-2xl bg-coral-500 px-5 py-3 font-black text-white shadow-[0_4px_0_0_rgba(183,94,80,0.4)] hover:bg-coral-600"
           >
             <span className="flex items-center gap-2">
               开始复习
@@ -196,17 +196,17 @@ export default function WrongBook({ onStartReview, onOpenVariant, onBack }: Wron
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-4 rounded-2xl border-2 border-rose-200 bg-rose-50 px-4 py-3"
+          className="mb-4 rounded-2xl border-2 border-coral-200 bg-coral-50 px-4 py-3"
         >
-          <p className="text-xs font-black text-rose-600">🎯 薄弱考点 · 优先消灭它们！</p>
+          <p className="text-xs font-black text-coral-600">🎯 薄弱考点 · 优先消灭它们！</p>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             {weakTags.map(([tag, n]) => (
-              <span key={tag} className="rounded-full bg-white px-2.5 py-1 text-[11px] font-black text-rose-500 shadow-sm">
+              <span key={tag} className="rounded-full bg-white px-2.5 py-1 text-[11px] font-black text-coral-500 shadow-sm">
                 {tag} ×{n}
               </span>
             ))}
           </div>
-          <p className="mt-1.5 text-[11px] font-bold text-rose-400">这些考点你答错的次数最多，复习时重点留意～</p>
+          <p className="mt-1.5 text-[11px] font-bold text-coral-400">这些考点你答错的次数最多，复习时重点留意～</p>
         </motion.div>
       )}
 
@@ -227,15 +227,15 @@ export default function WrongBook({ onStartReview, onOpenVariant, onBack }: Wron
                 <span className={`rounded-md px-1.5 py-0.5 text-[11px] font-black ${SUBJECT_BADGE[subj.id]}`}>
                   {subj.emoji} {subj.name}·{subj.badge ?? subj.grade.slice(0, 2)}
                 </span>
-                <span className="rounded-md bg-orange-100 px-1.5 py-0.5 text-[11px] font-black text-orange-700">{q.tag}</span>
-                <span className="rounded-md bg-rose-100 px-1.5 py-0.5 text-[11px] font-black text-rose-600">
+                <span className="rounded-md bg-apricot-100 px-1.5 py-0.5 text-[11px] font-black text-apricot-700">{q.tag}</span>
+                <span className="rounded-md bg-coral-100 px-1.5 py-0.5 text-[11px] font-black text-coral-600">
                   错了 {count} 次
                 </span>
                 {/* 间隔状态徽标（SRS 间隔调度，与复习组卷/小程序同规则） */}
                 {due ? (
-                  <span className="rounded-md bg-rose-100 px-1.5 py-0.5 text-[11px] font-black text-rose-600">🔁 今日该练</span>
+                  <span className="rounded-md bg-coral-100 px-1.5 py-0.5 text-[11px] font-black text-coral-600">🔁 今日该练</span>
                 ) : (
-                  <span className="rounded-md bg-indigo-100 px-1.5 py-0.5 text-[11px] font-black text-indigo-600">
+                  <span className="rounded-md bg-mist-100 px-1.5 py-0.5 text-[11px] font-black text-mist-600">
                     🌙 {nextAt.slice(5)} 该练
                   </span>
                 )}
@@ -260,7 +260,7 @@ export default function WrongBook({ onStartReview, onOpenVariant, onBack }: Wron
                   </button>
                 ))}
               </div>
-              <p className="mt-2 rounded-xl bg-emerald-50 px-3 py-2 text-sm font-bold text-emerald-700">
+              <p className="mt-2 rounded-xl bg-sage-50 px-3 py-2 text-sm font-bold text-sage-700">
                 ✅ 正确答案：{q.options[q.answer]}
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-gray-500">💡 {q.explain}</p>
@@ -270,7 +270,7 @@ export default function WrongBook({ onStartReview, onOpenVariant, onBack }: Wron
                     sfx.click()
                     onOpenVariant(q.id)
                   }}
-                  className="rounded-full bg-violet-100 px-3.5 py-1.5 text-xs font-black text-violet-700 transition-transform active:scale-90"
+                  className="rounded-full bg-lilac-100 px-3.5 py-1.5 text-xs font-black text-lilac-700 transition-transform active:scale-90"
                 >
                   🔬 举一反三
                 </button>
