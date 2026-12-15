@@ -154,7 +154,7 @@ export const QUESTIONS: Record<string, Question[]> = {
     { id: 'ztc3-8', type: 'choice', q: '尝出酸甜苦辣用的"舌头"在：', options: ['mouth 嘴巴里', 'nose 鼻子上', 'ear 耳朵里', 'hand 手上'], answer: 0, explain: 'tongue 舌头藏在嘴巴 mouth 里，taste 尝味道全靠它。', tag: '身体部位' },
     { id: 'ztc3-9', type: 'choice', q: '读书看图画主要用：', options: ['eyes 眼睛看', 'ears 耳朵听', 'nose 鼻子闻', 'hands 手摸'], answer: 0, explain: 'see 看，用眼睛 eyes；看书、看黑板都要保护好眼睛！', tag: '学习方法' },
     { id: 'ztc3-10', type: 'choice', q: '文具用完以后应该：', options: ['收进铅笔盒放好', '扔在地上', '送给别人', '藏在同学书包里'], answer: 0, explain: 'Put away your pencil case. 收好文具，好习惯让学习更轻松。', tag: '习惯养成' },
-    { id: 'ztc3-11', type: 'choice', q: '装书本的"书包"是：', options: ['schoolbag', 'book', 'pen', 'lunch box'], answer: 1, explain: 'schoolbag 书包，书本、文具都装进去，上学好帮手。', tag: '文具词汇' },
+    { id: 'ztc3-11', type: 'choice', q: '装书本的"书包"是：', options: ['book', 'schoolbag', 'pen', 'lunch box'], answer: 1, explain: 'schoolbag 书包，书本、文具都装进去，上学好帮手。', tag: '文具词汇' },
     { id: 'ztc3-12', type: 'choice', q: '写字画画用的"手"是：', options: ['foot', 'head', 'hand', 'leg'], answer: 2, explain: 'hand 手，写字、画画、做手工都靠它。', tag: '身体部位' },
     { id: 'ztc3-13', type: 'choice', q: '听声音用耳朵，看东西用：', options: ['eyes', 'nose', 'mouth', 'hands'], answer: 0, explain: 'eye→eyes 眼睛，look 看一看，看书、看黑板都用眼睛。', tag: '身体部位' },
     { id: 'ztc3-14', type: 'choice', q: '上课听讲，要用耳朵仔细：', options: ['look 看', 'touch 摸', 'smell 闻', 'listen 听'], answer: 3, explain: 'listen 听，Listen carefully! 认真听讲才能学到本领。', tag: '学习方法' },

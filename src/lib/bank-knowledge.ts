@@ -1,6 +1,6 @@
-// 同步学习·单元核心知识点数据（Task 46 建，Task 47/48 补五上，Task 50-R9 补六年级与五上英语，Task 50-R10 补五下 8 科与四年级上下册 16 科）
-// 当前覆盖 50 科 413 单元键：四年级上下册 16 科 + 五年级上下册 16 科 + 六年级上下册 18 科
-// 数据生产管线：scripts/knowledge_out/<subjectId>.ts 纯数据块 → scripts/assemble_knowledge.js 汇编（键覆盖校验+重复键检测）→ scripts/audit_knowledge.ts 审计
+// 同步学习·单元核心知识点数据（Task 46 建，Task 47/48 补五上，Task 50-R9 补六年级与五上英语，Task 50-R10 补五下 8 科与四年级上下册 16 科，Task 50-R11 补三年级上下册 16 科）
+// 当前覆盖 66 科 551 单元键：三年级上下册 16 科 + 四年级上下册 16 科 + 五年级上下册 16 科 + 六年级上下册 18 科
+// 数据生产管线：tools/knowledge_out/<subjectId>.ts 纯数据块 + SPEC.md 规范 → tools/knowledge_out/assemble_knowledge.mjs 汇编（键覆盖校验+重复键检测）→ tools/knowledge_out/audit_knowledge.mjs 审计
 // 需求：同步学习视图为「当前选择学科已解锁单元」显示核心知识点——
 // 语文含重点字词、语句；数学含计算方法、几何公式；英语含重点词汇、语法和句型。
 // 结构按「分组标签 + 条目」设计（标签按学科语义自定义，渲染层不区分学科），
@@ -22,7 +22,11 @@
 //   （scripts/knowledge_out/ 20 科数据块 + scripts/assemble_knowledge.js 汇编拼入），
 //   英语分组在四标签基础上按单元增设「习惯·养成」，数学复习/总复习单元写全册要点回顾式条目，
 //   沪教五四 math54/math54b/english6/english6b 按预备年级教材实际内容（有理数/一次方程等）。
-// 其余科目（一至四年级全部上下册与五下）暂无数据，知识点区不渲染，页面零变化。
+// - 三年级全部上下册 16 科（六三/五四两学制，统编语文/沪教/人教/北师大/苏教数学/沪教/PEP/外研英语）：
+//   Task 50-R11 补齐——8 个子代理并行逐题库逐单元提取归纳（tools/knowledge_out/ 16 科数据块+SPEC 规范
+//   +assemble_knowledge.mjs 汇编拼入），分组沿用各科标签族；复习/总复习/学期大闯关/Revision/Story time
+//   单元写全册要点回顾式条目；连带修复 14 处题库 answer 下标与解析不符（tools/fix_grade3_answer_text.mjs，选项换位）。
+// 其余科目（一、二年级全部上下册 32 科）暂无数据，知识点区不渲染，页面零变化。
 
 export interface KnowledgeGroup {
   /** 分组标签：英语「重点词汇 / 语法·句型 / 语音 / 故事·文化（/ 习惯·养成）」；语文「重点字词 / 语句·理解 / 作家·作品 / 方法·拓展」；数学「计算方法 / 公式·概念 / 易错提醒 / 常用结果·应用 / 概念·要点 / 方法·要点」 */
@@ -12841,6 +12845,4295 @@ export const UNIT_KNOWLEDGE: Record<string, KnowledgeGroup[]> = {
         'London 伦敦是英国的首都，Big Ben 大本钟是伦敦的标志建筑',
         '明信片写上问候祝福、贴好邮票就能寄出，不用装信封；写清地址和名字才能送到',
         '文明出游：用照片和明信片分享美好，不刻字、不摘花、不乱喂动物',
+      ],
+    },
+  ],
+  'chinese3:u1': [
+    {
+      label: '重点字词',
+      items: [
+        '假 jiǎ（真假）· jià（放假、请假）——多音字按意思定音，「放假」读 fàng jià',
+        '颇 pō（一声）：「景颇族」的「颇」，不要读成 pó',
+        '晨：日字旁，与太阳有关——「早晨」就是太阳升起的时候',
+        '绒：绞丝旁，与丝线有关——开着绒球花和太阳花的小路写出了边疆小学的美'
+      ],
+    },
+    {
+      label: '语句·理解',
+      items: [
+        '「从山坡上，从坪坝里，从一条条开着绒球花和太阳花的小路上，走来了许多小学生。」（各民族的孩子从四面八方走向学校）',
+        '「窗外十分安静，树枝不摇了，鸟儿不叫了，蝴蝶停在花朵上，好像都在听同学们读课文。」（用景物的安静衬托同学们读书认真）',
+        '「雷云拍着大手。」（把雷云当作人来写——拟人，像在为花孩子们鼓掌）',
+        '「学问学问，不懂就要问。为了弄清楚道理，就是挨打也值得。」（弄清道理比挨打更重要——勤学好问）'
+      ],
+    },
+    {
+      label: '作家·作品',
+      items: [
+        '《花的学校》：印度诗人泰戈尔，选自《新月集》——把花儿想象成跳舞、狂欢的孩子',
+        '《不懂就要问》：孙中山小时候在私塾读书，壮着胆子请先生讲课文',
+        '《大青树下的小学》：傣族、景颇族、阿昌族、德昂族小学生一起上课、跳孔雀舞、摔跤的边疆小学'
+      ],
+    },
+  ],
+  'chinese3:u2': [
+    {
+      label: '重点字词',
+      items: [
+        '橙 chéng（二声）：橙红色是秋天橘子的颜色，不要读成 dèng',
+        '熨 yù（熨帖：落叶平整地粘在水泥道上）· yùn（熨斗）——多音字',
+        '促织＝蟋蟀：「知有儿童挑促织」写小孩夜里提灯捉蟋蟀',
+        '擎雨盖＝像伞一样撑开的荷叶：「荷尽已无擎雨盖」写深秋景象',
+        '「坐」在古诗中当「因为」讲：「停车坐爱枫林晚」＝因为爱枫林而停车'
+      ],
+    },
+    {
+      label: '语句·理解',
+      items: [
+        '「停车坐爱枫林晚，霜叶红于二月花。」（因为喜爱傍晚的枫林停下车——深秋红叶比二月春花还红艳）',
+        '「萧萧梧叶送寒声，江上秋风动客情。」（梧叶声声送来寒意，江上秋风勾起客居他乡的思乡之情）',
+        '「荷尽已无擎雨盖，菊残犹有傲霜枝。」（荷花谢尽荷叶枯，菊花残了还有傲霜挺立的枝条——赞美坚强不屈）',
+        '「一年好景君须记，最是橙黄橘绿时。」（一年最好的景致要记住——正是橙黄橘绿的秋末冬初）',
+        '「秋天的雨，是一把钥匙。」（把秋雨比作钥匙，轻轻打开了秋天的大门——比喻）'
+      ],
+    },
+    {
+      label: '作家·作品',
+      items: [
+        '《山行》——唐代杜牧，「霜叶红于二月花」写深秋枫林',
+        '《夜书所见》——宋代叶绍翁，借梧叶秋风写客居他乡的思乡之情',
+        '《赠刘景文》——宋代苏轼（号东坡居士），借秋末景色勉励朋友保持乐观'
+      ],
+    },
+    {
+      label: '方法·拓展',
+      items: [
+        '比喻识别：把法国梧桐的落叶比作「金色巴掌」、把银杏叶比作「小扇子」——写出叶子的样子和作用',
+        '拟人识别：把秋雨当作人来写——它是「神奇的魔术师」，把颜色分给大家',
+        '秋天常识：大雁飞往温暖的南方过冬；黄叶「唰唰」是道别的话音，蟋蟀「蛐蛐」也是秋的声音'
+      ],
+    },
+  ],
+  'chinese3:u3': [
+    {
+      label: '重点字词',
+      items: [
+        '犟 jiàng（四声）：固执、不轻易改变主意——「犟龟」陶陶认准目标不放弃',
+        '蛛 zhū（一声）：虫字旁，与虫子有关——蜘蛛是一种会结网的小动物',
+        '鹃 juān（一声）：鸟字旁——杜鹃是一种鸟，不要读成 quān',
+        '缺陷＝欠缺、不完备的地方：小狗不会叫就是它的「缺陷」'
+      ],
+    },
+    {
+      label: '语句·理解',
+      items: [
+        '「好了，我到了倒下的时候了！」（老屋反复说的话——每次说完都有小动物来求助，老屋又答应「再站一会儿」）',
+        '老屋先后让小猫安心睡觉、老母鸡安心孵蛋、小蜘蛛安心织网讲故事——总也倒不了，因为它善良、乐于助人',
+        '犟龟陶陶错过了狮王二十八世的庆典，却赶上了狮王二十九世的盛大庆典——坚持就有收获',
+        '《小狗学叫》：小狗先跟小公鸡学喔喔叫（被狐狸笑话），又跟杜鹃学咕咕叫（被猎人发现）'
+      ],
+    },
+    {
+      label: '方法·拓展',
+      items: [
+        '预测要有依据：借助题目、插图、故事情节和生活经验猜一猜，再边读边验证和修正',
+        '预测和课文不一样很正常：及时调整想法继续读——预测是为了帮助理解，不是为了猜中',
+        '从题目预测：看到「犟」字可猜到陶陶认准目标、坚持到底',
+        '反复出现的情节是线索：「要倒了」的话每次出现都有小动物来——可预测老屋还会帮助别人'
+      ],
+    },
+  ],
+  'chinese3:u4': [
+    {
+      label: '重点字词',
+      items: [
+        '稍 shāo（稍微：数量少或程度浅）——不要读成 shào',
+        '豫 yù（四声）：「犹豫」＝拿不定主意——蚂蚁队长面对奶酪渣曾犹豫'
+      ],
+    },
+    {
+      label: '语句·理解',
+      items: [
+        '张三劈面撞见神仙得到宝葫芦，李四游到龙宫得到，王五和赵六也各有机缘——他们要什么有什么，过上了好日子',
+        '宝葫芦变出来的东西都是「偷」来的，王葆并不快乐——幸福要靠自己的劳动，不能不劳而获',
+        '红头在牛肚子里的旅行路线：牛嘴→第一个胃→第二个胃→牛嘴，最后被青头救出',
+        '蚂蚁队长下令搬运奶酪不准偷吃，自己忍住不吃，把奶酪渣让给年龄最小的蚂蚁——纪律严明又有爱心'
+      ],
+    },
+    {
+      label: '作家·作品',
+      items: [
+        '快乐读书吧「在那奇妙的王国里」推荐童话：叶圣陶《稻草人》、安徒生《安徒生童话》、《格林童话》',
+        '《稻草人》是我国作家叶圣陶创作的童话，通过稻草人的所见所闻展现劳动人民的苦难和善良'
+      ],
+    },
+    {
+      label: '方法·拓展',
+      items: [
+        '读童话的方法：发挥想象，边读边想象画面，跟着主人公一起经历奇妙的事情',
+        '牛是反刍动物、共有四个胃：把吞下的草送回嘴里细细咀嚼——正是这个知识救了红头',
+        '危险面前不慌张：青头隔着肚皮鼓励红头、用反刍知识帮它脱险——真挚的友情要互相帮助'
+      ],
+    },
+  ],
+  'chinese3:u5': [
+    {
+      label: '重点字词',
+      items: [
+        '拢 lǒng（三声）：「合拢」＝合到一起——蒲公英花合拢，草地就变绿',
+        '翠 cuì（四声）：翠鸟羽毛青绿色、善于捕鱼——不要读成 cuī'
+      ],
+    },
+    {
+      label: '语句·理解',
+      items: [
+        '「它冲进水里不见了……衔起小鱼，站在船头，一口把小鱼吞下去。」（冲、衔、站、吞——翠鸟捕鱼又快又准）',
+        '「我看见一只彩色的小鸟站在船头」，还有一张红色的长嘴——先观察外形，再观察捕鱼的动作',
+        '蒲公英的花瓣张开时草地是金色的，合拢时是绿色的；中午张开、早晨和傍晚合拢',
+        '「我」起得很早去钓鱼、中午回家、傍晚再看——不同时间的连续观察才发现草地变色的秘密'
+      ],
+    },
+    {
+      label: '方法·拓展',
+      items: [
+        '观察要有顺序：先外形（彩色羽毛、红色长嘴）后动作（捕鱼），由静到动',
+        '用一连串动词写动作：冲、飞、衔、吞把翠鸟捕鱼的敏捷写得活灵活现',
+        '观察植物看颜色、形状、大小、气味，还要连续观察它的生长变化',
+        '观察日记写清楚：什么时间观察、观察什么、有什么变化，再写自己的发现和感受',
+        '本单元是习作单元：留心观察周围的事物，习作「我们眼中的缤纷世界」'
+      ],
+    },
+  ],
+  'chinese3:u6': [
+    {
+      label: '重点字词',
+      items: [
+        '参 shēn（海参）· cān（参加）——多音字按词定音',
+        '结 jié（成群结队、结网）· jiē（结实、结巴）——多音字按意思定音',
+        '富饶＝物产丰富；瑰丽＝异常美丽；璀璨＝光彩鲜明、非常耀眼'
+      ],
+    },
+    {
+      label: '语句·理解',
+      items: [
+        '「西沙群岛一带海水五光十色，瑰丽无比」（海底高低不平、海水有深有浅，从海面看色彩就不同）',
+        '海底的鱼「有的全身布满彩色的条纹，有的头上长着一簇红缨」——海里一半是水，一半是鱼',
+        '小兴安岭「是一座美丽的大花园，也是一座巨大的宝库」——四季景色诱人、物产丰富',
+        '海滨小城：庭院树多、公园有榕树、街道用细沙铺成，踩上去咯吱咯吱地响——美丽又整洁',
+        '香港是亚太地区的航运中心、贸易中心和金融中心，被称为「东方之珠」'
+      ],
+    },
+    {
+      label: '方法·拓展',
+      items: [
+        '写景的顺序：《美丽的小兴安岭》按春、夏、秋、冬的时间顺序写；《海滨小城》先写大海海滩，再写庭院、公园和街道',
+        '习作「这儿真美」：围绕一个意思写，抓住景物的颜色、形状、数量等特点，用上平时积累的好词'
+      ],
+    },
+  ],
+  'chinese3:u7': [
+    {
+      label: '重点字词',
+      items: [
+        '妙：女字旁，本义与美好有关——「美妙」形容声音好听、感受美好',
+        '琴：上下结构，上面两个「王」、下面「今」——写字时上下两部分要紧凑',
+        '潋滟＝水波流动、波光闪动的样子——「水光潋滟晴方好」写晴天西湖'
+      ],
+    },
+    {
+      label: '语句·理解',
+      items: [
+        '「天门中断楚江开，碧水东流至此回。」（长江冲开天门山，碧水东流到此回旋——雄伟壮丽）',
+        '「两岸青山相对出」（一个「出」字把静止的青山写活，好像迎面向诗人走来）',
+        '「欲把西湖比西子，淡妆浓抹总相宜。」（把西湖比作美女西施——晴天雨天都很美）',
+        '「返景入深林，复照青苔上。」（夕阳余晖映入幽深的树林、照在青苔上——山林空寂幽静）',
+        '「遥望洞庭山水翠，白银盘里一青螺。」（洞庭湖比作白银盘，君山比作青螺——山水秀丽、宁静和谐）'
+      ],
+    },
+    {
+      label: '作家·作品',
+      items: [
+        '《望天门山》——唐代李白，写天门山雄伟秀丽、长江奔腾壮阔',
+        '《饮湖上初晴后雨》——宋代苏轼，写西湖晴雨皆美',
+        '《望洞庭》——唐代刘禹锡，把洞庭湖比作白银盘、君山比作青螺',
+        '《鹿柴》——唐代王维，写空山深林的空寂幽静'
+      ],
+    },
+    {
+      label: '方法·拓展',
+      items: [
+        '总起句：每个自然段第一句话概括全段意思（如「风，是大自然的音乐家」），后面的内容围绕它具体写',
+        '《大自然的声音》里风和水都是「大自然的音乐家」，动物才是「大自然的歌手」',
+        '《读不完的大书》：高远的天空、广阔的大地藏着无穷的奥秘和无尽的乐趣，怎么读也读不完',
+        '习作「我有一个想法」：先写身边的现象，再写自己的看法，最后可以提出改进的建议'
+      ],
+    },
+  ],
+  'chinese3:u8': [
+    {
+      label: '重点字词',
+      items: [
+        '蔑 miè（四声）：「轻蔑」＝轻视、看不起',
+        '迅 xùn（四声）：「迅速」＝很快——「迅」和「讯」读音相同、字形不同',
+        '文言字词：「庭」＝庭院，「皆」＝全、都，「之」代指瓮（水缸）'
+      ],
+    },
+    {
+      label: '语句·理解',
+      items: [
+        '「群儿戏于庭，一儿登瓮，足跌没水中。」（一群小孩子在庭院玩耍，一个登上瓮，失足落进水里）',
+        '「众皆弃去，光持石击瓮破之。」（别的孩子都跑了，司马光拿起石头砸破瓮，让水流出来救人）',
+        '司马光的办法好在哪里：让水离开人（砸破缸放水）——沉着冷静，遇到危险要动脑筋',
+        '白求恩在齐会战斗中把手术台当作阵地：敌机轰炸、炮弹落在小庙旁，仍镇定地做手术，连续工作了 69 个小时',
+        '童第周 17 岁才进中学，第一学期期末平均成绩只有 45 分；他天不亮就起来读书，终于赶了上来'
+      ],
+    },
+    {
+      label: '作家·作品',
+      items: [
+        '《司马光》——小学阶段的第一篇文言文，只有三十来个字，语言简洁',
+        '《手术台就是阵地》——写加拿大医生白求恩的故事',
+        '《一个粗瓷大碗》——写抗日英雄赵一曼：把粗瓷大碗留给伤员盛饭，自己吃野菜充饥',
+        '《一定要争气》——写童第周在比利时完成剥除青蛙卵外膜的实验，为中国人争了气'
+      ],
+    },
+    {
+      label: '方法·拓展',
+      items: [
+        '遇到危险不慌张、动脑筋想办法——像司马光那样沉着勇敢',
+        '习作「那次经历真难忘」：选自己真实的经历，按事情发展顺序写清经过，重点写难忘的原因和感受'
+      ],
+    },
+  ],
+  'chinese3b:u1': [
+    {
+      label: '语句·理解',
+      items: [
+        '「泥融飞燕子，沙暖睡鸳鸯。」（《绝句》——春暖花开，燕子衔泥筑巢，鸳鸯安然入睡）',
+        '「竹外桃花三两枝，春江水暖鸭先知。」（苏轼《惠崇春江晚景》——江水一暖，鸭子最先感觉到）',
+        '「梅子黄时日日晴，小溪泛尽却山行。绿阴不减来时路，添得黄鹂四五声。」（曾几《三衢道中》——乘船到溪尽头改走山路，一路绿荫黄鹂）',
+        '「荷叶挨挨挤挤的，像一个个碧绿的大圆盘。」（把荷叶比作大圆盘——比喻，托出白荷花）',
+        '「一身乌黑的羽毛，一对轻快有力的翅膀，加上剪刀似的尾巴，凑成活泼的小燕子。」（写外形有顺序：羽毛→翅膀→尾巴）'
+      ],
+    },
+    {
+      label: '作家·作品',
+      items: [
+        '《惠崇春江晚景》——宋代苏轼，为画题的诗',
+        '《三衢道中》——宋代诗人曾几，记下他出游的愉快心情'
+      ],
+    },
+    {
+      label: '方法·拓展',
+      items: [
+        '比喻识别：「剪刀似的尾巴」（燕子的尾巴像剪刀）、「一池荷花像一大幅活的画」',
+        '白荷花「冒出来」：一个「冒」字写出荷花生机勃勃、争先恐后地长出来',
+        '蜻蜓：薄膜似的翅膀，长着一双复眼，视觉非常灵敏——昆虫里的「千里眼」',
+        '《昆虫备忘录》：把蜻蜓、瓢虫、蚂蚱这些有趣的小昆虫都记下来——留心观察小生灵'
+      ],
+    },
+  ],
+  'chinese3b:u2': [
+    {
+      label: '重点字词',
+      items: [
+        '奚落：用尖刻的话数落别人，让人难堪——铁罐天天奚落陶罐',
+        '谦虚＝虚心不自满；傲慢＝看不起别人、没有礼貌',
+        '「守株待兔」的「株」指树桩——兔子撞死在树桩上'
+      ],
+    },
+    {
+      label: '语句·理解',
+      items: [
+        '《守株待兔》：兔子撞死在树桩上，农夫白捡后放下农具天天守着等——兔子再也没来，田里的庄稼全荒了',
+        '《陶罐和铁罐》：铁罐仗着坚硬天天奚落陶罐；许多年后陶罐光洁、朴素、美观成为文物，铁罐却连影子也没找到',
+        '《鹿角和鹿腿》：鹿先夸角美丽、抱怨腿细；逃命时角被树枝挂住差点送命，四条难看的腿却让它狮口逃生',
+        '《池子与河流》：池子贪图安逸渐渐干涸，河流奔流不息被世人尊敬'
+      ],
+    },
+    {
+      label: '作家·作品',
+      items: [
+        '《守株待兔》出自战国末期的《韩非子》——「宋人有耕者，田中有株……」',
+        '本单元四篇寓言：《守株待兔》《陶罐和铁罐》《鹿角和鹿腿》《池子与河流》——小故事藏着大道理'
+      ],
+    },
+    {
+      label: '方法·拓展',
+      items: [
+        '守株待兔的道理：兔子撞树桩只是偶然，把偶然当永远、不劳动就没有收获',
+        '陶罐和铁罐的道理：人人都有长处和短处，要善于看到别人的长处、互相尊重',
+        '鹿角和鹿腿的道理：美丽的东西不一定有用，难看的可能救命——不能只看外表',
+        '池子与河流的道理：才能不利用就要衰退，要发挥才能多做贡献'
+      ],
+    },
+  ],
+  'chinese3b:u3': [
+    {
+      label: '语句·理解',
+      items: [
+        '「爆竹声中一岁除，春风送暖入屠苏。」（王安石《元日》——爆竹声中旧年过去，春风送暖，家家喝屠苏酒迎新年）',
+        '「清明时节雨纷纷，路上行人欲断魂。」（杜牧《清明》——清明细雨纷纷，路上扫墓的人怀念亲人、心情哀伤）',
+        '「独在异乡为异客，每逢佳节倍思亲。」（王维《九月九日忆山东兄弟》——独自客居他乡，每逢佳节加倍思念亲人）',
+        '「遥知兄弟登高处，遍插茱萸少一人。」（想到兄弟重阳登高插茱萸，少了的正是诗人自己）'
+      ],
+    },
+    {
+      label: '作家·作品',
+      items: [
+        '《元日》——宋代王安石（写春节）；《清明》——唐代杜牧（写清明节）',
+        '《九月九日忆山东兄弟》——唐代王维（写重阳节思念亲人）',
+        '《赵州桥》——隋朝石匠李春设计并参加建造，在河北赵县的洨河上',
+        '《一幅名扬中外的画》——北宋张择端的《清明上河图》'
+      ],
+    },
+    {
+      label: '方法·拓展',
+      items: [
+        '造纸术是我国古代四大发明之一（造纸术、印刷术、指南针、火药）',
+        '东汉蔡伦改进造纸术：用树皮、麻头、破布等便宜的原料，纸容易得到、价格便宜',
+        '文字载体的顺序：先刻在龟甲、兽骨上→后来写在竹片、木片上→再后来才有纸',
+        '赵州桥雄伟、坚固、美观：没有桥墩，只有一个拱形大桥洞和四个小桥洞——发大水时小桥洞排水、减轻冲击力',
+        '赵州桥栏板刻着相互缠绕的龙、飞龙、双龙戏珠；《清明上河图》画了汴梁热闹街市上的五百多个人物'
+      ],
+    },
+  ],
+  'chinese3b:u4': [
+    {
+      label: '重点字词',
+      items: [
+        '欣然怒放：愉快地盛开——「下午三点，万寿菊欣然怒放」',
+        '争奇斗艳：竞相开放，比谁开得美'
+      ],
+    },
+    {
+      label: '语句·理解',
+      items: [
+        '「凌晨四点，牵牛花吹起了紫色的小喇叭；下午三点，万寿菊欣然怒放。」（不同的花开放时间不同——把花当作人来写）',
+        '昙花晚上九点左右「含笑一现」；植物学家把不同时间开放的花种在一起，组成会报时的「花钟」',
+        '《小虾》：缸里的小虾稍有动静就蹦出水面；受了刺激「全身一阵暗，一阵亮」，还抡起钳子厮打'
+      ],
+    },
+    {
+      label: '作家·作品',
+      items: [
+        '《蜜蜂》——法国昆虫学家法布尔的作品，写他做实验证明蜜蜂有辨认方向的能力',
+        '本单元三篇课文《花钟》《蜜蜂》《小虾》，都来自对身边事物的留心观察与发现'
+      ],
+    },
+    {
+      label: '方法·拓展',
+      items: [
+        '花开时间不同的原因：与温度、湿度、光照和昆虫活动时间有关——有的花要靠昆虫传粉',
+        '法布尔的实验法：捉二十只蜜蜂做白色记号→带到两里半外放飞→数飞回来的（十七只飞回来了）',
+        '蜜蜂靠什么辨认方向？不是超常的记忆力——法布尔说这是「无法解释的本能」',
+        '光空想得不到真知：像法布尔那样亲自观察和实验，才有新发现'
+      ],
+    },
+  ],
+  'chinese3b:u5': [
+    {
+      label: '语句·理解',
+      items: [
+        '小真的长头发：能从桥上钓鱼、甩出去套住牛角、洗完晾在树上，晚上还能裹着当被子睡',
+        '「我」变成一棵树后，树上长出三角形、正方形、圆形等各种形状的鸟窝，小鸟、松鼠、小兔子、刺猬都住了进来',
+        '妈妈把好吃的分给树上的小动物们；「我」馋得口水顺着树根流下来，小动物们还以为下雨了',
+        '最后是妈妈一眼认出了变成树的「我」——妈妈最懂自己的孩子'
+      ],
+    },
+    {
+      label: '方法·拓展',
+      items: [
+        '本单元是习作单元：走进想象的世界，感受想象的神奇——大胆想象让文章更有趣',
+        '大胆想象的做法：把自己想象成别的东西（变成一棵树、一条鱼），或让事物拥有神奇本领（头发长到能钓鱼）',
+        '想象可以突破现实：小真的头发其实很短，长头发全是她大胆想象出来的',
+        '分清想象与现实：树上滴答滴答的「水滴」是「我」流的口水，不是雨'
+      ],
+    },
+  ],
+  'chinese3b:u6': [
+    {
+      label: '语句·理解',
+      items: [
+        '「垂柳把溪水当作梳妆的镜子，山溪像绿玉带一样平静。」（比喻＋拟人：山溪比作绿玉带，垂柳像人照镜子）',
+        '「扑腾一声人影碎了」（鱼儿上钩蹦出水面，把水中的人影晃碎了——钓上大银鱼的快乐）',
+        '「那一个个轻清脆丽的小球，像一串美丽的梦。」（把肥皂泡比作美丽的梦——比喻）',
+        '《剃头大师》：「我」用剪刀给小沙剃头越剪越糟，最后小沙只好去理发店剃了个光头；小沙最怕的「害人精」是理发店拿剃刀的老师傅',
+        '《童年的水墨画》三个场景：溪边钓鱼、江上戏水、林中采蘑菇——三幅「水墨画」画出多彩童年'
+      ],
+    },
+    {
+      label: '作家·作品',
+      items: [
+        '《肥皂泡》——冰心的散文，写小时候吹肥皂泡的游戏',
+        '《我不能失信》——宋庆龄小时候的故事：答应教小珍叠花篮，宁可不去伯伯家看鸽子也不失信'
+      ],
+    },
+    {
+      label: '方法·拓展',
+      items: [
+        '比喻和夸张要分清：「山溪像绿玉带一样平静」是比喻，不是夸张',
+        '吹肥皂泡的方法：把用剩的碎肥皂放在碗里加水搅和，用竹笔管蘸着黏稠的肥皂水慢慢吹；借着扇子的轻风，泡泡飞过山去、渡过海去',
+        '「人而无信，不知其可」——答应别人的事就要做到，做诚实守信的孩子'
+      ],
+    },
+  ],
+  'chinese3b:u7': [
+    {
+      label: '语句·理解',
+      items: [
+        '天空的珍藏：日出、云彩、雨点、落日、群星；大地的珍藏：生长的植物、成熟的果实（《我们奇妙的世界》）',
+        '「海底真是个景色奇异、物产丰富的世界。」（总结全文的中心句，概括海底世界的两大特点）',
+        '火烧云的颜色：红彤彤、金灿灿、半紫半黄、半灰半百合色、葡萄灰、梨黄、茄子紫——还有些说也说不出来',
+        '火烧云的形状：一会儿像跪着的马，忽然来了条大狗，接着又是一头大狮子——变化又多又快',
+        '霞光照得小孩子的脸红红的，大白狗变成红的，红公鸡变成金的了'
+      ],
+    },
+    {
+      label: '作家·作品',
+      items: [
+        '《火烧云》——女作家萧红，笔下的火烧云变化极多',
+        '本单元三篇课文：《我们奇妙的世界》《海底世界》《火烧云》——看天空大地、海底和云霞的奇妙'
+      ],
+    },
+    {
+      label: '方法·拓展',
+      items: [
+        '写形状变化用表示时间短的词语：「一会儿」「忽然」「接着」——写出火烧云变化之快',
+        '海底动物各有各的活动方法：海参靠肌肉伸缩爬行（每小时四米）；梭子鱼每小时游几十千米、比普通的火车还快；乌贼和章鱼向前喷水、靠水的反推力后退',
+        '海面波涛澎湃，海底依然宁静：最大的风浪也只能影响海面以下几十米深',
+        '深海有带发光器官的深水鱼，光点像闪烁的星星；最小的单细胞海藻要用显微镜才能看清楚',
+        '世界上奇妙的事物是无穷的：只要仔细观察、寻找，就能从极普通的事物中找到美'
+      ],
+    },
+  ],
+  'chinese3b:u8': [
+    {
+      label: '语句·理解',
+      items: [
+        '《慢性子裁缝和急性子顾客》：急性子顾客冬天想做棉袄，慢性子裁缝却说「明年冬天再来取」；顾客三次改主意（棉袄→夹袄→短袖衬衫→春装），裁缝却连布料还没裁',
+        '《漏》：老虎和贼都把「漏」当成可怕的怪物，吓得魂飞魄散；其实「漏」只是屋顶漏雨——自己吓自己闹了笑话',
+        '《方帽子店》：方帽子戴着不舒服，孩子们做出圆圆的帽子；后来大家都改戴圆帽子，方帽子被淘汰',
+        '《枣核》：枣核一出生只有枣核那么大，却蹦到县官的胡子上荡秋千，戏弄县官还赶回了牲口'
+      ],
+    },
+    {
+      label: '作家·作品',
+      items: [
+        '《漏》——流传很广的中国民间故事，语言夸张有趣，越读越好笑',
+        '《枣核》——民间故事：聪明的枣核个子小、本领大，人人夸'
+      ],
+    },
+    {
+      label: '方法·拓展',
+      items: [
+        '急性子×慢性子的对比：急性子一变再变没有定力，慢性子磨磨蹭蹭误了事——做事要认真又及时，有计划有节奏',
+        '《方帽子店》的道理：不改变就会被淘汰；孩子们敢想敢做，日子才越过越好',
+        '《枣核》的道理：本领不在于个子大小——个子小小也能有大本领'
+      ],
+    },
+  ],
+  'english3:fst': [
+    {
+      label: '重点词汇',
+      items: [
+        '四季单词：spring 春天、summer 夏天、autumn 秋天、winter 冬天（最冷会下雪），顺序春→夏→秋→冬',
+        '易混数字：five 5 / fifteen 15 / fifty 50；thirteen 13（结尾 teen）/ thirty 30（结尾 ty）',
+        'eight 8：ei 开头、gh 不发音；four 4、five 5、three 3、two 2',
+        '国家名首字母要大写：China 中国、Canada 加拿大、America 美国；Chinese 是中国人/中文，不是国家名'
+      ],
+    },
+    {
+      label: '语音',
+      items: [
+        '字母表共 26 个字母，从 Aa 到 Zz，最后四个是 W, X, Y, Z——多背字母表、唱字母歌',
+        '字母 B、C、D 的读音都以 /iː/ 结尾：B /biː/、C /siː/、D /diː/',
+        '字母 F /ef/、M /em/ 的读音以 /e/ 开头；A、H、J 的读音里含 /eɪ/，与 /e/ 不同'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'We are Chinese. 我们是中国人',
+        'We are from Canada. 我们来自加拿大（Canada 是加拿大，China 才是中国）'
+      ],
+    },
+  ],
+  'english3:f1': [
+    {
+      label: '重点词汇',
+      items: [
+        'school 学校 / classmate 同班同学（class 班级＋mate 伙伴）/ teacher 老师（teach 教＋er 的人）',
+        'read 阅读 / study 学习 / book 书 / friend 朋友：We are good friends. 我们是好朋友',
+        'quietly 安静地：read quietly 安静地读书'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'What is your goal? 你的目标是什么？回答：My goal is to read ten books. 我的目标是读十本书',
+        'want to＋动词原形＝想做某事：I want to read more books. 我想读更多的书',
+        '介绍自己用 I am…：I am a new student in Class 3. 我是三班的一名新生',
+        'can＋动词原形：My friend can play basketball. 我的朋友会打篮球'
+      ],
+    },
+    {
+      label: '语音',
+      items: [
+        'b 读 /b/：book、bag、big 开头的 b 都读 /b/',
+        '听音辨词：book 与 bag 开头都读 /b/；dog 开头读 /d/，cat 开头读 /k/，map 开头读 /m/'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '开学遇见新同学打招呼：Hello! Nice to meet you. 你好，很高兴认识你',
+        '图书馆阅读时间要 read quietly（安静地读书），不跑不喊'
+      ],
+    },
+  ],
+  'english3:f2': [
+    {
+      label: '重点词汇',
+      items: [
+        '本领词：draw 画画 / dance 跳舞 / sing 唱歌 / run 跑步 / jump 跳',
+        'tell a story 讲故事（复数 stories）/ use the computer 使用电脑',
+        'proud 骄傲的：Proud of you! 为你骄傲！'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'be good at（擅长）后接动词 ing：I am good at drawing. 我擅长画画 / I am good at singing. 我擅长唱歌',
+        'can＋动词原形：She can jump very high. 她能跳得很高',
+        '夸人要用对动词：You draw very well! 你画得真好 / You sing very well! 你唱得真好'
+      ],
+    },
+    {
+      label: '语音',
+      items: [
+        'd 读 /d/（振动声带）：dance、dog、dad 开头的 d 都读 /d/',
+        '与 dance 开头读音相同的是 dog（都读 /d/）；cat 开头读 /k/，good 开头读 /g/'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '同学进步了要真诚夸奖：Proud of you! 为你骄傲！',
+        '朋友赛跑摔倒了要关心（Are you OK?），不能嘲笑他'
+      ],
+    },
+  ],
+  'english3:f3': [
+    {
+      label: '重点词汇',
+      items: [
+        'garden 花园 / flower 花 / vegetable 蔬菜：tomato 西红柿、carrot 胡萝卜都是蔬菜',
+        'plant 一词两用：名词「植物」、动词「种植」：We plant flowers in the garden. 我们在花园里种花',
+        'orange tree 橘子树；胡萝卜是根长在泥土里，西红柿是果实长在藤上'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        '近处用 this（这个），远处用 that（那个）：This is a carrot. 这是一根胡萝卜 / What is that? It is a tree. 那是一棵树',
+        'welcome to＋地点＝欢迎来到：Welcome to our garden! 欢迎来到我们的花园',
+        'There are many flowers in the garden. 花园里有许多花（many 许多）',
+        'The flowers are beautiful. 这些花真美（多朵花是复数，用 are）'
+      ],
+    },
+    {
+      label: '语音',
+      items: [
+        'g 读 /g/：garden、go、good 里 g 都读 /g/；giraffe 里 g 读 /dʒ/ 是特例',
+        '与 garden 开头读音相同的是 good（都读 /g/）；carrot 开头读 /k/，tiger 开头读 /t/'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '植物生长需要水和阳光，花园里的花和蔬菜要常常浇水',
+        '公园里的花是给大家一起欣赏的，不能随便摘'
+      ],
+    },
+  ],
+  'english3:f4': [
+    {
+      label: '重点词汇',
+      items: [
+        'water 水 / river 河 / lake 湖 / sea 海：水在河里流，在海里汇合',
+        'cloud 云 / rain 雨 / snow 雪 / ice 冰：雪和冰都是水的样子',
+        'water vapour 水蒸气：水受热变成水蒸气升上天空'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'Where does the rain come from? 雨从哪里来？It comes from the clouds. 它来自云',
+        'come from 用法：主语是 I 时用 come from；主语是 he/she/it（如 the rain）时用 comes from'
+      ],
+    },
+    {
+      label: '语音',
+      items: [
+        's 读 /s/：sea、snow、sun 开头的 s 都读 /s/',
+        '与 sea 开头读音相同的是 sun（都读 /s/）；zoo 开头读 /z/，moon 开头读 /m/，tree 开头读 /t/'
+      ],
+    },
+    {
+      label: '故事·文化',
+      items: [
+        '水的循环之旅：海/湖水 → 水蒸气 → 云 → 雨 → 又流回江河湖海，循环往复',
+        '冰、水和水蒸气都是水：水遇冷结成冰，受热变成水蒸气，样子不同都是水'
+      ],
+    },
+  ],
+  'english3:f5': [
+    {
+      label: '重点词汇',
+      items: [
+        'chore 家务：do the dishes 洗碗筷 / clean the table 擦桌子',
+        'walk the dog 遛狗（walk 表示「牵着……散步」）',
+        'cook 一词两用：动词「做饭」、名词「厨师」：Dad can cook. 爸爸会做饭 / My mother is a good cook. 我妈妈是个好厨师',
+        'give your seat 让座：公交车上把座位让给老人'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'Let me＋动词原形＝让我来：Let me help you, Dad. 爸爸，让我来帮你 / Let me clean the table. 让我来擦桌子',
+        'Can you help me? 你能帮我吗？肯定回答：Yes, I can. 是的，我能',
+        'help with＋事情＝帮忙做：Help with family chores 帮忙做家务'
+      ],
+    },
+    {
+      label: '语音',
+      items: [
+        'i 在 dish、big、fish 中读短音 /ɪ/；在 like、nice、kite 中读字母音 /aɪ/',
+        '与 dish 里 i 读音相同的是 fish（都读 /ɪ/）；kite、like、nice 里的 i 读 /aɪ/'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '做一个好帮手（Being a good helper）：在家帮忙做家务，在学校也帮助老师和同学',
+        '读家务计划：周二和周四遛狗，一周就遛两次（twice a week）'
+      ],
+    },
+  ],
+  'english3:f6': [
+    {
+      label: '重点词汇',
+      items: [
+        '心情词：happy 高兴 / sad 伤心 / tired 累 / scared 害怕 / excited 兴奋的',
+        'un- 表示「不」：happy → unhappy 不高兴（＝ not happy）',
+        'feel 感觉：I feel bad today. 我今天心情不好 / I feel good today. 我今天感觉很好'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'How do you feel? 你感觉怎么样？回答：I am happy. / I am tired.',
+        'be scared of… 害怕……：Minmin is scared of the big dog. 闵敏怕那条大狗',
+        'was 表示「过去是」：I was scared, but now I am happy. 我原来害怕，现在开心了'
+      ],
+    },
+    {
+      label: '语音',
+      items: [
+        'a 在 happy、bad、sad、cat 中读 /æ/；在 name、cake、game 中读 /eɪ/',
+        '与 happy 里 a 读音相同的是 sad（都读 /æ/）'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '心情没有好坏，要说出来多沟通；生气时先深呼吸冷静，不冲朋友喊叫',
+        '朋友难过时安慰他：Do not be sad. I am here. 别难过，我在呢 / Do not be scared. I am with you. 别害怕，我陪着你'
+      ],
+    },
+  ],
+  'english3:f7': [
+    {
+      label: '重点词汇',
+      items: [
+        '职业词：doctor 医生 / driver 司机 / writer 作家 / chef 厨师 / engineer 工程师 / police officer 警察 / astronaut 宇航员',
+        '-er 构词（做这件事的人）：write 写→writer 作家；drive 开车→driver 司机；teach 教→teacher 老师',
+        '工作地点：doctor 医生在医院看病，chef 厨师在餐厅做饭'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'What do you want to be? 你想做什么工作？回答：I want to be a writer. 我想成为一名作家',
+        'want to be＋a/an＋职业，一个都不能少：I want to be an astronaut. 我想成为一名宇航员 / I want to be a police officer. 我想成为一名警察'
+      ],
+    },
+    {
+      label: '语音',
+      items: [
+        't 读 /t/（清辅音，声带不振动）：teacher、tomato、tiger 开头的 t 都读 /t/',
+        '与 teacher 开头读音相同的是 tiger；dog 开头读 /d/，cat 开头读 /k/，museum 开头读 /m/'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '职业没有高低贵贱，每一种认真工作的职业都值得尊重',
+        '为梦想努力：想当作家就每天多读书、多写字（Work hard for your dream.）'
+      ],
+    },
+  ],
+  'english3:f8': [
+    {
+      label: '重点词汇',
+      items: [
+        '地点词：library 图书馆（看书借书）/ museum 博物馆 / road 马路',
+        '方向词：left 左 / right 右：turn left 左转 / turn right 右转 / go straight 直走',
+        'find the way 认路（find 找到＋way 路，不是「修路」）'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'Walk along the road. 沿着这条路走 / Go straight, then turn right. 先直走再右转',
+        '问路：Excuse me, how can I get to the museum? 打扰一下，我怎么才能到博物馆？/ Where is the museum? 博物馆在哪里？（Where 问地点）',
+        'between…and… 在……和……之间：The museum is between the library and the park. 博物馆在图书馆和公园之间'
+      ],
+    },
+    {
+      label: '语音',
+      items: [
+        'm 读 /m/（嘴巴闭住，鼻子出气）：many、museum、mother 开头的 m 都读 /m/',
+        '与 museum 开头读音相同的是 many；noodles 开头读 /n/，lake 开头读 /l/，rice 开头读 /r/'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '问路先说 Excuse me（打扰一下），得到指路后说 Thank you!',
+        '过马路先看左（left）再看右（right），确认安全再走',
+        '看布告（Notice）：Open 9:00-16:00 表示 9 点到 16 点开放；Closed on Monday 表示周一闭馆'
+      ],
+    },
+  ],
+  'english3:f9': [
+    {
+      label: '重点词汇',
+      items: [
+        'festival 节日 / holiday 假期 / special 特别的 / celebrate 庆祝 / lantern 灯笼',
+        'double 双重的 / ninth 第九：农历九月初九有两个九，所以叫 the Double Ninth Festival'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'We celebrate the Spring Festival with our family. 我们和家人一起庆祝春节',
+        '春节拜年说：Happy New Year! 新年快乐！（过生日才说 Happy birthday!）'
+      ],
+    },
+    {
+      label: '语音',
+      items: [
+        'e 在 festival、help、bed 中读短音 /e/；在 he、we、these 中读 /iː/',
+        '与 festival 里 e 读音相同的是 help（都读 /e/）'
+      ],
+    },
+    {
+      label: '故事·文化',
+      items: [
+        'the Spring Festival 春节：中国最重要的传统节日，全家团聚（get together）吃年夜饭、拜年、拿压岁钱',
+        'the Lantern Festival 元宵节：正月十五，看花灯（lanterns）、猜灯谜、吃汤圆',
+        'the Double Ninth Festival 重阳节：农历九月初九，登高、赏菊，敬老爱老，看望爷爷奶奶'
+      ],
+    },
+  ],
+  'english3:f10': [
+    {
+      label: '重点词汇',
+      items: [
+        'food 食物词：noodles 面条 / pizza 披萨 / sandwich 三明治 / hot dog 热狗 / beef 牛肉（猪肉是 pork）/ bread 面包 / cake 蛋糕',
+        'noodles 常用复数（一碗面里有许多根）：a bowl of noodles 一碗面条',
+        'bread 是日常主食面包，cake 是庆祝时吃的甜蛋糕：过生日吃 birthday cake',
+        'fish and chips 炸鱼薯条：固定说法，chips 末尾的 s 不能丢'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'My favourite food is noodles. 我最喜欢的食物是面条（favourite 最喜欢的）',
+        'I like fish and chips. 我喜欢炸鱼薯条（I 后面用 like，不加 s）'
+      ],
+    },
+    {
+      label: '语音',
+      items: [
+        'n 读 /n/（舌尖抵上齿龈，鼻子出气）：noodles、new、nice 开头的 n 都读 /n/',
+        '与 noodles 开头读音相同的是 nice；milk 开头读 /m/，like 开头读 /l/，rice 开头读 /r/'
+      ],
+    },
+    {
+      label: '故事·文化',
+      items: [
+        'pizza 披萨来自意大利（Italy）；fish and chips 炸鱼薯条是英国（the UK）的经典食物',
+        'hot dog 热狗是面包中间夹着热香肠，可不是真的狗',
+        'Foods around the world 世界各地美食：不同国家都有自己的代表美食'
+      ],
+    },
+  ],
+  'english3b:zti1': [
+    {
+      label: '重点词汇',
+      items: [
+        'see 看 / hear 听：I see with my eyes. 我用眼睛看 / I hear with my ears. 我用耳朵听',
+        'aeroplane 飞机（美式 airplane）/ bus 公共汽车 / ship 轮船：I can hear a bus. 我听见公共汽车',
+        'bell 铃铛（叮铃铃）/ drum 鼓（咚咚咚）/ rain 雨：听声音也能认出东西',
+        'listen 与 hear 辨析：listen 强调用心听的动作，hear 强调听到的结果'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'What can you see? 你能看见什么？回答：I can see a bird. 我能看见一只小鸟',
+        'What can you hear? 你能听见什么？回答：I can hear a bus. 我能听见公共汽车（问什么答什么）',
+        'with 表示「用」：I can see with my eyes and hear with my ears. 我用眼睛看、用耳朵听'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '别人说话认真听不打断；老师说 Listen! 就是「注意听」',
+        '过马路不戴耳机听歌，留心听汽车嘀嘀声，安全第一'
+      ],
+    },
+  ],
+  'english3b:zti2': [
+    {
+      label: '重点词汇',
+      items: [
+        'touch 触摸 / feel 感觉：Touch this. How does it feel? 摸摸这个，感觉怎么样？',
+        'hard 硬 ↔ soft 软：The glass is hard. 玻璃杯硬邦邦 / The bread is soft. 面包软乎乎',
+        'rough 粗糙 ↔ smooth 光滑：老树皮粗粗的，镜面滑溜溜（反义词成对记）'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'Is it soft? 它软吗？肯定回答 Yes, it is. / 否定回答 No, it isn\'t.',
+        'Is it rough? 是在问它摸起来粗糙吗（Is it＋形容词，问触感）'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '用触觉认识物体要轻摸不乱扔，玩完放回原处',
+        '猜物游戏守规则：轻轻摸、慢慢猜，不抢别人手里的东西'
+      ],
+    },
+  ],
+  'english3b:zti3': [
+    {
+      label: '重点词汇',
+      items: [
+        '味道词：sweet 甜 / sour 酸 / salty 咸（salt 盐＋y）/ tasty 好吃的',
+        'bitter 苦（良药苦口）/ spicy 辣（辣椒辣嘴巴，要少吃）',
+        'taste 尝 / smell 闻：味道用舌头尝，smell with my nose 用鼻子闻'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'Taste this. What is it? 尝尝这个，它是什么？',
+        'It smells nice. 它闻起来很香 / It smells bad. 它很难闻（气味用 smell）',
+        'It tastes sweet. 它尝起来是甜的 / The apple is sweet. 苹果是甜的（味道用 taste）'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '不认识的东西绝不放进嘴里；发霉长斑点的食物直接扔掉不吃',
+        '饭前洗手；吃饭细嚼慢咽，才能尝出食物的味道'
+      ],
+    },
+  ],
+  'english3b:zti4': [
+    {
+      label: '重点词汇',
+      items: [
+        '动物词：tiger 老虎（lion 才是狮子，鬃毛蓬蓬的）/ monkey 猴子 / panda 熊猫 / elephant 大象 / rabbit 兔子 / bird 小鸟 / fish 鱼',
+        '动物特征：elephant 有长鼻子能卷东西；rabbit 有长耳朵；panda 黑白相间（black and white），最爱吃竹子'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'Do you like tigers? 你喜欢老虎吗？肯定回答 Yes, I do. / 否定回答 No, I don\'t.',
+        'What animals do you like? 你喜欢什么动物？回答：I like pandas. 我喜欢熊猫（问什么答什么）',
+        '喜欢一类动物用复数：I like monkeys. 我喜欢猴子（表示一类，加 s）',
+        'and 连接并列：I like tigers and lions. 我喜欢老虎和狮子'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '动物园里安静观看，不投喂、不拍玻璃吓动物',
+        '动物是我们的朋友，要保护它们'
+      ],
+    },
+  ],
+  'english3b:zti5': [
+    {
+      label: '重点词汇',
+      items: [
+        'toy 玩具：kite 风筝 / robot 机器人 / doll 洋娃娃 / ball 皮球 / toy bear 玩具熊',
+        'ball 皮球与 doll 洋娃娃拼写只差一个字母，意思大不同，抄写要看清',
+        'bear 熊（toy bear 玩具熊）；pear 是梨子，别看混'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'this 这个（近）/ that 那个（远）：I like this kite. 我喜欢这个风筝 / I like that robot. 我喜欢那个机器人',
+        '复数指代：these 这些（近）/ those 那些（远）：Those robots are cool. 那些机器人真酷',
+        'Which toy do you like? 你喜欢哪个玩具？（Which…哪一个，从几个里选一个）'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        'Let\'s swap toys! 我们交换玩具吧——好东西要分享；想玩同学的新玩具要先问一问再玩',
+        '玩具上的小零件不能放进嘴里（容易卡住喉咙）；玩滑板要戴好头盔和护具',
+        '玩完的玩具要收拾好；教室里不扔皮球，容易砸到人'
+      ],
+    },
+  ],
+  'english3b:zti6': [
+    {
+      label: '重点词汇',
+      items: [
+        'clothes 衣服：gloves 手套（常用复数）/ scarf 围巾 / coat 外套 / sweater 毛衣 / hat 帽子',
+        'a pair of 一双、一对：a pair of gloves 一双手套；socks、shoes 也用它',
+        'T-shirt T恤 / rain boots 雨靴：夏天穿 T恤，雨天穿雨靴'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'Whose gloves are these? 这些是谁的手套？/ Whose coat is this? 这是谁的外套？（whose 问主人）',
+        'Is this your scarf? 这是你的围巾吗？回答 Yes, it is. / No, it isn\'t.',
+        '名字加 \'s 表示「谁的」：It\'s Alice\'s scarf. 是爱丽丝的围巾 / This is Kitty\'s scarf. 这是凯蒂的围巾'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '捡到别人的手套、围巾要交给老师或失主',
+        '脱下的外套挂好，换季衣服叠好放整齐；自己的衣服自己叠'
+      ],
+    },
+  ],
+  'english3b:zti7': [
+    {
+      label: '重点词汇',
+      items: [
+        'shape 形状：circle 圆形（没有角）/ square 正方形（四条边一样长）/ triangle 三角形（tri- 表示三）/ star 星形 / rectangle 长方形',
+        'triangle 有三条边，square 有四条边；皮球和鸡蛋都是 circle 圆形'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'What shape is it? 它是什么形状？回答：It is a circle. 它是圆形',
+        'What shape is the ball? 皮球是什么形状？It is a circle. 是圆形（问形状答形状）'
+      ],
+    },
+    {
+      label: '故事·文化',
+      items: [
+        '身边的图形：钟面是 circle 圆形，黑板、书本是 rectangle 长方形，切好的三明治一角是三角形',
+        '车轮做成圆形才转得动、滚得快；三根小棒摆 triangle，四根摆 square'
+      ],
+    },
+  ],
+  'english3b:zti8': [
+    {
+      label: '重点词汇',
+      items: [
+        'colour 颜色：red 红 / orange 橙 / yellow 黄 / green 绿 / blue 蓝 / purple 紫',
+        'white 白 / black 黑 / brown 棕（树干、小熊）/ grey 灰（乌云、大象）/ pink 粉',
+        '天空大海是 blue，小草树叶是 green，香蕉熟了是 yellow'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'What colour is it? 它是什么颜色？回答：It is red. 它是红色（问颜色用 What colour…?）',
+        'What colour is the sea? 大海是什么颜色？It is blue. 是蓝色'
+      ],
+    },
+    {
+      label: '故事·文化',
+      items: [
+        '彩虹有七种颜色，顺序红橙黄绿蓝靛紫，排在第一的是 red 红',
+        'orange 既是「橙色」也是「橙子」——颜色和水果同名真有趣'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '红绿灯规则：red light 红灯停，green light 绿灯行，yellow light 黄灯等一等',
+        '晚上或大雾天出门穿亮色衣服，让司机容易看见你'
+      ],
+    },
+  ],
+  'english3b:zti9': [
+    {
+      label: '重点词汇',
+      items: [
+        'season 季节：spring 春 / summer 夏 / autumn 秋 / winter 冬，顺序春→夏→秋→冬',
+        '天气词：warm 温暖 / hot 热 / cool 凉爽 / cold 冷：Spring is warm. 春天暖洋洋'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'Which season do you like best? 你最喜欢哪个季节？回答：I like spring best. 我最喜欢春天',
+        'In winter, it is cold. 冬天天气很冷 / In summer, it is hot. 夏天很热 / In autumn, it is cool. 秋天凉爽'
+      ],
+    },
+    {
+      label: '故事·文化',
+      items: [
+        '四季活动：春天放风筝、踏青看花；夏天游泳；秋天落叶、果子成熟丰收；冬天堆雪人、滑雪',
+        '冬天很多小动物躲起来冬眠（蛇、熊、乌龟）'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '冬天出门 wear warm clothes 穿暖和，围巾手套齐上阵',
+        '夏天戴帽子防暑、多喝水；游泳要去正规泳池、有大人陪同，不能偷偷去河边'
+      ],
+    },
+  ],
+  'english3b:zti10': [
+    {
+      label: '重点词汇',
+      items: [
+        '身体部位：shoulder 肩膀 / knee 膝盖（不是脚趾）/ arm 手臂 / finger 手指 / hand 手',
+        'foot 脚 / toe 脚趾（十个脚趾头 ten toes）/ nose 鼻子 / mouth 嘴巴',
+        'Head, shoulders, knees and toes 唱起来，身体部位全记住'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        '课堂口令：Touch your toes. 摸摸脚趾 / Clap your hands. 拍拍手 / Wave your arms. 挥挥手臂 / Open your mouth. 张开嘴',
+        'Stand up! 起立——听懂口令照着做'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '饭前便后要洗手；湿手不碰电源开关（水会导电）',
+        '运动时保护好膝盖和手臂，摔倒了及时告诉老师'
+      ],
+    },
+  ],
+  'english3b:zti11': [
+    {
+      label: '重点词汇',
+      items: [
+        'Children\'s Day 儿童节（June 1st 六月一日，不是七月一日）',
+        'balloon 气球 / party 联欢会 / sing a song 唱一首歌'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'Happy Children\'s Day! 儿童节快乐！',
+        'Let\'s sing and dance! 我们一起唱歌跳舞吧！/ Let\'s go to the park! 我们去公园吧！（Let\'s… 一起……）',
+        'We have a party on Children\'s Day. 儿童节我们开联欢会',
+        'This is the best Children\'s Day! 这是最棒的儿童节！（best 最好的）'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '收到礼物说 Thank you! 或 I love it! 我很喜欢',
+        '同学表演完节目要热烈鼓掌；别人邀请你要礼貌回应',
+        '儿童节也是感恩的日子，谢谢老师和爸妈的陪伴'
+      ],
+    },
+  ],
+  'english3b:zti12': [
+    {
+      label: '故事·文化',
+      items: [
+        'Story time 故事时间：把一学期学的本领装进故事里读一读',
+        '五感回顾：I see with my eyes. 用眼睛看；smell with my nose 用鼻子闻',
+        '味道回顾：The lemon is sour. 柠檬是酸的（sweet 甜、salty 咸、tasty 好吃）',
+        '触感回顾：The toy bear is soft. 玩具熊软软的（hard 硬、rough 粗糙、smooth 光滑）',
+        '世界回顾：彩虹七色第一个是 red 红；课本封面是 rectangle 长方形；It is hot. 形容夏天'
+      ],
+    },
+    {
+      label: '重点词汇',
+      items: [
+        '动物回顾：elephant 大象 / panda 熊猫 / tiger 老虎 / monkey 猴子：I like elephants. 我喜欢大象',
+        '身体回顾：knee 膝盖、toe 脚趾、arm 手臂、shoulder 肩膀',
+        '衣物季节回顾：gloves 手套、scarf 围巾、coat 外套；一年四季 seasons：春夏秋冬'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'Do you like pandas? — Yes, I do.（Do 开头的一般疑问句用 do 回答）',
+        'that 指远处的那一个：I like that robot. 我喜欢那个机器人（this 才是近处的这个）',
+        'The gloves are soft. 手套软软的（gloves 是复数，用 are）',
+        'Whose scarf is this? 这围巾是谁的？（whose 问主人）'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '读英语故事遇到生词，猜一猜或查一查，不急不躁',
+        '每天听一听、读一读英语十分钟，坚持下来进步快',
+        '好书读多遍，越读越有趣，还能记住新单词'
+      ],
+    },
+  ],
+  'english3rj:zc1': [
+    {
+      label: '重点词汇',
+      items: [
+        'friend 朋友 / greet 问候：greet friends 问候朋友，见面先打招呼：Hello! Hi!',
+        'share 分享：We share our toys. 我们一起分享玩具，分享让快乐加倍',
+        'together 一起：Let\'s play together! 我们一起玩吧',
+        'a good friend 一个好朋友：good 好的 + friend 朋友，朋友是人生宝贵的财富'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        '自我介绍：I\'m + 名字（+ 年龄），如 I\'m Sarah. I\'m nine. 我叫萨拉，我九岁',
+        '问名字：What\'s your name? 你叫什么名字？回答：I\'m... / My name is...',
+        '致谢与回应：Thank you for your help. 谢谢你的帮助；You\'re welcome. 不客气',
+        '征求同意：May I use your crayon? 我可以用你的彩笔吗？用完记得说 Thank you!'
+      ],
+    },
+    {
+      label: '故事·文化',
+      items: [
+        '见面问好：Hello! Nice to see you! 你好！很高兴见到你，大方问好交朋友',
+        'Nice to meet you. 见到你很高兴，对老师、同学、新朋友都可以说',
+        'Sharing is caring. 分享是关爱：好朋友互相分享，朋友难过时陪伴安慰'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '按时段问好：早上 Good morning!，下午 Good afternoon!，晚上告别才说 Good night!',
+        '接受道歉：同学说了 Sorry!，回答 That\'s OK. 没关系，做宽容的好孩子',
+        '认真倾听：和朋友说话看着对方、认真倾听，不随便打断别人',
+        '乐于助人：朋友东西掉了帮他捡起来，主动说 Let me help you. 互相帮助友谊更深'
+      ],
+    },
+  ],
+  'english3rj:zc2': [
+    {
+      label: '重点词汇',
+      items: [
+        'family 家庭 / family members 家庭成员：爸爸妈妈和我组成一个家',
+        'parents 父母 = father 爸爸 + mother 妈妈；grandparents 指爷爷奶奶外公外婆',
+        'grandpa 爷爷/外公 / grandma 奶奶/外婆 / brother 兄弟 / sister 姐妹',
+        'uncle 叔叔、舅舅 / aunt 姑姑、姨妈，不同地方叫法略有不同',
+        'little sister 妹妹 / big sister 姐姐：little 小、big 大，一词定长幼'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        '介绍家人：This is my... 这是我的……，如 This is my father. 这是我的爸爸',
+        '问同住家人：Who lives with you? 你和谁住在一起？回答：I live with my parents.',
+        '全家一起：We have dinner together. 我们一起吃晚饭，together 一起',
+        '表达爱：I love my family. 我爱我的家，爱要说出来'
+      ],
+    },
+    {
+      label: '故事·文化',
+      items: [
+        'family tree 家庭树：画出家里成员的关系，是记住家庭成员的好办法',
+        '家庭各不相同：有的家庭人多、有的少，家人多少不重要，有爱就是幸福的家'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '爱家小行动：帮家里摆碗筷、拿快递，饭后说 Let me help you clean the table.',
+        '尊重差异：家人爱好不同，尊重每个人的爱好，不嘲笑、不逼别人和你一样',
+        '家人生日送上 Happy birthday! 和小小心意，用行动表达爱',
+        '爱护弟妹：不争抢玩具、学会分享，一家人才能开开心心'
+      ],
+    },
+  ],
+  'english3rj:zc3': [
+    {
+      label: '重点词汇',
+      items: [
+        'pets 宠物：cat 猫 / dog 狗 / fish 鱼，都是常见的宠物',
+        'wild animals 野生动物：lion 狮子 / tiger 老虎 / elephant 大象 / giraffe 长颈鹿 / monkey 猴子 / bird 鸟',
+        '反义词成对记：big 大的↔small 小的；long 长的↔short 短的',
+        '外形记单词：elephant 长鼻子 / giraffe 长脖子 / tiger 黑条纹 / lion 长鬃毛'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        '问远处的动物：What\'s that? 那是什么？回答：It\'s a giraffe. 那是一只长颈鹿',
+        'I have a cat. 我有一只猫：have 表示「有」，养了就要好好照顾它',
+        '感叹可爱：It\'s so cute! 它真可爱！so 表示「如此、非常」，如 It\'s so big! 它好大呀'
+      ],
+    },
+    {
+      label: '故事·文化',
+      items: [
+        'panda 熊猫是中国的国宝，黑白相间圆滚滚，全世界都喜欢它',
+        '动物本领：fish 在水里游 / bird 在天上飞 / monkey 爱爬树爱吃香蕉',
+        'lion、tiger 是 wild animals 野生动物，生活在大自然里，不能当宠物养'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '文明逛动物园：安静观赏，不投喂、不拍玻璃、不扔石头',
+        '爱护流浪小动物：不追赶、不惊吓，遇到困难的小动物可以请大人帮忙',
+        '养宠物负责到底：按时喂食、打扫，不能半途丢弃'
+      ],
+    },
+  ],
+  'english3rj:zc4': [
+    {
+      label: '重点词汇',
+      items: [
+        '植物各部分：tree 树 / flower 花 / grass 草 / leaf 叶子',
+        'fruit 水果：apple 苹果 / banana 香蕉 / orange 橘子 / pear 梨 / grape 葡萄',
+        'vegetables 蔬菜：carrot 胡萝卜 / potato 土豆；meat 肉 / drinks 饮料',
+        'plants 植物 / around us 在我们身边：花草树木都是植物'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'Plants need water. 植物需要水：need 需要，植物还要阳光才能长大',
+        'water 作动词是「浇水」：water the plants 给植物浇水 / water the flowers 给花浇水',
+        'The flowers are beautiful. 这些花很美丽：beautiful 美丽的'
+      ],
+    },
+    {
+      label: '故事·文化',
+      items: [
+        '植物的礼物：plants 给我们 fruit 水果、vegetables 蔬菜、粮食，还有新鲜空气',
+        '秋天树叶变黄、飘落是自然现象，到了春天又会长出新叶子',
+        '米饭来自水稻，水稻也是植物，要爱惜每一粒粮食'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '爱护植物：不摘公园的花、不踩草坪、不折树枝，花草是大家的',
+        '帮植物一把：plant trees 植树造林；被风吹倒的小树可以扶起来，并告诉大人',
+        '照顾小树苗：耐心浇水、晒太阳等它慢慢长大，不拔起来看根、不摇晃'
+      ],
+    },
+  ],
+  'english3rj:zc5': [
+    {
+      label: '重点词汇',
+      items: [
+        'colour 颜色（复数 colours）：red 红色 / orange 橙色 / yellow 黄色 / green 绿色 / blue 蓝色',
+        'white 白色 / black 黑色 / brown 棕色：树干、小熊都是棕色',
+        'orange 一词两用：既是「橙色」，也是「橙子」，好玩好记'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        '问颜色：What colour is it? 它是什么颜色？回答：It\'s yellow. 黄色的',
+        '问颜色喜好：What colour do you like? 你喜欢什么颜色？回答：I like blue. 我喜欢蓝色',
+        '描述颜色：The sky is blue. 天空是蓝色的 / The banana is yellow. 香蕉是黄色的'
+      ],
+    },
+    {
+      label: '故事·文化',
+      items: [
+        '红绿灯规则：Red means stop. 红灯停 / Green means go. 绿灯行 / Yellow means wait. 黄灯等一等',
+        'rainbow 彩虹七色：red, orange, yellow, green, blue, indigo, violet，雨后天空常挂彩虹',
+        '颜色用处大：红绿灯指挥交通、警示牌提醒安全；画画用不同颜色表达心情和想象'
+      ],
+    },
+  ],
+  'english3rj:zc6': [
+    {
+      label: '重点词汇',
+      items: [
+        '数字记清楚：six 6 / seven 7 / nine 9 / ten 10 / eleven 11 / twelve 12，ten 之后要单独记',
+        '-teen 表十几、-ty 表几十：thirteen 13 / thirty 30；fifteen 15 / fifty 50；twenty 20',
+        'phone number 电话号码：由数字组成，帮我们联系亲人朋友'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        '问年龄：How old are you? 你几岁了？回答：I\'m eight years old. 我八岁了',
+        '问数量：How many books? 多少本书？回答用数字：Nine books. 九本书',
+        '报时间：It\'s seven o\'clock. 现在七点，时间也用数字表示',
+        '数字加法：one + nine = ten；three + five = eight（three and five makes eight）'
+      ],
+    },
+    {
+      label: '故事·文化',
+      items: [
+        '紧急号码记牢：110 报警 / 119 火警 / 120 急救，救命电话不能随便拨着玩',
+        '生活处处有数字：门牌号、公交车号、电梯楼层、页码、时间都用到数字'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '生日祝福：Happy birthday! 生日快乐，亲手做 birthday card 生日卡送朋友',
+        '收到礼物和祝福大声说 Thank you! 有礼貌的孩子人人爱'
+      ],
+    },
+  ],
+  'english3rj:zcr': [
+    {
+      label: '重点词汇',
+      items: [
+        '动物类回顾：rabbit 兔子 / panda 熊猫 / giraffe 长颈鹿 / elephant 大象 / monkey 猴子 / bird 鸟',
+        '水果蔬菜类回顾：apple 苹果 / banana 香蕉 / orange 橘子 / pear 梨 / grape 葡萄 / carrot 胡萝卜',
+        '见词先分类：ruler 尺子是文具 / red 红色是颜色 / rain 雨（下雨）是天气 / pen 钢笔是文具'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        '问好与结识：Hello! Nice to meet you. 你好！见到你很高兴；回答：Nice to meet you, too.（too 表示「也」）',
+        '招待与接受：Would you like some water? 你想要一些水吗？回答：Yes, please. / No, thank you.',
+        '征求同意：May I read this book? 我可以读这本书吗？May I play with this? 我可以玩这个吗？',
+        '告别用语：It\'s time to say goodbye. 该说再见了；主人送客说 See you next time! 下次见'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '进门先敲门：knock at the door 敲门，见到主人（长辈）问好 Hello! Nice to meet you.',
+        '不动他人物品：不随便翻主人家的抽屉和书包，玩玩具、看绘本先征得同意',
+        '用餐有礼貌：安静吃完、不挑食、不浪费，主人请吃东西说 Thank you!',
+        '知错就改：打碎杯子、弄坏东西马上说 I\'m sorry. 并想办法弥补，诚实最可贵',
+        '有始有终：离开时说 Goodbye! Thank you! 谢谢招待；做客可带一份小礼物表达心意'
+      ],
+    },
+  ],
+  'english3rjb:ztc1': [
+    {
+      label: '重点词汇',
+      items: [
+        'meet 认识、见到：meeting new people 结识新朋友，问好是第一步',
+        'polite 有礼貌的：Be polite! 要有礼貌哦',
+        'class 一词多义：既是「班级」，也可指「同学们」，如 Good morning, class! 早上好，同学们！',
+        '名字开头字母要大写：如 Bill、Lucy，直接叫名字最亲切'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        '结识问好：Nice to meet you! 很高兴认识你；回答：Nice to meet you, too. 我也很高兴认识你',
+        '问名字与年龄：What\'s your name? 你叫什么名字？How old are you? 你几岁？回答：I am nine. 我九岁',
+        '问来自哪里：Where are you from? 你来自哪里？回答：I\'m from Beijing. 我来自北京',
+        '礼貌邀请：Would you like to play with us? 你愿意和我们一起玩吗？'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '礼貌三件套：Thank you! 谢谢 / You\'re welcome. 不客气 / Sorry! 对不起',
+        '关心他人：不小心撞到同学，先说 Sorry! 再问一句 Are you OK? 你没事吧',
+        '按时问好与道别：早上说 Good morning!；分别说 Goodbye! / See you! 回头见',
+        '交朋友要分享：一起玩、轮流玩，不把玩具全抢过来自己玩',
+        '互相介绍：别人自我介绍后，你也可以介绍自己：Hello, I\'m... 你好，我是……'
+      ],
+    },
+  ],
+  'english3rjb:ztc2': [
+    {
+      label: '重点词汇',
+      items: [
+        '描述事物的词：big 大的 / small 小的 / long 长的 / short 短的 / tall 高的 / heavy 重的',
+        '反义词成对记：fat 胖的↔thin 瘦的；short 短的↔long 长的',
+        'new 新的 / old 旧的 / beautiful 漂亮的：new and beautiful 又新又漂亮',
+        '情绪词：happy 开心的 / sad 难过的 / angry 生气的 / scared 害怕的 / glad 高兴的 / proud 骄傲的 / tired 疲倦的'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        '形容词连用用 and 连接：big and heavy 又大又重 / tall and thin 又高又瘦，两个特点都说到',
+        '说感受：I\'m happy today. 我今天很开心 / I\'m sad. 我很难过',
+        '问感受：How do you feel? 你感觉怎么样？关心朋友的好问题',
+        '说喜好：I like drawing. 我喜欢画画，喜欢什么就大方说出来'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '好好表达：先想清楚、再礼貌地说出来，不大喊大叫；常说 Please. 请 / Thank you. 谢谢',
+        '情绪管理：生气时深呼吸（Take a deep breath.），心情不好找家人、朋友说说心里话'
+      ],
+    },
+  ],
+  'english3rjb:ztc3': [
+    {
+      label: '重点词汇',
+      items: [
+        '文具家族：pencil 铅笔 / ruler 尺子 / eraser 橡皮 / pencil case 铅笔盒 / schoolbag 书包',
+        '身体部位：eyes 眼睛 / ears 耳朵 / nose 鼻子 / mouth 嘴巴（tongue 舌头藏在嘴里）/ hand 手',
+        '感官动词：listen 听 / look 看 / smell 闻 / taste 尝 / touch 摸',
+        'ruler 用处多：既可以画直线，也可以量长短'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        '听与看：listen 听（Listen carefully! 认真听讲）/ look 看一看，读书看图用眼睛',
+        '祈使句学指令：Smell it! 闻一闻！/ Put away your pencil case. 收好你的铅笔盒'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '课堂好习惯：想发言先举手、被叫到再回答；上课认真听讲，错过了再补就难了',
+        '整理好习惯：文具用完收进铅笔盒，放学整理好书包，准备好明天的文具',
+        '感官学习法：摸一摸、闻一闻、尝一尝、看一看、听一听，都是学习的好方法'
+      ],
+    },
+  ],
+  'english3rjb:ztc4': [
+    {
+      label: '重点词汇',
+      items: [
+        '食物家族：rice 米饭 / noodles 面条 / egg 鸡蛋 / bread 面包 / fish 鱼 / meat 肉 / chicken 鸡肉',
+        'vegetables 蔬菜 / fruit 水果：apple 苹果是水果，每天都要吃够量',
+        'milk 牛奶是健康饮品；cola 可乐 / soda 汽水等含糖饮料要少喝',
+        '易混词分清：chicken 鸡肉 / kitchen 厨房；meat 肉 / meet 见面，长得像意思不同'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        '商量吃什么：What shall we eat? 我们该吃什么呢？',
+        '表达喜好：I like vegetables. 我喜欢吃蔬菜',
+        'yummy 好吃的 / healthy 健康的：healthy food 健康食物，多吃身体棒'
+      ],
+    },
+    {
+      label: '故事·文化',
+      items: [
+        '一日三餐：breakfast 早饭 / lunch 午饭 / dinner 晚饭，按时吃、不暴饮暴食',
+        '营养餐盘：蔬菜、主食和蛋白质都要有，荤素搭配营养才全面，只吃肉不吃菜可不行'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '饭前洗干净小手：细菌跑光光，吃得更健康',
+        '少吃零食防蛀牙：薯片、糖果吃多了容易长蛀牙，蔬菜水果是更好的加餐',
+        '油炸食品要少吃：汉堡、薯条热量高，偶尔解馋可以，不能天天当正餐',
+        '主食不能不吃：rice 米饭、noodles 面条给身体提供能量，零食要少吃'
+      ],
+    },
+  ],
+  'english3rjb:ztc5': [
+    {
+      label: '重点词汇',
+      items: [
+        '玩具家族：kite 风筝 / doll 娃娃 / robot 机器人 / ball 球 / toy car 玩具车',
+        'fly a kite 放风筝：kite 风筝天上飞，春天户外好游戏',
+        '三个关键动词：reuse 再利用（re- 再 + use 用）/ fix 修理 / share 分享',
+        'give away 送出去 / sort 分类：按类摆放找得快'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        '祈使句发号召：Fix it first! 先修一修！/ Share your toys! 分享玩具，快乐加倍！',
+        '环保口号：Reuse and recycle! 再利用、循环利用，地球妈妈笑开花！'
+      ],
+    },
+    {
+      label: '故事·文化',
+      items: [
+        '旧物再利用：修一修、送一送、改一改，旧玩具又能派上新用场',
+        '分享也是环保：把不玩的旧玩具送给弟弟妹妹或需要的小朋友，环保又暖心'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '整理玩具箱：按种类或颜色分类摆放、贴上小标签，想玩什么一眼就找到',
+        '物归原处：玩具玩完以后放回原处，从哪里拿的放回哪里去',
+        '玩具坏了先找原因：看看哪里坏了、想想怎么修，没电就充电或换电池再玩',
+        '借还讲诚信：借了同学的玩具按时归还还要说谢谢；弄坏了要主动道歉、想办法补救'
+      ],
+    },
+  ],
+  'english3rjb:ztc6': [
+    {
+      label: '重点词汇',
+      items: [
+        '数字 one 到 ten：one 一 / two 二 / three 三 / four 四 / five 五 / six 六 / seven 七 / eight 八 / nine 九 / ten 十',
+        '序数词排座次：first 第一名 / second 第二名 / third 第三名'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        '问数量用 How many：How many books? 多少本书？回答用数字：Ten books. 十本书',
+        'How many pencils are there? 桌上有多少支铅笔？问数量就用 How many',
+        '房间号连读：Room 302 读作 Room three oh two 三零二号房',
+        '加法得数用英语说：4 + 5 = nine，nine 就是 9'
+      ],
+    },
+    {
+      label: '故事·文化',
+      items: [
+        '数字用处大：学号分辨同学、图书馆编号快速找书、电梯按钮选楼层、页码帮翻书、小票核对价钱',
+        '求助电话：110 报警 / 120 急救，电话号码是一串数字，紧急时帮大忙',
+        'Bus No. 5 是 5 路车：编号不同路线一般不同，坐车前要认清路线编号'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '看懂时钟数字：钟面上的数字告诉我们时间，几点起床、几点上学全靠它',
+        '做精明小买家：买 3 元的贴纸就付 3 元，多少钱付多少，学看价签上的数字'
+      ],
+    },
+  ],
+  'english3rjb:ztcr': [
+    {
+      label: '重点词汇',
+      items: [
+        'fair 集市：school fair 校园集市，摆摊、换物、献爱心',
+        'price 价格 / yuan 元：Old toys, good price! 旧玩具，好价格；It\'s five yuan. 五元钱',
+        '旧物主题词回顾：old toys 旧玩具 / reuse 再利用，旧书、旧钢笔都能派上新用场'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        '结识新朋友：Hello! I\'m... What\'s your name? 你好，我是……你叫什么名字？',
+        '介绍家乡：I\'m from Hangzhou. 我来自杭州，用 I\'m from... 介绍家乡',
+        '购物常用语：Can I help you? 需要帮忙吗？需要说 Yes, please.，不需要说 No, thanks.',
+        '礼貌应答：收到礼物说 Thank you so much! 太感谢啦；别人说 Sorry，回答 It\'s OK. 没关系'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '集市文明：轻声交流（Talk quietly.）、排好队不乱挤，垃圾扔进垃圾桶',
+        '数字算账：一本旧书 2 元 + 一支旧钢笔 3 元 = 5 元，看价签、算总价',
+        '健康选择：摊位小食选 fruit salad 水果沙拉，不选辣条、可乐和大把糖果',
+        '有始有终：集市结束一起收拾摊位（Clean up together!）；回家先洗手再吃东西，旧书捐给班级图书角'
+      ],
+    },
+  ],
+  'english3wy:wc1': [
+    {
+      label: '重点词汇',
+      items: [
+        'chopsticks 筷子（常用复数）/ knife 刀 / fork 叉子 / spoon 勺子：knife and fork 一副刀叉',
+        'use 使用：Do you use chopsticks? 你用筷子吗？',
+        'hamburger 汉堡包 / chips 薯条（英式说法，美式叫 fries）',
+        'easy 容易的 ↔ hard 难的：It\'s hard for us. 这对我们来说很难。'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        '现在进行时 be + 动词-ing：I\'m eating hamburgers and chips. 我正在吃汉堡和薯条。',
+        'eat 的 -ing 形式是 eating（直接加 ing，不双写 t）',
+        'Do you use chopsticks in the UK? 在英国你们用筷子吗？——Yes, we do. / No, we don\'t.',
+        'What are you eating? 你正在吃什么？——I\'m eating noodles. 我正在吃面条。'
+      ],
+    },
+    {
+      label: '故事·文化',
+      items: [
+        '中餐常用 chopsticks 筷子，西餐常用 knife and fork 刀叉——饮食文化不同，要互相尊重、入乡随俗',
+        'hamburger 汉堡和 chips 薯条都是 fast food 快餐，不能多吃',
+        '用餐礼仪：用筷子不指人、不敲碗盘，文明用餐'
+      ],
+    },
+  ],
+  'english3wy:wc2': [
+    {
+      label: '重点词汇',
+      items: [
+        'cake 蛋糕：make a cake 做蛋糕',
+        'flour 面粉 / egg 鸡蛋 / milk 牛奶——做蛋糕的材料',
+        'need 需要：We need flour, eggs and milk. 我们需要面粉、鸡蛋和牛奶。'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        '现在进行时 = be 动词（am/is/are）+ 动词-ing：We\'re making a cake. 我们正在做蛋糕。',
+        '-ing 拼写变化：make→making（去 e 加 ing）/ run→running（双写 n）/ watch→watching（直接加）',
+        'What are you doing? 你正在做什么？',
+        '主语配 be：I am / He is / They are——We\'re = We are，I\'m = I am',
+        '别丢 be 动词：He making a cake. 是错句，应为 He is making a cake.'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '妈妈做蛋糕时帮忙打鸡蛋、递工具——做力所能及的家务，爱劳动长本领',
+        '做蛋糕、做家务能学到本领，主动帮大人分担，劳动最光荣'
+      ],
+    },
+  ],
+  'english3wy:wc3': [
+    {
+      label: '重点词汇',
+      items: [
+        'duck 鸭子 / hen 母鸡 / bird 小鸟 / goose 鹅',
+        'naughty 调皮的：a naughty boy 一个调皮的男孩；very 非常',
+        'rain 雨 / snow 雪 / wind 风 / cloud 云'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'these 这些（近处的多个）/ those 那些（远处的多个）：this→these，that→those',
+        'these/those 后接复数名词：Those ducks are very naughty. 那些鸭子非常调皮。',
+        'What are these? 这些是什么？——They\'re ducks. 它们是鸭子。',
+        'What are those? 那些是什么？——They\'re birds. 那些是鸟。',
+        'The ducks are playing in the rain. 鸭子们正在雨中玩耍；It\'s raining. 正在下雨。'
+      ],
+    },
+    {
+      label: '故事·文化',
+      items: [
+        '课文情景：调皮的鸭子们在雨中玩耍——The ducks are playing in the rain.',
+        '鸭子会游泳，下雨天也能在水里开心地玩耍'
+      ],
+    },
+  ],
+  'english3wy:wc4': [
+    {
+      label: '重点词汇',
+      items: [
+        'jump 跳 / run 跑 / walk 走 / fly 飞 / see 看见 / hear 听见',
+        'long jump 跳远 / high jump 跳高——运动会项目',
+        'fast 快：run fast 跑得快'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'can 能、会，后接动词原形：I can jump. 我会跳。I can swim. 我会游泳。',
+        'can 后的动词不加 s、不加 ing：She can swims. 是错句，应为 She can swim.',
+        'can\'t = can not 不会 / 不能：I can\'t fly. 我不会飞。',
+        'Can you swim? 你会游泳吗？——Yes, I can. / No, I can\'t.',
+        'What can you see? 你能看见什么？——I can see a cat. 我能看见一只猫。'
+      ],
+    },
+    {
+      label: '故事·文化',
+      items: [
+        'Birds can fly. 鸟会飞——大自然里动物各有本领',
+        '运动会上说：I can run fast. 我能跑得快；I can do the high jump. 我会跳高。'
+      ],
+    },
+  ],
+  'english3wy:wc5': [
+    {
+      label: '重点词汇',
+      items: [
+        'ice cream 冰淇淋 / sweet 糖果 / bread 面包 / milk 牛奶',
+        'some 一些（后接不可数名词或复数名词）：some water 一些水 / some apples 一些苹果',
+        'please 请：放在请求句里更有礼貌',
+        'Thank you. / Thanks. 都是「谢谢」——得到帮助后要说',
+        'turn on 打开 / turn off 关掉：Can I turn on the light? 我能开灯吗？'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'Can I have...? 我能要……吗？——有礼貌的请求：Can I have an ice cream? 我能吃个冰淇淋吗？',
+        'an ice cream 用 an，因为 ice 的读音以元音开头',
+        'Can I come in? 我能进来吗？——Yes, you can. / No, you can\'t.',
+        'Here you are. 给你。（递东西给别人时说）'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '想要东西、进门前用 Can I...? 加 please，比 Give me...! 更有礼貌',
+        '进老师办公室先敲门：May I come in? 我能进来吗？（更正式、礼貌）',
+        '得到帮助或允许后说 Thank you.；借了东西用完及时归还'
+      ],
+    },
+  ],
+  'english3wy:wc6': [
+    {
+      label: '重点词汇',
+      items: [
+        'shirt 衬衫 / T-shirt T 恤衫 / shorts 短裤 / trousers 裤子',
+        'shoes 鞋 / socks 袜子：a pair of socks 一双袜子',
+        'shorts、trousers、shoes 常用复数——有两条裤腿、两只鞋',
+        'hand 手 → hands / foot 脚 → feet（不规则复数）：two feet 两只脚'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'have got 有：I\'ve got = I have got——I\'ve got new shorts and new shoes. 我有新短裤和新鞋。',
+        '人称配 have/has：I/we/they 用 have，he/she/it 用 has——He\'s got = He has got 他有',
+        'Have you got a pen? 你有钢笔吗？——Yes, I have. / No, I haven\'t.',
+        '否定式 haven\'t got / hasn\'t got：He hasn\'t got a bike. 他没有自行车。',
+        'Has she got a new dress? 她有新连衣裙吗？'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '穿新鞋也爱护：不踩水、不踢墙，爱惜自己的物品',
+        '同学穿了新衣服，真诚夸一句 It\'s nice! 真好看'
+      ],
+    },
+  ],
+  'english3wy:wc7': [
+    {
+      label: '重点词汇',
+      items: [
+        'headache 头疼（head 头 + ache 疼）/ toothache 牙疼（tooth 牙 + ache 疼）',
+        'stomach ache 胃疼 / 肚子疼；fever 发烧；cough 咳嗽',
+        'have got a cold 感冒了——cold 还有「冷」的意思',
+        'What\'s the matter? 你怎么了？',
+        'Take care! 保重！/ Get well soon! 早日康复！'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'Have you got a headache? 你头疼吗？——No, I haven\'t. 不，我没有。',
+        'She\'s got a cold. 她感冒了。（she 三单配 has）',
+        'He hasn\'t got a headache. 他不头疼。（否定在 has 后加 not）'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '生病要多喝水、多休息；不共用杯子，以免传染',
+        '身体不舒服及时告诉老师和家长，不能硬撑',
+        '咳嗽用纸巾或手肘挡口鼻；勤洗手、多锻炼防感冒',
+        '吃药按医生或家长说的量，不能自己乱吃'
+      ],
+    },
+  ],
+  'english3wy:wc8': [
+    {
+      label: '重点词汇',
+      items: [
+        'umbrella 雨伞 / bag 包 / book 书 / hat 帽子',
+        'whose 谁的：Whose bag is this? 这是谁的包？'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        '名词所有格：人名或称呼 + \'s 表示「某人的」——Sam\'s book 萨姆的书',
+        'This is mum\'s umbrella. 这是妈妈的伞；dad\'s car 爸爸的汽车',
+        'Is this your grandma\'s umbrella? 这是你奶奶的伞吗？',
+        'Whose pencil is this? 这是谁的铅笔？（用来找失主）',
+        '别丢 \'s：This is Amy book. 是错句，应为 This is Amy\'s book.'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '捡到别人的东西交给老师或物主——拾金不昧',
+        '借了同学的书看完及时归还，并说 Thank you.'
+      ],
+    },
+  ],
+  'english3wy:wc9': [
+    {
+      label: '重点词汇',
+      items: [
+        'long jump 跳远 / high jump 跳高；the 100 metres 100 米',
+        'driver 司机（drive 驾驶 + r）',
+        'teacher 老师 / doctor 医生 / nurse 护士'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'be going to + 动词原形，表示打算、计划：I\'m going to do the long jump. 我打算去跳远。',
+        'be going to be + 职业，谈理想：I\'m going to be a driver. 我打算当一名司机。',
+        'be 随主语变：I am / he is / they are going to...',
+        '否定在 be 后加 not：They aren\'t going to swim. 他们不打算游泳。',
+        'Are you going to run? 你打算跑步吗？——Yes, I am. / No, I\'m not.'
+      ],
+    },
+    {
+      label: '故事·文化',
+      items: [
+        '运动会报名：I\'m going to do the high jump. 我打算参加跳高；I\'m going to run the 100 metres. 我打算跑 100 米。',
+        'driver 司机、doctor 医生、teacher 老师都是值得尊敬的职业'
+      ],
+    },
+  ],
+  'english3wy:wc10': [
+    {
+      label: '重点词汇',
+      items: [
+        'by plane 坐飞机 / by train 坐火车 / by ship 坐轮船 / on foot 步行——by + 交通工具',
+        'visit 参观、拜访；see 看望：see my grandma 看望奶奶',
+        'on holiday 在假期；zoo 动物园（park 是公园）'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'Are you going to Hong Kong? 你打算去香港吗？——Yes, I am. / No, I\'m not.',
+        'be going to + 地点，表示打算去某地：I\'m going to Beijing. 我打算去北京。',
+        'What are you going to see? 你打算去看什么？——I\'m going to see the pandas. 我打算去看熊猫。',
+        '分清「打算」与「正在」：be going to 打算（将来）；be + -ing 正在（现在进行）',
+        '别丢 be 动词：He going to visit his grandma. 是错句，应为 He is going to visit his grandma.'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '外出旅行紧跟家长不乱跑；走散了原地等待、找警察',
+        '过马路看红绿灯、走斑马线'
+      ],
+    },
+  ],
+  'english3wyb:wi1': [
+    {
+      label: '重点词汇',
+      items: [
+        'nice 友好的；人很好的：She\'s very nice. 她人非常好。',
+        'clever 聪明的 / shy 害羞的：She is a bit shy. 她有点害羞。',
+        'quiet 安静的 ↔ loud 大声的：Please be quiet. 请安静。',
+        'naughty 调皮的：a naughty monkey 一只调皮的猴子'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'be going to + 动词原形，表示打算、准备做某事：I\'m going to help her. 我打算去帮助她。',
+        '宾格代词：her 她 / him 他——help her 帮助她，help him 帮助他',
+        'I\'m going to swim. 我打算去游泳。（说打算，不是正在游泳）',
+        '夸人别用错词：夸人品用 nice，夸聪明用 clever——You\'re so clever! 你真聪明！'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '同学有困难，主动打算帮助他：I\'m going to help him. 我打算帮助他。',
+        '学会真诚夸朋友：She\'s very nice. 她人很好；She\'s very clever. 她很聪明。'
+      ],
+    },
+  ],
+  'english3wyb:wi2': [
+    {
+      label: '重点词汇',
+      items: [
+        'long 长的 / wide 宽的：The river is very wide. 这条河很宽。',
+        'old 旧的 ↔ new 新的；old 年老的 ↔ young 年轻的（old 一词两义）',
+        'river 河流：the River Thames 泰晤士河',
+        'bridge 桥：Tower Bridge 塔桥'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        '\'ll 是 will 的缩写，表示将来会：You\'ll see Tower Bridge. 你将会看到塔桥。',
+        'I\'ll = I will / We\'ll = We will：We\'ll go to London. 我们将去伦敦。',
+        'will 后面的动词用原形：will see / will go / will play',
+        '说「我将要去公园」：I\'ll go to the park. 我将会去公园。'
+      ],
+    },
+    {
+      label: '故事·文化',
+      items: [
+        'Tower Bridge 塔桥在英国伦敦，横跨泰晤士河，是伦敦的标志',
+        'London 伦敦是英国（the UK）的首都'
+      ],
+    },
+  ],
+  'english3wyb:wi3': [
+    {
+      label: '重点词汇',
+      items: [
+        'breakfast 早餐（break 打破 + fast 禁食，睡醒第一餐）/ lunch 午餐 / dinner 晚餐',
+        'zoo 动物园（park 才是「公园」）',
+        'lion 狮子 / tiger 老虎 / monkey 猴子 / panda 熊猫——都住在 zoo 里'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'We\'ll go to the zoo. 我们将要去动物园。（We\'ll = We will）',
+        'Will we have breakfast at 7? 我们七点吃早餐吗？——Will + 主语 + 动词原形，问将来会不会',
+        'Will 问 will 答：Yes, we will. / No, we won\'t.（won\'t = will not）',
+        'Will they play in the park? 他们会在公园玩吗？——No, they won\'t. 他们不会。'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '一日三餐要按时吃，早餐不能省——上午才有精神学习',
+        '晚餐适量又按时：晚上吃得太多、太晚会睡不好、肚子不舒服'
+      ],
+    },
+  ],
+  'english3wyb:wi4': [
+    {
+      label: '重点词汇',
+      items: [
+        'thirteen 13 / fourteen 14 / fifteen 15 / sixteen 16 / seventeen 17 / eighteen 18',
+        '-teen 表「十几」，-ty 表「几十」：thirteen 13 ↔ thirty 30，别看串',
+        '易混对：fifteen 15 ↔ fifty 50；eighteen 18 ↔ eighty 80',
+        'apple 苹果 / pear 梨 / banana 香蕉 / orange 橙子——都是 fruit 水果',
+        'pick 摘；采：pick apples 摘苹果'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'We\'ll pick fruit. 我们将要去摘水果。（\'ll = will，表示将来）',
+        'We\'ll pick pears. 我们将摘梨。'
+      ],
+    },
+    {
+      label: '故事·文化',
+      items: [
+        '13 到 19 的英文数字都以 -teen 结尾——「十几」一家都有 teen',
+        '数词排队：比 sixteen 大 1 的是 seventeen（16 → 17）'
+      ],
+    },
+  ],
+  'english3wyb:wi5': [
+    {
+      label: '重点词汇',
+      items: [
+        'Monday 星期一 / Tuesday 星期二 / Wednesday 星期三 / Thursday 星期四',
+        'Friday 星期五 / Saturday 星期六 / Sunday 星期日',
+        'tomorrow 明天：See you tomorrow! 明天见！',
+        'take 带上；带去：take your ball 把你的球带上',
+        'week 星期；一周：seven days in a week 一周七天'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'Will you take your ball tomorrow? 你明天会带球来吗？——Will you + 动词原形，问对方将来做不做',
+        '肯定回答 Yes, I will. / 否定回答 No, I won\'t.',
+        'On Monday, I\'ll go swimming. 周一我将去游泳。（在星期几用 on）',
+        '星期的单词开头字母要大写：Monday、Tuesday……'
+      ],
+    },
+    {
+      label: '故事·文化',
+      items: [
+        '一周七天轮流转：Monday 到 Sunday（week 一周）',
+        '出门野餐最该带的是 water 水——出门前想周全'
+      ],
+    },
+  ],
+  'english3wyb:wi6': [
+    {
+      label: '重点词汇',
+      items: [
+        'head 头 / hand 手 / arm 手臂 / leg 腿',
+        'eye 眼睛 / ear 耳朵 / nose 鼻子：two eyes 两只眼睛 / two ears 两只耳朵',
+        'foot 脚 → feet（不规则复数）：two feet 两只脚',
+        'monster 怪物 / small 小的 ↔ big 大的'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'Here is + 单数：Here is his head. 这是他的头。',
+        'Here are + 复数：Here are his hands. 这是他的两只手。',
+        'There is a small monster. 有一个小怪物。（There is + 单数）',
+        'There are two big feet. 有两只大脚。（There are + 复数）',
+        'There is two monsters. 是错句——two monsters 是复数，要说 There are two monsters.'
+      ],
+    },
+    {
+      label: '故事·文化',
+      items: [
+        '课文情景：There is a small monster. 有一个小怪物，它还有 two big feet 两只大脚',
+        '人有两只手、两条腿、两只脚：two hands / two legs / two feet 都用复数'
+      ],
+    },
+  ],
+  'english3wyb:wi7': [
+    {
+      label: '重点词汇',
+      items: [
+        'class 班级；课堂：Class 3 三班 / in my class 在我班里',
+        'child 孩子 → children 孩子们（不规则复数，不能直接加 s）',
+        'girl 女孩 ↔ boy 男孩',
+        'box 盒子：in the box 在盒子里'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'there be 疑问句：把 be 动词放到句首——There is... → Is there...? There are... → Are there...?',
+        'Are there many children in your class? 你班里孩子多吗？——Yes, there are. / No, there aren\'t.',
+        'many + 复数名词：many children / many apples（不能接单数 apple）',
+        'How many apples are there in the box? 盒子里有多少个苹果？——How many + 复数 + are there...?'
+      ],
+    },
+    {
+      label: '故事·文化',
+      items: [
+        '数一数班里的人数：How many boys are there in your class? 你班里有多少个男孩？',
+        '用数字回答：There are sixteen children in my class. 我班上有 16 个孩子；There are ten. 有十个。'
+      ],
+    },
+  ],
+  'english3wyb:wi8': [
+    {
+      label: '重点词汇',
+      items: [
+        'work 工作 / 学习；hard 努力地：work hard 努力工作 / 学习',
+        'hard 一词多义：既可指「困难的」，也可作副词「努力地」',
+        'quite 相当；很：quite good 相当好',
+        'Maths 数学 / English 英语（学科名）'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        '一般现在时三单：he/she/it 作主语，动词加 s——He works hard. 他学习很努力。',
+        'they/we/you 复数主语，动词用原形：They work hard. 他们很努力。',
+        'be good at 擅长于：She\'s quite good at English. 她英语相当好。',
+        'be good at + 名词 / 动词-ing：I\'m good at drawing. 我擅长画画；She\'s good at dancing. 她擅长跳舞。',
+        'He work hard. 是错句——he 是三单，要说 He works hard.'
+      ],
+    },
+    {
+      label: '习惯·养成',
+      items: [
+        '学习要像课文里的人物一样努力，才能天天进步——Work hard, play hard! 认真学习，快乐游戏！',
+        '每天坚持读英语、听英语，英语会越来越好；上课认真听讲、按时完成作业正是努力的表现'
+      ],
+    },
+  ],
+  'english3wyb:wi9': [
+    {
+      label: '重点词汇',
+      items: [
+        'young 年轻的 ↔ old 年老的（old 还有「旧的」意思）',
+        'tall 高的：He was short then. Now he is tall. 那时矮，现在高。',
+        'then 那时（句尾常表「当时」）↔ now 现在'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'was 是 is/am 的过去式，were 是 are 的过去式——描述过去的状态',
+        'I/he/she/it + was；you/we/they + were：They were very young. （那时）他们非常小。',
+        'He was in Hong Kong. 他（当时）在香港——说的是过去，现在不一定',
+        '过去时间配过去时：I was at home yesterday. 我昨天在家。',
+        'They was young. 是错句——they 配 were：They were young.'
+      ],
+    },
+    {
+      label: '故事·文化',
+      items: [
+        '翻翻老照片，用 was/were 说过去：I was two then. 我那时两岁。',
+        '长大对比：Then I was small. Now I am big. 那时小，现在大；He was short then. Now he is tall. 那时矮，现在高。'
+      ],
+    },
+  ],
+  'english3wyb:wi10': [
+    {
+      label: '重点词汇',
+      items: [
+        'first 第一 / second 第二 / third 第三——序数词，表示顺序',
+        'floor 楼层；地板：on the second floor 在二楼',
+        'one/two/three 是数数，first/second/third 是排第几'
+      ],
+    },
+    {
+      label: '语法·句型',
+      items: [
+        'Were you on the second floor? 你（当时）在二楼吗？——Were you...? 问过去的状况',
+        '回答：Yes, I was. / No, I wasn\'t.',
+        'It was there. 它（当时）在那里；It was on the desk. 它（当时）在桌上。',
+        'They were on the first floor. 他们（当时）在一楼。',
+        '问过去的位置：Where was the bag? 书包（当时）在哪儿？'
+      ],
+    },
+    {
+      label: '故事·文化',
+      items: [
+        '楼层用序数词说：the first floor 一楼、the second floor 二楼、the third floor 三楼（floor 不加 s）',
+        'first 除了「第一」，还可以表示「最先」'
+      ],
+    },
+  ],
+  'math3:p1': [
+    {
+      label: '计算方法',
+      items: [
+        '没有括号的混合运算先乘除后加减：18 + 36 ÷ 6 先算 36 ÷ 6 = 6，再算 18 + 6 = 24',
+        '有括号先算括号里的：(46 - 28) × 3 先算 46 - 28 = 18，再算 18 × 3 = 54',
+        '按顺序两步算：7 × 8 - 36 先算 7 × 8 = 56，再算 56 - 36 = 20；72 ÷ 8 - 4 先算 72 ÷ 8 = 9，再算 9 - 4 = 5'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '单价 × 数量 = 总价：一支铅笔 3 元买 4 支，总价 3 × 4 = 12 元',
+        '总价 ÷ 数量 = 单价：3 千克苹果 27 元，每千克 27 ÷ 3 = 9 元',
+        '速度 × 时间 = 路程：每分钟走 60 米、走 5 分钟，60 × 5 = 300 米；由它还能推出路程 ÷ 速度 = 时间、路程 ÷ 时间 = 速度',
+        '总数 ÷ 份数 = 每份数：30 个苹果平均分给 5 个小朋友，30 ÷ 5 = 6 个'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '列综合算式要加括号：8 + 4 = 12、12 × 3 = 36 合成 (8 + 4) × 3 = 36，不加括号就变成先乘后加',
+        '除法本来先算就不用加括号：36 ÷ 4 = 9、20 - 9 = 11 合成 20 - 36 ÷ 4 = 11',
+        '两步应用题先求中间量：每本 6 元买 4 本付 50 元，先算总价 6 × 4 = 24 元，再算找回 50 - 24 = 26 元'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '100 - 6 × 7 要先算乘法 6 × 7 = 42，再算 100 - 42 = 58，不能先算 100 - 6',
+        '括号会改变结果：5 + 3 × 4 = 17，(5 + 3) × 4 = 32，加括号变成先算加法、结果变大'
+      ],
+    },
+  ],
+  'math3:p2': [
+    {
+      label: '计算方法',
+      items: [
+        '口算一位数乘整十数：20 × 4 先算 2 × 4 = 8，末尾添 1 个 0 得 80；40 × 5 = 200',
+        '口算一位数乘整百数：300 × 3 先算 3 × 3 = 9，末尾添 2 个 0 得 900；600 × 4 = 2400',
+        '竖式从个位乘起、满十进一：16 × 5 个位 6 × 5 = 30 写 0 进 3，十位 1 × 5 = 5 加进位 3 得 8，积是 80',
+        '中间有 0 也要一位一位乘：205 × 4 = 820、108 × 3 = 324',
+        '位值原理：23 × 4 中十位的 2 表示 2 个十，2 个十乘 4 是 8 个十，积的十位写 8'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '估算：49 × 6 把 49 看作 50，50 × 6 = 300，结果大约 300（精确值 294）',
+        '用估算比大小：399 × 6 看作 400 × 6 = 2400，比 2000 大（实际 2394）',
+        '先估一估再精算：31 × 8 看作 30 × 8 = 240（精确值 248），估算能检查结果合不合理'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '末尾的 0 别丢：600 × 4 = 2400、40 × 5 = 200，添 0 的个数要数清',
+        '0 乘任何数都得 0：0 × 5 = 0、8 × 0 = 0，不要写成 5',
+        '进位数别漏加：48 × 6 个位 8 × 6 = 48 写 8 进 4，十位 4 × 6 = 24 加 4 得 28，积是 288'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '好朋友数凑整：25 × 4 = 100、25 × 8 = 200，积的末尾都有 2 个 0',
+        '限乘 45 人的小客车租 4 辆：45 × 4 = 180 人，最多能坐 180 人',
+        '去尾问题：45 个杯子每 6 个装一盒，45 ÷ 6 = 7 盒余 3 个，最多装满 7 盒'
+      ],
+    },
+  ],
+  'math3:p3': [
+    {
+      label: '概念·要点',
+      items: [
+        '三角形由 3 条线段围成，有 3 条边、3 个角、3 个顶点',
+        '四边形由 4 条线段围成：长方形、正方形、平行四边形都是四边形，都有 4 条边、4 个角',
+        '长方形对边相等、正方形四条边都相等，它们的四个角都是直角；圆由曲线围成，不是四边形',
+        '锐角比直角小，钝角比直角大；一块三角尺上有 1 个直角和 2 个锐角'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '比角的大小用三角尺上的直角去比一比；角的大小只与两边张开的程度有关——用放大镜看 30° 的锐角，看到的还是锐角',
+        '钟面认角：3 时整时针指 3、分针指 12，两针正好组成直角',
+        '生活中的图形：红领巾是三角形，最大的角是钝角，另外两个是锐角'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '正方形是特殊的长方形（四个角是直角、对边相等），不能说「正方形不是长方形」',
+        '把一个钝角分成两个角，不一定都是锐角，也可能分出一个直角',
+        '三角形的三个角中最多只有 1 个直角'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '三角形具有稳定性、四边形容易变形，桥梁和屋架常做成三角形',
+        '两个完全一样的直角三角形可以拼成一个长方形（或平行四边形）',
+        '至少用 4 个完全一样的正方形才能拼成更大的正方形，2 个只能拼成长方形'
+      ],
+    },
+  ],
+  'math3:p4': [
+    {
+      label: '计算方法',
+      items: [
+        '口算一位数除整十数：60 ÷ 3 先算 6 ÷ 3 = 2，末尾添 1 个 0 得 20；240 ÷ 6 = 40',
+        '口算一位数除整百数：800 ÷ 4 先算 8 ÷ 4 = 2，末尾添 2 个 0 得 200；560 ÷ 8 = 70',
+        '竖式除法除到哪一位、商就写在那一位上面：84 ÷ 4 = 21；96 ÷ 8 十位商 1 余 1，落下 6 得 16，16 ÷ 8 = 2，商 12',
+        '中间不够商 1 要写 0 占位：612 ÷ 3 = 204'
+      ],
+    },
+    {
+      label: '公式·概念',
+      items: [
+        '除法是乘法的逆运算：96 ÷ 3 = 32，用商 × 除数 = 被除数验算，32 × 3 = 96',
+        '有余数除法用商 × 除数 + 余数 = 被除数验算：51 ÷ 4 = 12 余 3，12 × 4 + 3 = 51；75 ÷ 6 = 12 余 3，12 × 6 + 3 = 75',
+        '余数必须比除数小：除数是 6 时余数最大是 5',
+        '求被除数：除数 9、商 12、余数 5，被除数 = 12 × 9 + 5 = 113'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '0 除以任何不是 0 的数都得 0（0 ÷ 8 = 0），0 不能作除数',
+        '50 ÷ 7 = 7 余 1（7 × 7 = 49，50 - 49 = 1），余数不是 3',
+        '被除数相同，除数越大商越小：120 ÷ 3 = 40 > 120 ÷ 4 = 30'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '84 个乒乓球每 6 个装一筒：84 ÷ 6 = 14 筒',
+        '72 名同学平均分成 6 组做游戏：72 ÷ 6 = 12 人'
+      ],
+    },
+  ],
+  'math3:p5': [
+    {
+      label: '概念·要点',
+      items: [
+        '一年有 12 个月：大月（31 天）有 1、3、5、7、8、10、12 月，共 7 个',
+        '小月（30 天）有 4、6、9、11 月共 4 个，口诀「四六九冬三十天」',
+        '二月是特殊月：平年 28 天、闰年 29 天，没有 2 月 30 日',
+        '平年全年 365 天、闰年全年 366 天；一天有 24 小时，时针正好走 2 圈',
+        '一年分 4 个季度，每 3 个月一个：1~3 月第一季度、4~6 月第二季度（六一儿童节在第二季度）'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '判断闰年：年份 ÷ 4 没有余数一般是闰年，如 2024 ÷ 4 = 506、2028 ÷ 4 = 507',
+        '整百年要能被 400 整除才是闰年：1600 ÷ 400 = 4 是闰年，1700、1900、2100 都是平年',
+        '经过时间分段算：早上 8 时 30 分到校、下午 4 时 30 分放学，3 小时 30 分 + 4 小时 30 分 = 8 小时'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '闰年全年是 366 天不是 365 天，平年才是 365 天',
+        '2100 年虽然是 4 的倍数，但它是整百年：2100 ÷ 400 = 5 余 100，是平年'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '天数相加：七月 31 天 + 八月 31 天 = 62 天；九月 30 天 + 十月 31 天 = 61 天；平年 1 月 + 2 月 = 31 + 28 = 59 天',
+        '平年 365 天是 52 个星期零 1 天：365 ÷ 7 = 52 余 1',
+        '8 月是大月，最后一天是 8 月 31 日'
+      ],
+    },
+  ],
+  'math3:p6': [
+    {
+      label: '公式·概念',
+      items: [
+        '周长是绕封闭图形一周的长度，可以用绳子沿边线围一圈再拉直量',
+        '长方形周长 = (长 + 宽) × 2：长 12 厘米宽 8 厘米，(12 + 8) × 2 = 40 厘米',
+        '正方形周长 = 边长 × 4：边长 6 厘米，6 × 4 = 24 厘米'
+      ],
+    },
+    {
+      label: '计算方法',
+      items: [
+        '长方形周长两种算法：(6 + 4) × 2 = 20 厘米，或 6 × 2 + 4 × 2 = 20 厘米',
+        '已知周长逆推：周长 30 厘米、宽 6 厘米，长 + 宽 = 30 ÷ 2 = 15，长 = 15 - 6 = 9 厘米',
+        '绳子围图形先想周长：20 厘米绳子围长 6 厘米的长方形，宽 = 20 ÷ 2 - 6 = 4 厘米'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '别忘了乘 2：长 8 米宽 2 米，周长是 (8 + 2) × 2 = 20 米，10 米只是长 + 宽',
+        '周长和面积是两回事：12 × 8 = 96 算的是面积，周长是 (12 + 8) × 2 = 40 厘米',
+        '周长相等的长方形长和宽不一定相等：长 8 宽 2 与长 7 宽 3 的周长都是 20 厘米',
+        '复名数换算：3 米 5 厘米 = 305 厘米（3 米 = 300 厘米），不是 35 厘米'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '长度单位进率：1 米 = 10 分米 = 100 厘米，4 米 = 40 分米，1 米 30 厘米 = 130 厘米',
+        '铁丝围成边长 3 分米的正方形，铁丝长就是周长：3 × 4 = 12 分米',
+        '正方形桌面边长 9 分米，四周贴一圈花边：9 × 4 = 36 分米',
+        '两个边长 4 厘米的正方形拼成长方形：长 8 宽 4，周长 (8 + 4) × 2 = 24 厘米，比两个正方形周长的和少 2 条边'
+      ],
+    },
+  ],
+  'math3:p7': [
+    {
+      label: '概念·要点',
+      items: [
+        '千米（公里）是比米大的长度单位：1 千米 = 1000 米；全程马拉松大约 42 千米',
+        '千米量感：标准跑道一圈 400 米，2 圈半约 1 千米；成年人步行 1 千米大约 15 分钟',
+        '测量较长距离用米或千米：量学校到地铁站用米合适，量上海到北京用千米'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '设计比赛路线：先测量各段路的长度、算出总长，再安排补给点，还要考虑安全和路面平整',
+        '读路线图把各段相加：起点到饮水站 2 千米 + 饮水站到终点 3 千米 = 5 千米；三段 1、2、3 千米共 6 千米',
+        '间隔问题：10 千米路线每 2 千米设一个饮水点（起点不算），10 ÷ 2 = 5 个；9 千米每 3 千米一个，9 ÷ 3 = 3 个'
+      ],
+    },
+    {
+      label: '计算方法',
+      items: [
+        '千米与米换算：6 千米 = 6000 米、4000 米 = 4 千米；3000 米和 3 千米一样长',
+        '先统一单位再计算：12 千米 = 12000 米，12000 - 5000 = 7000 米；3 千米 = 3000 米，3000 - 1500 = 1500 米',
+        '估算路程：每分钟跑 200 米，200 × 10 = 2000 米 = 2 千米；每分钟 180 米跑 5 分钟，180 × 5 = 900 米'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '3000 米不比 3 千米长，两个一样长',
+        '量很长的路程别用厘米：量上海到北京的路程用千米最合适'
+      ],
+    },
+  ],
+  'math3:p8': [
+    {
+      label: '概念·要点',
+      items: [
+        '一副七巧板共 7 块：5 个三角形、1 个正方形、1 个平行四边形',
+        '5 个三角形都是直角三角形，按大小分 3 种：2 个大、1 个中、2 个小',
+        '两块大三角形完全一样，叠在一起能完全重合；一块大三角形等于 4 块小三角形的大小',
+        '七巧板起源于中国，古时叫「七巧图」，传到国外被称为「东方魔板」'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '拼图先想好要拼什么，再挑选合适的板，通过旋转、翻转、移动来试拼',
+        '两块完全一样的小三角形可以拼成中三角形、正方形或平行四边形',
+        '两块大三角形斜边对斜边拼成正方形，直角边对直角边拼成一个大三角形'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '七巧板每块板的边都是直的，拼不出由曲线围成的圆',
+        '旋转、翻转只改变图形的方向和位置，形状和大小都不变',
+        '用的板多总面积不一定大：拼成的图形总面积等于所用各块板大小的和'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '用 7 块板拼回原来的大正方形，总面积不变（面积守恒的初步体验）',
+        '七巧板能拼出动物、房子、船等图案，拼「小房子」时屋顶常用大三角形'
+      ],
+    },
+  ],
+  'math3:p9': [
+    {
+      label: '计算方法',
+      items: [
+        '两步运算回顾：先乘除后加减、有括号先算括号，18 + 36 ÷ 6 先算 36 ÷ 6 = 6，再算 18 + 6 = 24',
+        '一位数乘法回顾：口算 20 × 4 = 80；竖式 16 × 5 = 80，满十进一',
+        '一位数除法回顾：96 ÷ 8 = 12；612 ÷ 3 = 204，中间不够商 1 写 0 占位',
+        '巧算：45 × 2 + 45 × 2 是 4 个 45，45 × 4 = 180；24 × 5 + 24 × 5 = 24 × 10 = 240',
+        '估算回顾：32 × 9 大约 270~290（精确 288）；29 × 8 看作 30 × 8 = 240（精确 232）'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '图形回顾：三角形有 3 条边 3 个角，四边形有 4 条边；四个角都是直角的四边形是长方形，四条边还相等才是正方形',
+        '年月日回顾：大月 31 天共 7 个，小月 30 天共 4 个，二月平年 28 天、闰年 29 天',
+        '平闰年回顾：平年全年 365 天、闰年 366 天，年份是 4 的倍数一般是闰年（整百年要被 400 整除）',
+        '周长回顾：绕图形一周的长度是周长；长方形周长 = (长 + 宽) × 2，正方形周长 = 边长 × 4',
+        '千米回顾：1 千米 = 1000 米，全程马拉松约 42 千米'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '乘除互逆验算：8 × 7 = 56，可得 56 ÷ 7 = 8、56 ÷ 8 = 7；有余数用 30 × 4 + 3 = 123 验算',
+        '乘法的意义：5 个 6 相加写成 6 × 5 = 30；6 个 13 相加是 13 × 6 = 78',
+        '两步应用题先求中间量：5 盒钢笔每盒 12 支，12 × 5 = 60 支，60 - 28 = 32 支',
+        '两步估算：每天看 8 页看了 9 天，8 × 9 = 72 页，125 - 72 = 53 页'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '0 乘任何数都得 0，0 除以任何不是 0 的数都得 0，0 不能作除数',
+        '被除数相同除数越大商越小：36 ÷ 9 = 4 < 36 ÷ 4 = 9',
+        '四个角都是直角的四边形是长方形，不一定是正方形',
+        '2 月没有 30 日：平年最后一天是 2 月 28 日，闰年是 2 月 29 日',
+        '周长面积别混：长 9 米宽 7 米的菜地，篱笆 (9 + 7) × 2 = 32 米，9 × 7 = 63 是面积'
+      ],
+    },
+  ],
+  'math3b:zw1': [
+    {
+      label: '计算方法',
+      items: [
+        '带小括号的四则运算先算括号里的：(12 + 8) ÷ 5 先算 12 + 8 = 20，再算 20 ÷ 5 = 4',
+        '没有括号仍先乘除后加减：30 + 6 × 5 先算 6 × 5 = 30，再算 30 + 30 = 60',
+        '括号里算出 0 也能除：(45 - 45) ÷ 9 = 0 ÷ 9 = 0；(36 - 12) ÷ 6 先算 36 - 12 = 24，再算 24 ÷ 6 = 4'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '边长 1 分米的正方形，面积是 1 平方分米；边长 10 厘米的正方形面积 100 平方厘米 = 1 平方分米',
+        '1 平方分米 = 100 平方厘米，相邻面积单位的进率是 100，不是 10',
+        '面积单位的选择：课桌面面积约 24 平方分米，教室地面面积约 54 平方米',
+        '组合图形：拼合不重叠时总面积等于两个图形面积的和；把图形剪开，面积也不会丢失'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '乘法分配巧算：7 × 8 + 7 × 2 是 10 个 7，等于 7 × (8 + 2) = 70；8 × 7 + 8 × 3 = 8 × 10 = 80',
+        '好朋友数凑整：25 × 4 = 100，见到 25 想 4',
+        '拼组图形算面积：两个边长 3 厘米的正方形拼成长方形，3 × 3 = 9，9 × 2 = 18 平方厘米；三个边长 2 厘米的正方形拼成一排，2 × 2 = 4，4 × 3 = 12 平方厘米'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '有括号不能从左往右依次算：要先算括号里的，再按先乘除后加减',
+        '100 - 25 × 4 要先算乘法 25 × 4 = 100，再算 100 - 100 = 0，不能先算 100 - 25',
+        '1 平方分米 = 100 平方厘米，不是 10 平方厘米'
+      ],
+    },
+  ],
+  'math3b:zw2': [
+    {
+      label: '公式·概念',
+      items: [
+        '速度 × 时间 = 路程，路程 ÷ 时间 = 速度，路程 ÷ 速度 = 时间',
+        '速度的写法：每小时行 120 千米写作 120 千米/时，斜线表示「每」',
+        '商不变的规律：42 ÷ 6 = 7，被除数和除数同时乘 10，420 ÷ 60 的商还是 7'
+      ],
+    },
+    {
+      label: '计算方法',
+      items: [
+        '两位数乘两位数拆开算：25 × 12 = 25 × 10 + 25 × 2 = 250 + 50 = 300；34 × 21 = 680 + 34 = 714；23 × 32 = 690 + 46 = 736',
+        '乘整十数：15 × 30 先算 15 × 3 = 45 再添一个 0 得 450；13 × 40 = 520',
+        '两位数除法试商用乘法帮忙：96 ÷ 24 = 4（24 × 4 = 96）；168 ÷ 21 = 8（21 × 8 = 168）；312 ÷ 52 = 6',
+        '整十数除法：840 ÷ 40 想 84 ÷ 4 = 21 得 21；720 ÷ 90 想 72 ÷ 9 = 8 得 8',
+        '竖式位值：43 × 26 中十位上的 2 表示 2 个十，43 × 2 个十 = 86 个十，也就是 860'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '70 × 10 = 700 米，不是 710 米',
+        '13 × 40 = 520，先算 13 × 4 = 52 只添一个 0，不是 5200'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '速度 × 时间 = 路程：每分钟 60 米走 5 分钟，60 × 5 = 300 米；每分钟 250 米行 4 分钟，250 × 4 = 1000 米',
+        '路程 ÷ 速度 = 时间：600 米、每分钟走 60 米，600 ÷ 60 = 10 分钟',
+        '路程 ÷ 时间 = 速度：3 分钟行 2700 米，2700 ÷ 3 = 900 米'
+      ],
+    },
+  ],
+  'math3b:zw3': [
+    {
+      label: '概念·要点',
+      items: [
+        '条形统计图用直条的长短表示数量的多少：直条越长数量越多，越短数量越少',
+        '1 格可以表示多个数量：表示 2、5、10……数量大时 1 格表示更多，画图更方便',
+        '读图先看纵轴刻度：刻度是 0、5、10、15……相邻刻度相差 5，1 格就表示 5',
+        '画「正」字收集数据：一个「正」字 5 画表示 5 票，45 人投票要画 45 ÷ 5 = 9 个「正」字'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '读直条：1 格表示 5 人，3 格表示 5 × 3 = 15 人；1 格表示 4 人，6 格表示 4 × 6 = 24 人',
+        '画直条：1 格表示 10 人，30 人要画 30 ÷ 10 = 3 格；1 格表示 5 本，45 本要画 45 ÷ 5 = 9 格',
+        '比多少：两个直条相差的格数越多，两种数量相差就越大'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '一格多个再比较：故事书 6 格、科技书 4 格、1 格 3 本，故事书 6 × 3 = 18 本、科技书 4 × 3 = 12 本，多 18 - 12 = 6 本',
+        '1 格表示 5 人，直条画 4 格就表示 5 × 4 = 20 人'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '1 格不一定只表示 1 个数量，读图前先看刻度',
+        '收集数据要真实，调查到多少记录多少，不能凭猜测填写'
+      ],
+    },
+  ],
+  'math3b:zw4': [
+    {
+      label: '概念·要点',
+      items: [
+        '平均分是分数的前提：把一个月饼平均分成 2 份，每份是它的二分之一，写作 1/2',
+        '分母表示平均分成的份数，分子表示取的份数：3/5 表示平均分成 5 份、取其中的 3 份',
+        '几分之几由几个几分之一组成：4/9 里有 4 个 1/9，5/8 里有 5 个 1/8',
+        '整体与部分：整体可以是一个物体，也可以是一些物体——8 个苹果中的 3 个是这个整体的 3/8',
+        '读分数先读分母再读分子：1/4 读作四分之一、3/7 读作七分之三；写分数分母在下、分子在上（六分之一写作 1/6）'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '同分母分数比大小，分子大的大：5/8 > 3/8',
+        '几分之一比大小，分的份数越多每份越小：1/2 > 1/3，1/6 > 1/8',
+        '分数应用：12 朵花平均分成 3 份，每份是 1/3、有 12 ÷ 3 = 4 朵；15 个气球平均分给 3 个班，每班分 1/3、有 15 ÷ 3 = 5 个'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '「分成 2 份」不等于「平均分成 2 份」：不平均分，每份不一定相等，不能用分数表示',
+        '6 个圆平均分成 3 份，每份是这些圆的 1/3（2 个圆），不是 1/6',
+        '分母相同时分子大的分数大：3/5 > 2/5，不是分子小的反而大'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '10 颗糖平均分给 5 个小朋友，每人分得这些糖的 1/5，也就是 10 ÷ 5 = 2 颗',
+        '把一张纸平均分成 5 份，每份是这张纸的 1/5'
+      ],
+    },
+  ],
+  'math3b:zw5': [
+    {
+      label: '概念·要点',
+      items: [
+        '计算器常用键：ON 开机（有的写作 ON/C）、OFF 关机、CE/C 清除输错的内容',
+        '算盘：一颗上珠表示 5，一颗下珠表示 1；表示 8 要拨 1 颗上珠和 3 颗下珠，共 4 颗',
+        '算盘是我国古代常用的计数和计算工具；计算器算得又快又准，是大数计算的好帮手'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '用计算器按键的顺序：先输第一个数，再按运算符号，输入第二个数，最后按等号',
+        '输错数字按清除键（CE/C）更方便，不用关机重来',
+        '计算器也要验算：加法算完用减法验算（1245 - 789 = 456），减法用加法验算（568 + 456 = 1024）'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '简单的口算要自己算，计算器用在复杂的大数计算上，如 9999 + 9999',
+        '输入顺序不能乱，不能先输第二个数再按运算符号',
+        '按错键结果就错：计算器算出来的不一定都对，重要的计算还要验算'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '用计算器算：1234 + 5678 = 6912、305 + 498 = 803',
+        '先口算估算再验证：999 × 9 = 8991（9000 - 9）、598 × 6 = 3588'
+      ],
+    },
+  ],
+  'math3b:zw6': [
+    {
+      label: '公式·概念',
+      items: [
+        '周长是绕图形一周边线的总长度，任何平面图形都有周长，三角形也有',
+        '长方形周长 = (长 + 宽) × 2，周长的一半正好是长 + 宽',
+        '正方形周长 = 边长 × 4；已知周长求边长用周长 ÷ 4：36 ÷ 4 = 9 厘米'
+      ],
+    },
+    {
+      label: '计算方法',
+      items: [
+        '长方形周长：长 8 厘米宽 5 厘米，(8 + 5) × 2 = 26 厘米；长 10 宽 6，(10 + 6) × 2 = 32 厘米',
+        '正方形周长：边长 6 厘米，6 × 4 = 24 厘米；边长 8 分米，8 × 4 = 32 分米',
+        '已知周长求宽：周长 24 厘米、长 8 厘米，24 ÷ 2 = 12，宽 = 12 - 8 = 4 厘米'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '长 10 厘米宽 2 厘米的长方形周长是 (10 + 2) × 2 = 24 厘米，12 厘米只是长 + 宽',
+        '两个完全一样的正方形拼成长方形，周长比原来两个正方形周长的和少 2 条边（中间两条边藏起来了）',
+        '周长的单位是长度单位（厘米、分米、米）：黑板一周大约 10 米'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '菜地围一圈篱笆：长 9 米宽 4 米，(9 + 4) × 2 = 26 米',
+        '沿操场跑一圈：长 60 米宽 40 米，(60 + 40) × 2 = 200 米',
+        '正方形桌布缝一圈花边：边长 8 分米，8 × 4 = 32 分米',
+        '比周长：长 6 宽 3 的长方形 (6 + 3) × 2 = 18 厘米，边长 5 的正方形 5 × 4 = 20 厘米，正方形的大'
+      ],
+    },
+  ],
+  'math3b:zw7': [
+    {
+      label: '计算方法',
+      items: [
+        '运算顺序回顾：42 - 42 ÷ 6 先算除法 42 ÷ 6 = 7，再算 42 - 7 = 35',
+        '同级运算从左往右：25 × 4 ÷ 25 × 4 = 100 ÷ 25 × 4 = 4 × 4 = 16，不是 1',
+        '乘与除回顾：26 × 3 = 78（20 × 3 = 60、6 × 3 = 18）；96 ÷ 3 = 32（90 ÷ 3 = 30、6 ÷ 3 = 2）；102 ÷ 6 = 17',
+        '一个数乘 0 得 0：56 × 0 = 0，不是还得这个数'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '面积单位回顾：相邻面积单位的进率是 100，1 平方米 = 100 平方分米；边长 1 米的正方形面积是 1 平方米',
+        '分数回顾：平均分是前提，分母表示分的份数、分子表示取的份数；同分母分子大的大，如 5/8 > 3/8',
+        '统计回顾：条形统计图 1 格可以表示多个数量，直条越长数量越多',
+        '速度回顾：速度 × 时间 = 路程，速度写作「300 千米/时」这样的复合单位',
+        '计算器与算盘回顾：ON 开机、OFF 关机、CE 清除；算盘上珠一颗表示 5、下珠一颗表示 1'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '数学广场——搭配：按顺序一件配一件，3 件上衣配 2 条裤子有 3 × 2 = 6 种；4 件上衣配 3 条裤子有 4 × 3 = 12 种，不重复不遗漏',
+        '谁围出的面积最大：周长相同，围成正方形面积最大。16 厘米铁丝围成边长 4 的正方形，面积 4 × 4 = 16；20 米绳子围成边长 5 米的正方形，面积 25 平方米',
+        '数学广场——放苹果：3 个苹果放进 2 个盘子，总有一个盘子至少放 2 个；5 只小鸟放进 4 个鸟笼，总有一个笼子至少 2 只',
+        '周长逆推：长方形周长 24 厘米、长 8 厘米，24 ÷ 2 = 12，宽 = 12 - 8 = 4 厘米'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '乘除应用：每支笔 3 元买 24 支，3 × 24 = 72 元；每盒 6 块蛋糕买 15 盒，6 × 15 = 90 块',
+        '巧算凑整：25 × 8 = 200（25 × 4 = 100 再乘 2）',
+        '周长应用：长 5 厘米宽 3 厘米的长方形，(5 + 3) × 2 = 16 厘米'
+      ],
+    },
+  ],
+  'math3bs:kc1': [
+    {
+      label: '计算方法',
+      items: [
+        '有乘有加先算乘：3 + 2×4 = 3 + 8 = 11（先算 2×4=8，不是先算 3+2）',
+        '有除有减先算除：20 - 8÷2 = 20 - 4 = 16（先算 8÷2=4，再从 20 里减）',
+        '乘加混算分两步：3×4 + 6 = 12 + 6 = 18，先算乘再算加',
+        '除减混算：18÷3 - 2 = 6 - 2 = 4（先算 18÷3=6，再减 2）'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '小括号的作用是改变运算顺序：括号里的要先算，想先算的部分就放进括号里',
+        '有小括号先算括号里：50 - (20 + 15) = 50 - 35 = 15',
+        '(35 - 20) ÷ 5 = 15 ÷ 5 = 3（先算括号里的减法，再算除法）'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '3 + 2×4 = 11 不是 20：先算 2×4=8 再加 3，把 3+2 先加就错啦',
+        '30 - 5×4 = 10：先算 5×4=20，再算 30-20=10；先算 30-5 再乘就错啦',
+        '(8 + 4)×5 = 60，而 8 + 4×5 = 28：小括号改变运算顺序，结果就不同'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '购物找回：每支笔 2 元买 5 支付 20 元，先算 2×5=10（元），再算 20-10=10（元）',
+        '付 20 元买 5 本每本 3 元的练习本：先算 3×5=15（元），应找回 20-15=5（元）'
+      ],
+    },
+  ],
+  'math3bs:kc2': [
+    {
+      label: '公式·概念',
+      items: [
+        '长度单位相邻进率是 10：1 厘米 = 10 毫米，1 分米 = 10 厘米，1 米 = 10 分米',
+        '1 千米 = 1000 米（千米与米的进率是 1000）；1 米 = 100 厘米',
+        '1 分米 = 100 毫米：1 分米 = 10 厘米，1 厘米 = 10 毫米，10×10=100'
+      ],
+    },
+    {
+      label: '计算方法',
+      items: [
+        '千米化米：3 千米 = 3 个 1000 米 = 3000 米；5000 米里有 5 个 1000 米，就是 5 千米',
+        '先换算再计算：铅笔长 12 厘米用去 40 毫米，40 毫米 = 4 厘米，12 - 4 = 8（厘米）',
+        '一步约 5 分米走 10 步：5×10 = 50（分米）= 5 米'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '填单位想实物：旗杆约 12 米、火车每小时约 120 千米、课本厚约 6 毫米、硬币厚约 2 毫米、牙膏长约 15 厘米',
+        '比较长度先统一单位：4 分米 = 40 厘米，40＞39，所以 4 分米＞39 厘米',
+        '估一估：三年级小朋友身高大约 135 厘米，也就是 1 米 35 厘米'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '1 米 = 10 分米，不是 100 分米：相邻长度单位进率是 10',
+        '8 千米 = 8000 米，两个一样长：8 千米不比 8000 米短'
+      ],
+    },
+  ],
+  'math3bs:kc3': [
+    {
+      label: '计算方法',
+      items: [
+        '相同数位对齐再相加：118 + 104 = 222（个位 8+4=12，写 2 进 1）',
+        '连续进位加：456 + 378 = 834（个位 6+8=14、十位 5+7+1=13、百位 4+3+1=8）',
+        '连续退位减：812 - 476 = 336（个位 2-6 不够退一当十，12-6=6；十位退后 10-7=3；百位 7-4=3）',
+        '十位是 0 连着退：602 - 158 = 444（从百位退 1 当 10 个十，再退给个位）',
+        '购物找零：外套 268 元付 300 元，300 - 268 = 32（元）（个位 0-8 退一当十，10-8=2）'
+      ],
+    },
+    {
+      label: '公式·概念',
+      items: [
+        '加法验算：和 - 一个加数 = 另一个加数，如 834 - 378 = 456，说明 456 + 378 = 834 算对了',
+        '减法验算：差 + 减数 = 被减数，如 444 + 158 = 602，说明 602 - 158 = 444 算对了'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '估算先凑整：398 接近 400、401 接近 400，398 + 401 ≈ 400 + 400 = 800',
+        '购物估算：296 接近 300、198 接近 200，买两样大约 300 + 200 = 500（元）'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '635 + 175 = 810，不是 800：两次连续进位，进上来的 1 别忘加',
+        '两个三位数相加，和不一定是四位数：200 + 300 = 500，还是三位数',
+        '最大的三位数是 999，999 + 1 = 1000 才变成四位数'
+      ],
+    },
+  ],
+  'math3bs:kc4': [
+    {
+      label: '概念·要点',
+      items: [
+        '观察一个物体（如长方体纸箱），一次最多同时看到 3 个面（如前面、上面、侧面）',
+        '从不同位置观察同一个物体，看到的形状可能不同——因为观察的位置不同',
+        '离物体越近看到的越大，离得越远看到的越小'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '竖放的圆柱：从正面看是长方形，从上面看杯口是圆',
+        '球从任何方向看都是圆；正方体从正面、上面、侧面看都是正方形',
+        '搭一搭：3 个小正方体横着排成一排，从正面看是 3 个小正方形；上下叠成一列，从上面只看到 1 个'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '长方体从上面看到的不一定是正方形：长长的纸箱从上面看到的是长方形',
+        '横放的圆柱从侧面看是长方形不是圆；从上面看才是圆',
+        '两个人站在不同位置看同一块黑板（或讲台），看到的画面可能不一样，不能说「一定完全一样」'
+      ],
+    },
+  ],
+  'math3bs:kc5': [
+    {
+      label: '概念·要点',
+      items: [
+        '角由 1 个顶点和 2 条边组成，两条边都从顶点出发',
+        '角的大小与边的长短无关，与两边张开的程度有关：张口越大角越大',
+        '角按大小排：锐角＜直角＜钝角（锐角比直角小，钝角比直角大）',
+        '长方形对边相等、四个角都是直角；正方形四条边都相等、四个角都是直角'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '用三角尺判断直角：顶点对顶点、一条边对一条边，另一条边也重合就是直角',
+        '钟面 3 时整，时针分针组成直角；4 时整张口比直角大，是钝角',
+        '一副三角尺拼大角：直角 90° 加 30° 角，可以拼出 120° 的钝角'
+      ],
+    },
+    {
+      label: '公式·概念',
+      items: [
+        '正方形是特殊的长方形：四条边都相等的长方形就是正方形',
+        '四个角都是直角的四边形，不是长方形就是正方形',
+        '两个完全一样的直角三角形可以拼成一个长方形；两个完全一样的正方形可以拼成一个长方形'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '两个锐角不一定能拼成直角：拼起来可能是锐角也可能是钝角，要看两个锐角各多大',
+        '长方形纸有 4 个角，沿直线剪去 1 个角，剩下的图形最多有 5 个角',
+        '「长方形是特殊的正方形」说反了：正方形才是特殊的长方形'
+      ],
+    },
+  ],
+  'math3bs:kc6': [
+    {
+      label: '计算方法',
+      items: [
+        '整十数乘一位数：20×3，先算 2×3=6，末尾添一个 0 得 60',
+        '整百数乘一位数：500×3，先算 5×3=15，末尾添两个 0 得 1500',
+        '口算除法：240÷8，先算 24÷8=3，末尾添一个 0 得 30',
+        '两位数乘一位数拆着算：24×4 = 20×4 + 4×4 = 80 + 16 = 96'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '25×4 = 100：常用好算式，看到就想一百',
+        '包饺子：每盘 6 个、3 盘一共 6×3=18（个）；每盘 15 个、3 盘一共 15×3=45（个）',
+        '植树：每行 12 棵、6 行共 12×6=72（棵），已种 40 棵还剩 72-40=32（棵）',
+        '丰收了：36 个萝卜每筐装 6 个，36÷6=6（个筐）',
+        '分苹果：48 个苹果平均装 4 筐，40÷4=10、8÷4=2，每筐 10+2=12（个）'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '560÷7 = 80，不是 800：先算 56÷7=8，末尾添一个 0 就好',
+        '别丢末尾的 0：240÷8 = 30，先算 24÷8=3，还要添回一个 0',
+        '口算添 0 看因数：20×3 末尾添一个 0，500×3 末尾添两个 0，别添错个数'
+      ],
+    },
+  ],
+  'math3bs:kc7': [
+    {
+      label: '概念·要点',
+      items: [
+        '小数中间的小圆点叫小数点：小数点左边是整数部分，右边是小数部分',
+        '3.5 元就是 3 元 5 角：小数点后第一位表示角',
+        '6.08 元是 6 元零 8 分：小数点后第一位表示角、第二位表示分',
+        '小数不都比 1 小：3.5、10.2 都比 1 大'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '小数读法：小数点左边按整数读，右边一个数字一个数字地读——12.06 读作「十二点零六」',
+        '比较小数先比整数部分：3.2 元＞2.9 元；整数部分相同再比小数部分：2.8＞2.5，所以 2.5 元的铅笔便宜',
+        '0.9 元是 9 角、1.0 元是 10 角，9 角＜10 角，所以 0.9＜1.0',
+        '量身高的小数：1.4 米 = 1 米 4 分米；1.3 米 = 1 米 3 分米 = 1 米 30 厘米'
+      ],
+    },
+    {
+      label: '计算方法',
+      items: [
+        '小数加法元角分开算：8.5 + 1.2，元加元 8+1=9、角加角 5+2=7，得 9.7 元',
+        '角满十要进一：1.6 + 2.7，6 角+7 角=13 角=1 元 3 角，加上 1 元+2 元共 4.3 元',
+        '付 10 元买 8.5 元的故事书：10 元-8 元=2 元，2 元-5 角=1 元 5 角，找回 1.5 元'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '2.5 + 3.6 = 6.1，不是 5.11：5 角+6 角=11 角=1 元 1 角，满十进到元',
+        '1 元 2 角写成小数是 1.2 元（2 角就是 0.2 元）；0.5 元是 5 角',
+        '「小数点右边是整数部分」说反了：小数点左边才是整数部分'
+      ],
+    },
+  ],
+  'math3bs:kc8': [
+    {
+      label: '方法·要点',
+      items: [
+        '调查要让每个人都参与：举手投票，结果才公平可靠',
+        '画「正」字记录：一笔代表 1 票，写满一个「正」是 5 票；两个「正」加 3 画是 10+3=13（票）',
+        '分析数据比多少：喜欢苹果 10 人最多、葡萄 4 人最少，最多比最少多 10-4=6（人）'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '一年有 12 个月，一天有 24 小时',
+        '大月 31 天共 7 个：一月、三月、五月、七月、八月、十月、十二月（腊月）',
+        '2 月天数最少：平年 28 天、闰年 29 天；平年全年 365 天，闰年 366 天',
+        '2023 年 2 月只有 28 天，是平年，全年 365 天'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '搭配问题用乘法：2 件上衣配 3 条裤子，一共有 2×3=6（种）穿法',
+        '早餐 3 种主食配 2 种饮料，各选一种有 3×2=6（种）搭配',
+        '时间计算：8:30 上课一节课 40 分钟，30+40=70（分），满 60 分进 1 时，9:10 下课'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '一个「正」字表示 5 票，不是 10 票：「正」字 5 画，一笔一票',
+        '3 件上衣和 2 条裤子有 3×2=6 种穿法，不是 3+2=5 种',
+        '每一年不都是 365 天：闰年全年 366 天'
+      ],
+    },
+  ],
+  'math3bsb:ki1': [
+    {
+      label: '计算方法',
+      items: [
+        '两位数乘一位数拆着算：23×4 = 20×4 + 3×4 = 80 + 12 = 92',
+        '三位数乘一位数：118×3 = 100×3 + 18×3 = 300 + 54 = 354',
+        '因数中间有 0 也要乘：205×4 = 200×4 + 5×4 = 800 + 20 = 820',
+        '乘法竖式从个位算起：如竖式计算 216×3，先算个位 6×3'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '整百数口算：400×2，想 4 个百乘 2 是 8 个百，得 800',
+        '拆数口算：46×2 = 40×2 + 6×2 = 80 + 12 = 92',
+        '求一个数的几倍是多少用乘法：蝴蝶 8 只，蜻蜓是它的 5 倍，8×5=40（只）'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '乘法是相同加数连加的简便算法：求几个相同加数的和，用乘法计算',
+        '任何数乘 1 都等于它本身，积不会变大',
+        '积的位数要看数的大小：63×8=504 是三位数；425×4=1700 是四位数'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '最大一位数乘最小两位数：9×10=90；最大一位数乘最大两位数：9×99=891',
+        '一箱牛奶 6 盒、25 箱一共 25×6=150（盒）（先算 24×6=144，再加 1×6=6）',
+        '合唱队站 3 排、每排 22 人，一共 22×3=66（人）'
+      ],
+    },
+  ],
+  'math3bsb:ki2': [
+    {
+      label: '概念·要点',
+      items: [
+        '对折后两边能完全重合的图形叫轴对称图形，折痕所在的直线是对称轴',
+        '长方形有 2 条对称轴；正方形有 4 条对称轴（横折、竖折、沿两条对角线折都能重合）',
+        '平移：物体沿直线移动、方向不变，只改变位置，形状和大小都不变',
+        '旋转：物体绕着一个中心点转动，如风车、车轮',
+        '圆（如圆形限速牌）沿任意一条过圆心的线对折都能重合，可看作轴对称图形'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '判断轴对称：沿一条线对折，两边完全重合就是；汉字「中」「田」都是轴对称图形',
+        '剪轴对称图案：把纸对折后剪一剪再展开，两边完全一样',
+        '分清平移旋转：电梯升降、推拉门窗、滑滑梯、拉抽屉是平移；拧水龙头、钟面时针、车轮转动是旋转'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '正方形不止 2 条对称轴：横、竖、两条对角线，一共有 4 条',
+        '荡秋千是旋转（绕着上面的架子摆动），不是平移',
+        '打开抽屉是平移不是旋转：抽屉沿直线被拉出来，方向不变'
+      ],
+    },
+  ],
+  'math3bsb:ki3': [
+    {
+      label: '公式·概念',
+      items: [
+        '周长：封闭图形一周的长度；绕相框边线一圈的绳子长度就是相框的周长',
+        '长方形周长 =（长 + 宽）× 2：长 6 厘米、宽 4 厘米，(6+4)×2=20（厘米）',
+        '正方形周长 = 边长 × 4：边长 5 厘米，周长 5×4=20（厘米）'
+      ],
+    },
+    {
+      label: '计算方法',
+      items: [
+        '长加宽再乘 2：长 8 厘米、宽 5 厘米，(8+5)×2=26（厘米）',
+        '已知周长求宽：周长 24 厘米、长 8 厘米，24÷2=12（长+宽），12-8=4（厘米）',
+        '已知周长求长：周长 30 厘米、宽 5 厘米，30÷2=15，15-5=10（厘米）',
+        '铁丝围最大的正方形：20 厘米铁丝就是周长，边长 20÷4=5（厘米）'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '拼组周长：两个边长 1 厘米的正方形拼成长方形，(2+1)×2=6（厘米），重合的边不再算',
+        '3 个边长 1 厘米的正方形排成一排，拼成的长方形周长 (3+1)×2=8（厘米）',
+        '走一圈就是周长：菜地长 15 米、宽 6 米，沿边走一圈 (15+6)×2=42（米）',
+        '手帕边长 3 分米缝一圈花边：3×4=12（分米）',
+        '制作动物体重「说明书」要选合适单位：大公鸡约 3 千克，成年大熊猫约 100 千克'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '不是只有长方形、正方形才有周长：只要是封闭图形，圆、三角形也有周长',
+        '周长相等的两个长方形，长和宽不一定相等：周长 12 厘米可以是长 5 宽 1，也可以是长 4 宽 2',
+        '两个同样大的正方形拼成长方形后，周长变短：有两条边贴在了一起'
+      ],
+    },
+  ],
+  'math3bsb:ki4': [
+    {
+      label: '计算方法',
+      items: [
+        '拆数口算：84÷4 = 80÷4 + 4÷4 = 20 + 1 = 21',
+        '三位数除以一位数：369÷3 = 300÷3 + 60÷3 + 9÷3 = 100+20+3 = 123',
+        '除法竖式从被除数的最高位除起（和乘法从个位算起相反）',
+        '商中间有 0：408÷4 = 400÷4 + 8÷4 = 100 + 2 = 102，哪一位不够商 1 就商 0 占位'
+      ],
+    },
+    {
+      label: '公式·概念',
+      items: [
+        '验算除法：商 × 除数 = 被除数；62×2=124，说明 124÷2=62 算对了',
+        '被除数 = 商 × 除数：一个数除以 4 商 12 没有余数，这个数是 12×4=48',
+        '除法竖式每一步除得的余数必须比除数小，不然还能再分一次'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '平均分：72 支铅笔平均装进 3 个盒子，72÷3=24（支）',
+        '包含分：96 块蛋糕每 6 块装一盒，96÷6=16（盒）',
+        '66 块饼干平均分给 6 个班，66÷6=11（块）'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '0 不能作除数；0 除以任何不是 0 的数都得 0（0÷8=0）',
+        '414÷2 = 207，不是 27：十位 1 不够商 1，要商 0 占位',
+        '525÷5 = 105：十位 2 不够商 1 商 0 占位，别漏掉中间的 0'
+      ],
+    },
+  ],
+  'math3bsb:ki5': [
+    {
+      label: '方法·要点',
+      items: [
+        '沿对角线剪：长方形沿对角线剪一刀，得到两个完全一样的直角三角形',
+        '剪一串手拉手的小纸人：像折扇子一样来回反复折，剪一刀展开就连成一串',
+        '对折后再剪，展开的图案两边完全重合，是轴对称图形',
+        '图书排序：比较编号从最高位比起，1 号、2 号、10 号从小到大是 1、2、10'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '两个完全一样的直角三角形可以拼成长方形，无论怎么拼也拼不出五边形',
+        '两个完全一样的等边三角形可以拼成平行四边形',
+        '正方形沿两条对角线各剪一刀，能分成 4 个一样大的三角形',
+        '分类整理：把科学、故事、漫画类图书放不同的书架层，找书又快又方便'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '4 个完全一样的小正方形按 2×2 田字格摆，正好拼成一个大正方形',
+        '6 个完全一样的小正方形拼长方形有 2 种拼法：1×6 一排，或 2×3 两排',
+        '同样多的图形，拼法不同，拼出的图案也可能不同'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '正方形沿直线剪去一个角，剩下的图形最多有 5 个角（变成五边形）',
+        '两个同样大的正方形拼成长方形后周长变短，不是不变：有两条边藏进了里面',
+        '纸对折 2 次、沿垂直折痕方向剪一刀，展开后一共有 2 处剪口'
+      ],
+    },
+  ],
+  'math3bsb:ki6': [
+    {
+      label: '公式·概念',
+      items: [
+        '单价 × 数量 = 总价：每支笔 5 元买 4 支，5×4=20（元）',
+        '总价 ÷ 数量 = 单价：3 支笔共 15 元，15÷3=5（元）',
+        '总价 ÷ 单价 = 数量：牛奶每盒 3 元，18 元能买 18÷3=6（盒）',
+        '速度 × 时间 = 路程：每分钟行 500 米，行驶 6 分钟共 500×6=3000（米）'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '变化的量手拉手：一个量变大，另一个也跟着变（买的本数越多花的钱越多），它们之间就有关系',
+        '速度不变时，行驶时间越长，走过的路程就越长',
+        '求一个数的几倍是多少用乘法：小明 9 岁，妈妈年龄是他的 4 倍，9×4=36（岁）'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '找规律看相邻两个数：4、8、12、16、20，每次多 4',
+        '翻倍的规律：1、2、4、8、16，后面的数总是前面的 2 倍',
+        '递减的规律：81、72、63、54 每次少 9；40、35、30、25、20 每次少 5',
+        '总数 ÷ 每份数 = 份数：一本书 30 页每天看 5 页，30÷5=6（天）看完'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '求一个数的几倍用乘法不是除法；已知几倍反过来求一份数才用除法',
+        '找规律不能只看第一个数：要看相邻两个数之间差几还是几倍'
+      ],
+    },
+  ],
+  'math3bsb:ki7': [
+    {
+      label: '概念·要点',
+      items: [
+        '统计的第一步是收集数据：先数一数、记一记，再整理和表示',
+        '条形统计图里直条越高表示数量越多：直条的高矮对应数量的多少',
+        '同一个调查结果，用统计表（精确）或条形统计图（形象）都可以表示'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '画「正」字收集数据：一笔记一个，写满一个「正」字正好 5 个数据',
+        '1 格可以代表多个单位：1 格 2 人、直条 6 格是 6×2=12（人）；1 格 5 人、4 格是 4×5=20（人）',
+        '数据要准确：不重复、不遗漏，记错了要核对后改正',
+        '做家庭旅行计划：想了解全家最想去的地方，要逐一询问每个人并真实记录'
+      ],
+    },
+    {
+      label: '计算方法',
+      items: [
+        '统计表求总数：喜欢红色 12 人、蓝色 8 人、黄色 5 人，12+8+5=25（人）',
+        '唱歌 9 人、画画 7 人、下棋 6 人、踢球 8 人，一共 9+7+6+8=30（人）'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '比多少：唱歌 9 人＞踢球 8 人＞画画 7 人＞下棋 6 人，喜欢唱歌的最多',
+        '制订家庭旅行计划处处是数学：算车票和住宿的总花费、排时间、比路线长短'
+      ],
+    },
+  ],
+  'math3bsb:ki8': [
+    {
+      label: '计算方法',
+      items: [
+        '乘法回顾（第一单元）：36×2 = 30×2 + 6×2 = 60 + 12 = 72；305×3 = 900 + 15 = 915',
+        '除法回顾（第四单元）：76÷4 = 19；65÷5 = 13（60÷5=12，5÷5=1）',
+        '商中间有 0 别忘占位（第四单元）：414÷2 = 207，不是 27',
+        '竖式方向记牢（第一、四单元）：乘法竖式从个位算起，除法竖式从最高位除起'
+      ],
+    },
+    {
+      label: '公式·概念',
+      items: [
+        '周长公式（第三单元）：长方形周长 =（长+宽）×2，长 12 厘米、宽 7 厘米时 (12+7)×2=38（厘米）',
+        '正方形周长 = 边长×4（第三单元）：边长 7 厘米周长 28 厘米；周长 36 厘米则边长 36÷4=9（厘米）',
+        '数量关系（第六单元）：单价×数量=总价、速度×时间=路程、总数÷每份数=份数',
+        '购物最多买几件（第六单元）：每本 8 元的笔记本，30 元最多买 30÷8=3（本）……6（元）'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '图形的运动（第二单元）：对折能重合是轴对称——等边三角形是、一般平行四边形不是；电梯升降是平移，风车转动是旋转',
+        '动手做（第五单元）：长方形沿对角线剪开，得到两个完全一样的直角三角形',
+        '找规律（第六单元）：2、5、10、17、26，差依次是 3、5、7、9；1、3、6、10、15，差依次是 2、3、4、5',
+        '统计（第七单元）：条形统计图直条越高数量越多，1 格可以代表 2 个、5 个甚至更多单位'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '68÷4 = 17 没有余数：余数 4 和除数一样大，说明还能再分一次',
+        '推木箱沿直线前进是平移，不是旋转',
+        '50 元买 8 元一本的笔记本最多 6 本：50÷8=6（本）……2（元），剩下的钱不够再买一本'
+      ],
+    },
+  ],
+  'math3rj:l1': [
+    {
+      label: '概念·要点',
+      items: [
+        '从正面、侧面、上面等不同方向观察同一个物体，看到的形状可能不同，也可能相同（正方体从哪个面看都是正方形）',
+        '观察长方体一次最多同时看到 3 个面：正面、侧面和上面；长方体的展开图由 6 个面组成',
+        '圆柱竖着放，从上面看是圆；球从任何方向看，轮廓都是圆'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '根据直观图猜搭法：正面看到一行 2 个正方形，是 2 个正方体左右并排；看到上下叠着的 2 个正方形，是 2 个正方体上下叠放',
+        '观察组合体分层想：下层 3 个正方体、上层 1 个（放在最左边），从正面看到 3 + 1 = 4（个）正方形拼成的图形',
+        '把长方体纸盒沿棱剪开摊平得到展开图，能看清 6 个面是怎样围成立体的'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '只从一个方向看到的图形不能确定物体形状：圆柱竖着放，从正面看也是长方形',
+        '从不同位置观察同一物体，形状可能相同也可能不同，不能说「一定相同」'
+      ],
+    },
+  ],
+  'math3rj:l2': [
+    {
+      label: '计算方法',
+      items: [
+        '同级运算从左往右：20 - 8 + 5 = 12 + 5 = 17（倒推：17 - 5 = 12，12 + 8 = 20）',
+        '两级运算先乘除后加减：4 + 3 × 5 = 4 + 15 = 19（倒推：19 - 15 = 4）',
+        '有括号先算括号里的：(4 + 3) × 5 = 7 × 5 = 35；小括号能改变运算顺序',
+        '乘除同级也从左往右：81 ÷ 9 × 3 = 9 × 3 = 27（倒推：27 ÷ 3 = 9，9 × 9 = 81）'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '购物问题先算总价再算找回：每支笔 3 元买 5 支付 20 元，3 × 5 = 15（元），20 - 15 = 5（元）',
+        '「还剩多少」先算已经用掉的：60 页每天看 8 页看了 6 天，8 × 6 = 48（页），60 - 48 = 12（页）',
+        '比大小要逐个算出来：20 + 4 ÷ 4 = 21，(20 + 4) ÷ 4 = 6，20 - 4 ÷ 4 = 19，20 × 4 ÷ 4 = 20，21 最大'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '12 + 8 ÷ 4 不能先算加法：先算 8 ÷ 4 = 2，再算 12 + 2 = 14，结果不是 5',
+        '想先算加法要加小括号：10 + 5 × 2 = 20，改成 (10 + 5) × 2 = 30，顺序一变结果就变'
+      ],
+    },
+  ],
+  'math3rj:l3': [
+    {
+      label: '公式·概念',
+      items: [
+        '长度单位进率：1 千米 = 1000 米；1 米 = 10 分米 = 100 厘米；1 分米 = 10 厘米；1 厘米 = 10 毫米',
+        '单位换算：3 厘米 = 30 毫米（倒推：30 ÷ 10 = 3）；5 分米 = 50 厘米；8 分米 = 800 毫米；2000 米 = 2 千米',
+        '把 1 米长的绳子平均分成 10 段，每段长 1 分米（因为 1 米 = 10 分米）'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '1 毫米大约是银行卡的厚度，一枚 1 元硬币约厚 2 毫米；分米在厘米和米之间',
+        '千米（公里）用来量比较长的路程：火车每小时大约行驶 150 千米',
+        '长度单位从大到小排：千米、米、分米、厘米、毫米'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '比大小先统一单位：1 米 > 99 厘米 > 9 分米，统一成厘米就是 100 > 99 > 90',
+        '估一估步数：走 100 米约 200 步，走 500 米约 200 × 5 = 1000（步）',
+        '选单位看对象：铅笔长约 18 厘米、数学课本厚约 7 毫米、家到学校约 2 千米'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '3 千米 = 3000 米，比 300 米长得多，两个不能画等号',
+        '硬币厚约 2 毫米，不是 2 厘米；量很薄的东西要用毫米'
+      ],
+    },
+  ],
+  'math3rj:l4': [
+    {
+      label: '概念·要点',
+      items: [
+        '等量代换：大象和石头让船沉到同一水位，两边就一样重——称出石头的重量，就等于称出大象',
+        '质量单位进率：1 千克 = 1000 克；3 千克 = 3000 克，8000 克 = 8 千克',
+        '比轻重只看数量不看材料：2 千克棉花比 1 千克铁重；500 克铁和 500 克棉花一样重'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '称不出的重东西，可以换成几部分（石头）来称，再把结果加起来——这就是曹冲称象的办法',
+        '天平平衡两边一样重：3 个同样的梨 = 600 克砝码，每个梨重 600 ÷ 3 = 200（克）（倒推：200 × 3 = 600）',
+        '等量替换算重量：苹果和梨共重 500 克，苹果 200 克，梨重 500 - 200 = 300（克）；1 个西瓜 = 2 个菠萝，菠萝重 2 千克，西瓜重 2 × 2 = 4（千克）'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '常见重量：1 个鸡蛋约 50 克，8 个约 50 × 8 = 400（克）（倒推：400 ÷ 8 = 50）；一袋盐 500 克，2 袋正好 1 千克',
+        '选质量单位：苹果约 200 克、西瓜约 4 千克、小狗约 8 千克、三年级同学体重约 25 千克'
+      ],
+    },
+  ],
+  'math3rj:l5': [
+    {
+      label: '计算方法',
+      items: [
+        '口算整十整百数：20 × 3 = 60（2 个十 × 3 是 6 个十）；300 × 2 = 600；400 × 3 = 1200',
+        '笔算不进位：24 × 2 = 48（倒推：48 ÷ 2 = 24）；进位：27 × 3，7 × 3 = 21 写 1 进 2，2 × 3 + 2 = 8，得 81（81 ÷ 3 = 27）',
+        '连续进位：258 × 3 = 774（倒推：774 ÷ 3 = 258）；167 × 4 = 668（倒推：668 ÷ 4 = 167）',
+        '乘数中间有 0 也要乘：204 × 5 = 1020（4 × 5 = 20 写 0 进 2，十位 0 × 5 + 2 = 2，百位 2 × 5 = 10）'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '0 乘任何数都得 0（0 × 5 = 0）；0 加任何数得原来的数（0 + 8 = 8）',
+        '任何数乘 1 都等于它本身',
+        '两位数乘一位数的积可能是两位数（12 × 3 = 36），也可能是三位数（25 × 4 = 100）'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '估算把数看成接近的整百整十数：把 398 看作 400，398 × 2 ≈ 800；把 62 看作 60，62 × 7 ≈ 420',
+        '解决问题：每箱苹果 24 个，6 箱共 24 × 6 = 144（个）（倒推：144 ÷ 6 = 24）；书包 45 元一个，3 个共 45 × 3 = 135（元）',
+        '积末尾的 0：350 × 4 = 1400，积的末尾有 2 个 0（先算 35 × 4 = 140，再添一个 0）'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '0 × 5 + 3 = 3：先算 0 × 5 = 0，再算 0 + 3 = 3，别算成 8',
+        '连续进位时，每一步都要加进上来的数，别漏加'
+      ],
+    },
+  ],
+  'math3rj:l6': [
+    {
+      label: '概念·要点',
+      items: [
+        '线段有两个端点、可以量长度；射线只有一个端点、向一端无限延长；直线没有端点、向两端无限延长',
+        '从一点引出两条射线组成角；角的大小只看两条边张开的程度，与边的长短无关',
+        '直角 90 度；比直角小的是锐角，比直角大、比平角小的是钝角；每块三角板只有 1 个直角',
+        '过一点可以画无数条直线，过两点只能画一条直线'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '比角看度数：30 度是锐角，100 度、120 度是钝角；钟面 3 点整时针分针组成直角，4 点整组成钝角',
+        '比较两条线段的长短，可以用圆规卡住线段再比一比',
+        '数角：从一点引出 3 条射线，每两条组成一个角，一共 3 个角'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '「一条射线长 5 厘米」是错的：射线无限长、不能度量，只有线段才能量出长度',
+        '手电筒射出的光可以看作射线；数学书的一条边有两个端点，是线段',
+        '两个锐角拼在一起不一定是锐角，可能拼成直角或钝角'
+      ],
+    },
+  ],
+  'math3rj:l7': [
+    {
+      label: '概念·要点',
+      items: [
+        '把一个整体平均分成几份，每份是它的几分之一：平均分成 4 份，每份是 1/4；平均分成 10 份，每份是 1/10',
+        '分数 3/5 表示平均分成 5 份、取其中的 3 份：分母表示分成几份，分子表示取几份',
+        '分数必须建立在「平均分」的基础上，分得不均匀就不能用分数表示',
+        '3/8 里就有 3 个 1/8，分子表示有几个这样的分数单位；1 可以看作 4/4'
+      ],
+    },
+    {
+      label: '计算方法',
+      items: [
+        '同分母加法：分母不变、分子相加：2/5 + 1/5 = 3/5；2/8 + 3/8 = 5/8',
+        '同分母减法：分母不变、分子相减：7/8 - 3/8 = 4/8；4/4 - 1/4 = 3/4',
+        '几分之一比大小：分的份数越多每份越小，1/4 > 1/8、1/3 > 1/5；同分母比分子：分子大的大，5/7 > 3/7'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '求一个数的几分之一用除法：6 个苹果的 1/2 是 6 ÷ 2 = 3（个）；9 人的 1/3 是 3 人；12 个橘子的 1/4 是 3 个',
+        '用去几分之一求剩下：16 米的绳子用去 1/2（一半），还剩 16 ÷ 2 = 8（米）'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '「随便分成 3 份每份是 1/3」是错的：必须平均分成 3 份',
+        '同分母加减分母不变：2/5 + 1/5 = 3/5，不是 3/10'
+      ],
+    },
+  ],
+  'math3rj:l8': [
+    {
+      label: '计算方法',
+      items: [
+        '混合运算回顾：先乘除后加减、同级从左往右、有括号先算括号：8 + 4 × 3 = 20；(25 + 15) × 3 = 120',
+        '多位数乘一位数回顾：102 × 4 = 408、213 × 3 = 639；一盒彩笔 12 支，4 盒共 12 × 4 = 48（支）',
+        '同分母分数加减回顾：分母不变、分子加减：2/5 + 1/5 = 3/5、7/8 - 3/8 = 4/8'
+      ],
+    },
+    {
+      label: '公式·概念',
+      items: [
+        '长度单位回顾：4 千米 = 4000 米、2 分米 = 20 厘米、6000 米 = 6 千米（千米↔米进率 1000，米、分米、厘米相邻进率 10）',
+        '质量单位回顾：1 千克 = 1000 克，5 千克 = 5000 克'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '观察物体回顾：从正面、上面、左面看同一个长方体，看到的形状可能各不相同；从上面看竖着放的圆柱是圆',
+        '线和角回顾：线段两个端点、射线一个端点、直线没有端点；角的大小看张口、与边的长短无关；锐角＜直角＜钝角',
+        '分数初步回顾：分母相同比分子，5/7 > 3/7；分子都是 1 时分母小的分数大，1/4 > 1/8'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '数学广角搭配回顾：3 件上衣配 2 条裤子共 3 × 2 = 6（种）；2 种饮料配 3 种点心共 2 × 3 = 6（种）',
+        '摆两位数按顺序不重不漏：1、2、3 三张卡能摆 6 个；0、1、2 中 0 不能当十位，只能摆 10、12、20、21 共 4 个',
+        '每两人握一次手只算一次：3 人共握手 3 × 2 ÷ 2 = 3（次）'
+      ],
+    },
+  ],
+  'math3rjb:zp1': [
+    {
+      label: '概念·要点',
+      items: [
+        '地图上通常是上北下南、左西右东；看图先找方向标',
+        '八个方向：东、南、西、北，以及东北（北和东之间）、东南、西北、西南',
+        '相对的方向：东与西、南与北、东北与西南、西北与东南'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '面向哪方前后左右就定了：面向北，前北后南、左西右东；面向东，左北右南',
+        '早晨面对太阳，前面是东、后面是西；傍晚面对太阳，前面是西、左面是南、右面是北',
+        '生活辨方向：日出东方日落西方；北半球中午影子指向北；夜里北极星在北面；指南针一端指南、一端指北',
+        '方向是相对的：教学楼在操场北面，操场就在教学楼南面；先向东再向北走，终点在出发点的东北方向'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '面向北方时右面是东方，不是西方',
+        '面向西北时背后是东南，别记成西南：相对方向要成对记'
+      ],
+    },
+  ],
+  'math3rjb:zp2': [
+    {
+      label: '计算方法',
+      items: [
+        '口算：900 ÷ 3 = 300（9 个百 ÷ 3 是 3 个百）；800 ÷ 2 = 400；60 ÷ 2 = 30（6 个十 ÷ 2 是 3 个十）',
+        '笔算从最高位除起：84 ÷ 4 = 21（8÷4=2，4÷4=1）（倒推：21 × 4 = 84）；66 ÷ 2 = 33',
+        '哪一位不够除就商 0 占位：612 ÷ 6 = 102；208 ÷ 2 = 104；309 ÷ 3 = 103；615 ÷ 3 = 205',
+        '有余数除法：314 ÷ 3 = 104 余 2（倒推：3 × 104 + 2 = 314）；53 ÷ 4 = 13 余 1（倒推：4 × 13 + 1 = 53）'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '笔算除法要从被除数的最高位除起，一位一位往下算',
+        '在有余数的除法里，余数一定要比除数小',
+        '除法验算：商 × 除数 = 被除数（105 ÷ 3 = 35，倒推 35 × 3 = 105）'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '估算把被除数看成接近又好算的数：把 71 看作 72（8 的倍数），71 ÷ 8 ≈ 9；把 418 看作 420，418 ÷ 7 ≈ 60',
+        '解决问题：84 人每条船坐 6 人，84 ÷ 6 = 14（条）（倒推：14 × 6 = 84）；448 个苹果每 4 个装一盒，448 ÷ 4 = 112（盒）'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '笔算除法不是从个位除起，是从最高位除起',
+        '十位不够除别忘商 0：612 ÷ 6 = 102，不是 12'
+      ],
+    },
+  ],
+  'math3rjb:zp3': [
+    {
+      label: '概念·要点',
+      items: [
+        '把两组或几组数据合并在一张表里，这样的表叫复式统计表，最大的好处是便于比较两组数据',
+        '复式统计表的「合计」表示几组数据合起来的总数',
+        '从复式统计表里既能看到男生的情况，也能看到女生的情况'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '统计的顺序：先收集数据（问一问、记一记）、再整理、最后填表分析，不能先填表再收集',
+        '同类合起来用加法：男生跑步 8 人 + 女生跑步 6 人 = 全班 14 人；同类比多少用减法：8 - 6 = 2（人）',
+        '看表比多少：男生喜欢科普书 9 人 > 故事书 6 人 > 漫画书 5 人，说明男生最喜欢科普书'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '统计表里的数据要真实，是调查记录得来的，不能想填多少就填多少',
+        '「合计」不是人数最多的那一项，是几组数据加起来的总数'
+      ],
+    },
+  ],
+  'math3rjb:zp4': [
+    {
+      label: '计算方法',
+      items: [
+        '口算：20 × 30 = 600、30 × 40 = 1200（先算 0 前面的数，再添两个 0）；13 × 20 先算 13 × 2 = 26 再添一个 0 得 260',
+        '笔算分两步再相加：23 × 12 = 23 × 2 + 23 × 10 = 46 + 230 = 276（倒推：276 ÷ 12 = 23）',
+        '同样地算：26 × 13 = 78 + 260 = 338；45 × 32 = 90 + 1350 = 1440；38 × 45 = 1520 + 190 = 1710',
+        '乘 10 就在末尾添一个 0：24 × 10 = 240'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '对位规则：第二个乘数个位去乘，积的末位和个位对齐；十位去乘，积的末位和十位对齐（42 × 23 的第二步算 42 × 20 = 840）',
+        '两位数乘两位数的积可能是三位数（25 × 20 = 500），也可能是四位数'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '估算：把 49 看作 50、21 看作 20，49 × 21 ≈ 1000；把 28 看作 30、42 看作 40，28 × 42 ≈ 1200',
+        '连乘问题一步步算：每盒 6 个杯子、每箱 4 盒，先算一箱 6 × 4 = 24（个），5 箱共 24 × 5 = 120（个）',
+        '求几个相同加数的和用乘法：每行栽 12 棵树、栽 21 行，共 12 × 21 = 252（棵）'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '十位去乘时积的末位要和十位对齐，别再对个位',
+        '5 箱酸奶每箱 12 瓶是 12 × 5 = 60（瓶），用 12 + 5 加法算就错了'
+      ],
+    },
+  ],
+  'math3rjb:zp5': [
+    {
+      label: '公式·概念',
+      items: [
+        '长方形的面积 = 长 × 宽：长 6 厘米、宽 4 厘米，面积 6 × 4 = 24（平方厘米）（倒推：24 ÷ 6 = 4，正好是宽）',
+        '正方形的面积 = 边长 × 边长：边长 5 米的花坛面积 5 × 5 = 25（平方米）；边长 10 厘米的正方形面积 10 × 10 = 100（平方厘米）',
+        '相邻两个面积单位间的进率是 100：1 平方米 = 100 平方分米，1 平方分米 = 100 平方厘米，6 平方分米 = 600 平方厘米'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '物体表面或封闭图形的大小，叫做它们的面积；绕一圈的长度是周长，两者不同',
+        '常用面积单位：平方厘米、平方分米、平方米；边长 1 厘米的正方形面积是 1 平方厘米，大约指甲盖那么大',
+        '边长 1 分米的正方形，面积是 1 平方分米'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '选单位看大小：量操场用平方米，量课本封面用平方厘米',
+        '算面积记得带「平方」：长 8 米、宽 7 米的菜地面积 8 × 7 = 56（平方米）；长 9 分米、宽 2 分米面积 9 × 2 = 18（平方分米）'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '1 平方米 = 100 平方分米：面积单位进率是 100，不是 10',
+        '面积和周长别混：长 5 厘米、宽 3 厘米的长方形面积是 5 × 3 = 15（平方厘米）；(5 + 3) × 2 = 16 算的是周长'
+      ],
+    },
+  ],
+  'math3rjb:zp6': [
+    {
+      label: '公式·概念',
+      items: [
+        '一年 12 个月：大月（1、3、5、7、8、10、12 月）各 31 天，共 7 个；小月（4、6、9、11 月）各 30 天；2 月特殊：平年 28 天、闰年 29 天',
+        '平年全年 365 天，闰年全年 366 天；一日（一昼夜）有 24 小时',
+        '24 时计时法：下午、晚上的时刻加 12：下午 3 时 = 15 时，晚上 9 时 = 21 时；反推 16 时 = 下午 4 时'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '判断闰年：年份 ÷ 4 没有余数是闰年，通常 4 年一闰（2024 ÷ 4 = 506 是闰年；2032 ÷ 4 = 508 是闰年）',
+        '7 月和 8 月是连着的两个大月；大月小月可以用拳头记忆法数一数'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '经过时间 = 结束时刻 - 开始时刻：银行从 8:30 营业到 17:30，一天营业 9 小时',
+        '先换算再计算：图书馆上午 9 时开门、下午 4 时关门，把下午 4 时换成 16 时，16 - 9 = 7（小时）'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '只有闰年才有 2 月 29 日，平年 2 月只有 28 天',
+        '从 14 时到 16 时经过 16 - 14 = 2（小时），不是 4 小时；下午 5 时是 17 时，不是 5 时'
+      ],
+    },
+  ],
+  'math3rjb:zp7': [
+    {
+      label: '概念·要点',
+      items: [
+        '像 0.3、1.5、8.7 这样中间带小圆点（小数点）的数叫小数',
+        '小数点后第一位是角位：0.5 元 = 5 角、0.7 元 = 7 角、0.3 元 = 3 角；小数点左边是元：3.6 元 = 3 元 6 角、4.7 元 = 4 元 7 角',
+        '8 个 0.1 合起来是 0.8；0.9 是 9 个 0.1，还差 0.1 才到 1，所以 0.9 < 1'
+      ],
+    },
+    {
+      label: '计算方法',
+      items: [
+        '小数加减法相同数位对齐（小数点对齐）：5.6 + 2.3 = 7.9（倒推：7.9 - 2.3 = 5.6）；8.5 - 3.2 = 5.3',
+        '满十要进位：2.6 + 3.5 = 6.1（0.6 + 0.5 = 1.1，向整数部分进 1）；退位减：7.3 - 2.7 = 4.6',
+        '想「多少个 0.1」来算：1.2 - 0.8 是 12 个 0.1 减 8 个 0.1，剩 4 个 0.1，得 0.4'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '比小数大小：先比整数部分，再比十分位——1.2 > 0.9；0.8 > 0.3；0.5 < 0.9；1.9 > 1.5',
+        '长度也能用小数：1 米 2 分米 = 1.2 米（2 分米 = 0.2 米）；1 米 6 分米 = 1.6 米',
+        '购物应用：买肉 12.8 元 + 买菜 5.4 元 = 18.2 元；钢笔 8.6 元比橡皮 0.9 元贵 8.6 - 0.9 = 7.7（元）'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '0.9 比 1 小，别看数字大就以为 0.9 > 1',
+        '整数部分相同还要比十分位：1.5 < 1.9，不是 1.5 更大'
+      ],
+    },
+  ],
+  'math3rjb:zp8': [
+    {
+      label: '方法·要点',
+      items: [
+        '衣服搭配用乘法算、连线验：2 件上衣配 3 条裤子，2 × 3 = 6（种），每件上衣连 3 条线正好 6 条',
+        '组两位数按顺序写全：用 1、2、3 组成 12、13、21、23、31、32 共 6 个，不重复不遗漏',
+        '两人之间握手、通电话只算一次：4 人每两人握一次手 3 + 2 + 1 = 6（次）；5 人通电话 4 + 3 + 2 + 1 = 10（次）',
+        '走两段路连乘：家到学校有 2 条路、学校到公园有 3 条路，从家经学校到公园共 2 × 3 = 6（种）走法'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '按顺序连线、有序列举，是为了不重复、不遗漏地把所有搭配数出来',
+        '组最大两位数把大数字放十位：3、6、9 组成最大的是 96；组最小两位数把小数字放十位：2、4、8 组成最小的是 24'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '0 不能写在十位：用 0、5、7 只能组成 50、57、70、75 这 4 个两位数，不是 6 个',
+        '2、4、6 组成的最大两位数是 64（十位放 6），不是 62'
+      ],
+    },
+  ],
+  'math3rjb:zp9': [
+    {
+      label: '计算方法',
+      items: [
+        '除法回顾：口算 240 ÷ 6 = 40、480 ÷ 8 = 60（几十个十除出几个十）；笔算从最高位除起，812 ÷ 4 = 203、726 ÷ 6 = 121',
+        '乘法回顾：16 × 30 = 480、25 × 40 = 1000、70 × 50 = 3500；24 × 30 先算 24 × 3 = 72，得 720（口诀别背错）',
+        '小数加减回顾：3.5 + 4.2 = 7.7，小数点对齐、相同数位对齐再算'
+      ],
+    },
+    {
+      label: '公式·概念',
+      items: [
+        '面积公式回顾：长方形面积 = 长 × 宽，长 12 米、宽 8 米的草坪面积 12 × 8 = 96（平方米）；正方形面积 = 边长 × 边长，边长 10 厘米面积 100 平方厘米',
+        '年月日回顾：平年 2 月 28 天、闰年 29 天；用年份 ÷ 4 判断：2026 ÷ 4 = 506 余 2 是平年，2040 ÷ 4 没有余数是闰年'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '位置与方向回顾：地图上北下南、左西右东；西南和东北相对——面向西南，背后是东北',
+        '小数初步回顾：小数点后第一位是角位，0.9 元 = 9 角；小数点左边是元，4.7 元 = 4 元 7 角'
+      ],
+    },
+    {
+      label: '方法·要点',
+      items: [
+        '搭配回顾：2 件衣服配 3 条裤子共 2 × 3 = 6（种）；3 条裙子配 2 双鞋共 3 × 2 = 6（种）',
+        '统计回顾：复式统计表把几组数据放进一张表便于比较，同类合起来用加法、比多少用减法',
+        '周长面积区分：边长 6 米的正方形花坛，面积 6 × 6 = 36（平方米），周长 6 × 4 = 24（米），数值和单位都不一样'
+      ],
+    },
+  ],
+  'math3sj:sc1': [
+    {
+      label: '计算方法',
+      items: [
+        '口算整十、整百数乘一位数：先乘再添 0。20 × 3 想 2 个十乘 3 得 6 个十，是 60；300 × 4 = 1200（3 个百乘 4 得 12 个百）。',
+        '进位笔算从个位乘起，满几十就向前一位进几：16 × 4，6 × 4 = 24 写 4 进 2，1 × 4 = 4 加进位 2 得 6，是 64；45 × 3 = 135（5 × 3 = 15 写 5 进 1，4 × 3 = 12 加 1 得 13）。',
+        '乘数中间有 0 也要乘：102 × 4，2 × 4 = 8、0 × 4 = 0、1 × 4 = 4，积是 408。',
+        '乘数末尾有 0：先乘 0 前面的数，再在积的末尾添 0。250 × 4，先算 25 × 4 = 100，再添 1 个 0 是 1000；360 × 3 = 1080。',
+        '估算：把数看作接近的整十、整百数。398 × 2 把 398 看作 400，400 × 2 = 800，大约 800。'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '求一个数的几倍用乘法：白兔 4 只，黑兔是白兔的 3 倍，黑兔 4 × 3 = 12（只）。',
+        '求一个数是另一个数的几倍用除法：苹果 18 个、梨 6 个，18 ÷ 6 = 3，苹果的个数是梨的 3 倍。',
+        '0 乘任何数都得 0（0 × 5 = 0，0 × 100 = 0）；0 加任何数得原数（0 + 5 = 5）。'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '两位数乘一位数的积不一定是两位数：99 × 9 = 891，积可能是三位数。',
+        '乘数末尾有 1 个 0，积的末尾至少有 1 个 0，也可能更多：20 × 3 = 60，40 × 5 = 200 有 2 个 0。',
+        '要使 325 × □ 的积是四位数，□ 里最小填 4：325 × 3 = 975 还是三位数，325 × 4 = 1300 是四位数。'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '求几倍再求总数：小芳有 7 张邮票，小军的张数是小芳的 3 倍：7 × 3 = 21（张），两人一共 21 + 7 = 28（张）。',
+        '红气球 8 个，黄气球的个数是红气球的 5 倍：8 × 5 = 40（个）。'
+      ],
+    },
+  ],
+  'math3sj:sc2': [
+    {
+      label: '公式·概念',
+      items: [
+        '质量单位进率：1 千克 = 1000 克。',
+        '千克化克，末尾添 3 个 0：2 千克 = 2000 克、3 千克 = 3000 克；克化千克，末尾去 3 个 0：5000 克 = 5 千克、8000 克 = 8 千克。',
+        '复名数换算：2 千克 500 克 = 2000 + 500 = 2500 克；15 千克 = 15000 克。'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '称较重的物品用千克（西瓜、一箱苹果、人的体重），称轻小物品用克（硬币、回形针、图钉）。',
+        '估一估：一枚 1 元硬币约重 1 克，一枚鸡蛋约重 50 克，一个苹果约重 200 克。',
+        '小朋友的体重大约 30 千克。'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '单位别用错：乒乓球约重 3 克（不是 3 千克）；小朋友体重约 30 千克（不是 30 克）。',
+        '1 千克棉花和 1 千克铁一样重：都是 1 千克，与东西的种类无关。'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '一袋盐重 500 克，2 袋：500 × 2 = 1000（克）= 1 千克，正好 1 千克。',
+        '比较轻重先统一单位：3 千克 = 3000 克 ＞ 2900 克；6 千克 = 6000 克 ＞ 5900 克。',
+        '一枚图钉约重 1 克，1 千克 = 1000 克，大约要 1000 枚图钉才够 1 千克。',
+        '一箱苹果重 6 千克，吃掉 2000 克（= 2 千克），还剩 6 - 2 = 4（千克）。'
+      ],
+    },
+  ],
+  'math3sj:sc3': [
+    {
+      label: '公式·概念',
+      items: [
+        '长方形周长 =（长 + 宽）× 2：长 6 厘米、宽 4 厘米，(6 + 4) × 2 = 20（厘米）；长 9 厘米、宽 5 厘米，(9 + 5) × 2 = 28（厘米）。',
+        '正方形周长 = 边长 × 4：边长 5 厘米，5 × 4 = 20（厘米）；边长 8 厘米，8 × 4 = 32（厘米）。',
+        '逆向求边长：正方形边长 = 周长 ÷ 4，周长 24 厘米，边长 24 ÷ 4 = 6（厘米）；长方形长 + 宽 = 周长 ÷ 2，周长 18 厘米，18 ÷ 2 = 9，宽 = 9 - 6 = 3（厘米）。'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '长方形对边相等，4 个角都是直角；正方形 4 条边都相等，4 个角也都是直角。',
+        '周长就是绕图形一圈、各条边长度的总和：三角形三边 3、4、5 厘米，周长 3 + 4 + 5 = 12（厘米）。',
+        '正方形是特殊的长方形（长和宽一样长的长方形）；两个完全一样的正方形可以拼成一个长方形。',
+        '用同样长的绳子围长方形或正方形，周长都等于绳长。'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '周长相等，形状不一定相同：周长 12 厘米可以是长 5 宽 1，也可以是长 4 宽 2。',
+        '别拿一条边当周长：长 10 厘米、宽 2 厘米的长方形周长 (10 + 2) × 2 = 24（厘米），和边长 7 厘米正方形的周长 7 × 4 = 28（厘米）并不相等。'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '4 个边长 1 厘米的小正方形拼成一排：长 4 厘米、宽 1 厘米，周长 (4 + 1) × 2 = 10（厘米）。',
+        '2 个边长 4 厘米的正方形拼成长方形：长 8 厘米、宽 4 厘米，周长 (8 + 4) × 2 = 24（厘米）。',
+        '边长 12 厘米的正方形纸对折成两个一样的长方形：长 12 厘米、宽 12 ÷ 2 = 6（厘米），每个长方形周长 (12 + 6) × 2 = 36（厘米）。'
+      ],
+    },
+  ],
+  'math3sj:sc4': [
+    {
+      label: '计算方法',
+      items: [
+        '笔算除法从被除数的最高位除起，除到哪一位，商就写在那一位上面：78 ÷ 6，7 ÷ 6 = 1 余 1，余下的 1 个十和个位 8 合成 18，18 ÷ 6 = 3，商 13。',
+        '口算整十、整百数除以一位数：60 ÷ 3 = 20（6 个十 ÷ 3 = 2 个十）；800 ÷ 4 = 200；240 ÷ 6 = 40（24 个十 ÷ 6 = 4 个十）。',
+        '最高位不够除看前两位：485 ÷ 5，48 ÷ 5 = 9 余 3，再算 35 ÷ 5 = 7，商是 97。',
+        '商中间有 0：哪一位上不够商 1 就商 0。408 ÷ 4 = 102（十位 0 ÷ 4 商 0）；812 ÷ 4 = 203（十位 1 不够除商 0）。',
+        '有余数的除法：43 ÷ 5 = 8……3（5 × 8 = 40，43 - 40 = 3），余数必须比除数小。'
+      ],
+    },
+    {
+      label: '公式·概念',
+      items: [
+        '除法验算（没有余数）：商 × 除数 = 被除数。64 ÷ 2 = 32，验算 32 × 2 = 64。',
+        '有余数除法的验算：商 × 除数 + 余数 = 被除数。723 ÷ 6 = 120……3，验算 120 × 6 + 3 = 723。'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '笔算除法从最高位除起，不是从个位除起（和加减乘法不一样）。',
+        '0 除以任何不是 0 的数都得 0：0 ÷ 5 = 0。',
+        '被除数中间有 0，商的中间不一定有 0：105 ÷ 3 = 35。'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '□ ÷ 6 = 14……□，要被除数最大：余数最大是 5（必须比除数小），被除数 = 14 × 6 + 5 = 89。',
+        '平均分用除法：96 支铅笔平均装进 3 个盒子，每盒 96 ÷ 3 = 32（支）。',
+        '65 个苹果平均分给 6 个小朋友：65 ÷ 6 = 10……5，每人分 10 个还剩 5 个。'
+      ],
+    },
+  ],
+  'math3sj:sc5': [
+    {
+      label: '方法·要点',
+      items: [
+        '「从条件想起」（从条件出发）的策略：根据已知条件一步步想出问题。小华有 12 元，小芳比小华多 5 元：先算小芳 12 + 5 = 17（元），再算一共 12 + 17 = 29（元）。',
+        '两步应用题先算中间量：苹果 6 筐，梨的筐数是苹果的 2 倍还多 3 筐：6 × 2 = 12，12 + 3 = 15（筐）。',
+        '解题好习惯：先把条件和问题都弄清楚再列式；算出结果后放回题目里检查一遍。',
+        '找规律算一算：按「1 个大球 2 个小球」摆 3 个大球，要 3 × 2 = 6（个）小球；按「2 个圆片 3 个方片」摆 4 组，一组 2 + 3 = 5（个），共 5 × 4 = 20（个）。'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '间隔排列、两端相同时：两端物体比中间物体多 1。8 只小兔每两只中间插一朵花，花 = 8 - 1 = 7（朵）；蘑菇 15 个、两端是兔，兔 = 15 + 1 = 16（只）。',
+        '晾手帕问题：9 块手帕有 9 - 1 = 8（个）间隔，间隔用 8 个夹子，两端再各用 1 个，共 8 + 2 = 10（个）夹子。',
+        '按「红、黄、红、黄……」排列，单数位置（1、3、5、7、9）都是红旗，第 9 面是红色。'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '多出的部分要分一半：小芳比小军多 8 张画片，给出 8 ÷ 2 = 4（张）后两人画片才同样多，不是给 8 张。',
+        '两端都是课桌时，椅子比课桌少 1：5 张课桌中间只需 4 把椅子，不是 5 把。'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '看书剩几页：80 页的书每天看 8 页、看了 6 天：8 × 6 = 48（页），还剩 80 - 48 = 32（页）。',
+        '买东西找回：两本 12 元的故事书付 50 元：12 × 2 = 24（元），找回 50 - 24 = 26（元）；5 本 7 元的练习本付 100 元，找回 100 - 35 = 65（元）。',
+        '一个书包 36 元，文具盒比书包便宜 28 元：文具盒 36 - 28 = 8（元），一共 36 + 8 = 44（元）。',
+        '进货变化：45 千克苹果卖出 18 千克、又运来 27 千克：45 - 18 = 27，27 + 27 = 54（千克）。'
+      ],
+    },
+  ],
+  'math3sj:sc6': [
+    {
+      label: '概念·要点',
+      items: [
+        '平移：物体沿直线移动、方向不变。缆车滑行、升国旗、电梯升降、拉抽屉、推箱子、沿直线轨道行驶的小火车都是平移。',
+        '旋转：物体绕着一个中心转动。风车转动、钟面指针走动、风扇叶片、旋转木马、摩天轮、拧瓶盖、绕门轴开门都是旋转。',
+        '轴对称图形：沿一条线对折，两边能完全重合。蝴蝶、字母 A / M / T / U、数字 0 都是轴对称图形。',
+        '平移只改变图形的位置，形状和大小都不变：向右平移 5 格，图形的大小、形状不变。'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '拧水龙头、拧瓶盖是旋转，不是平移。',
+        '不是所有数字、字母都对称：2、5、7 和字母 S 对折后不能完全重合，不是轴对称图形。',
+        '同一物体上的运动可以不同：汽车在笔直公路上行驶，车身是平移，车轮的转动是旋转。'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '正方形是轴对称图形，一共有 4 条对称轴（横中线、竖中线和两条对角线）。',
+        '把一张纸对折后剪出图案再打开，得到的图案一定是轴对称图形（折痕两边完全一样）。'
+      ],
+    },
+  ],
+  'math3sj:sc7': [
+    {
+      label: '概念·要点',
+      items: [
+        '把一个物体平均分成几份，每份就是它的几分之一：平均分成 2 份，每份是 1/2；平均分成 6 份，每份是 1/6；平均分成 8 份，每份是 1/8。',
+        '分数各部分：分子在分数线上面（取的份数），分母在下面（平均分的份数）。「七分之四」写作 4/7（分母 7、分子 4）。',
+        '几分之几：把一张纸平均分成 4 份，3 份是它的 3/4；把圆平均分成 8 份、涂 5 份，涂色部分是 5/8。',
+        '必须是「平均分」：把纸分成 4 份但有大有小，每份就不能用 1/4 表示。'
+      ],
+    },
+    {
+      label: '计算方法',
+      items: [
+        '同分母加法：分母不变，分子相加。2/5 + 1/5 = 3/5；2/7 + 3/7 = 5/7。',
+        '同分母减法：分母不变，分子相减。4/6 - 1/6 = 3/6。',
+        '求一个数的几分之一是多少用除法：12 个苹果的 1/3 是 12 ÷ 3 = 4（个）。'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '分子是 1 的分数，分母越大、每一份越小，分数反而越小：1/2 ＞ 1/4，1/3 ＞ 1/5。',
+        '写分数别写反：分子在上面、分母在下面。'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '1/2 + 1/2 = 1：2 个 1/2 合起来正好是 1。',
+        '吃掉几分之几求剩下：整块巧克力看作 9/9，吃了 4/9，还剩 9/9 - 4/9 = 5/9。',
+        '分数条：1 里面有 2 个 1/2；1 个 1/2 = 4 个 1/8；2 个 1/4 拼起来和 1 个 1/2 一样长。'
+      ],
+    },
+  ],
+  'math3sj:sc8': [
+    {
+      label: '计算方法',
+      items: [
+        '一单元·乘法回顾：213 × 3 = 639；乘数末尾有 0：620 × 5，先算 62 × 5 = 310 再添 0 是 3100；进位乘法 176 × 5 = 880。',
+        '四单元·除法回顾：72 ÷ 4 = 18；480 ÷ 4 = 120（400 ÷ 4 = 100，80 ÷ 4 = 20）；有余数的除法余数要比除数小。',
+        '七单元·分数加减回顾：同分母分母不变、分子加减：1/2 + 1/2 = 1（2 个 1/2 正好是 1）。'
+      ],
+    },
+    {
+      label: '公式·概念',
+      items: [
+        '二单元·千克和克：1 千克 = 1000 克，4 千克 = 4000 克；一箱牛奶 6 千克比一袋大米轻 4 千克，大米重 6 + 4 = 10（千克）= 10000 克。',
+        '三单元·周长公式：长方形周长 =（长 + 宽）× 2，长 8 厘米、宽 3 厘米，(8 + 3) × 2 = 22（厘米）；正方形边长 = 周长 ÷ 4，周长 36 米，边长 36 ÷ 4 = 9（米）。',
+        '三单元·周长逆推：28 厘米长的铁丝围长方形、长 9 厘米：长 + 宽 = 28 ÷ 2 = 14（厘米），宽 = 14 - 9 = 5（厘米）。',
+        '一单元·倍数：求一个数的几倍用乘法：25 × 4 = 100；小明 9 岁，爸爸的年龄是他的 4 倍：9 × 4 = 36（岁）。'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '六单元·轴对称：对折后两边能完全重合的图形是轴对称图形；正方形有 4 条对称轴。',
+        '五单元·间隔排列与周期：两端相同时两端物体比中间物体多 1；「红、黄、蓝」3 个一组，第 10 盏：10 ÷ 3 = 3 余 1，是红色；「红、红、黄」第 20 个：20 ÷ 3 = 6 余 2，也是红色。',
+        '七单元·分数意义：3/10 里面有 3 个 1/10；把一个圆平均分成 8 份，每份是它的 1/8。'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '四单元·有余数的除法里，余数必须比除数小，不然还能继续分。',
+        '三单元·四边形：长方形和正方形有 4 条边是四边形，三角形只有 3 条边，不是四边形。',
+        '一单元·积的末尾 0：125 × 8 = 1000，积的末尾一共有 3 个 0，不是 2 个。'
+      ],
+    },
+  ],
+  'math3sjb:si1': [
+    {
+      label: '计算方法',
+      items: [
+        '口算两位数乘整十数：先乘 0 前面的数，再添 0。20 × 30：2 × 3 = 6，添两个 0 得 600；30 × 40 = 1200。',
+        '末尾只有一个 0 就只添一个 0：12 × 30 = 360（12 × 3 = 36）；14 × 20 = 280；45 × 20 = 900；24 × 30 = 720。',
+        '笔算拆分法：23 × 12 = 23 × 10 + 23 × 2 = 230 + 46 = 276；32 × 13 = 320 + 96 = 416；34 × 22 = 680 + 68 = 748。',
+        '估算：把两数看作接近的整十数。41 × 19 看作 40 × 20 = 800；58 × 21 看作 60 × 20 = 1200。'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '第二层积的算理：用十位上的数去乘，积表示多少个「十」。21 × 43 中用十位 4 乘 21 得 84，表示 84 个十（即 840）。',
+        '两位数乘两位数，积可能是三位数，也可能是四位数：12 × 10 = 120（三位数），30 × 40 = 1200（四位数）。'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '第二层积的末位要和十位对齐（它表示多少个十），不是和个位对齐。',
+        '添 0 的个数要看清：24 × 30 = 720，30 只有一个 0，添一个 0 就够，不是 7200。',
+        '积不一定是四位数：12 × 10 = 120，积可能是三位数。'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '最大的两位数乘最小的两位数：99 × 10 = 990。',
+        '每箱苹果 24 个，15 箱一共：24 × 15 = 240 + 120 = 360（个）。',
+        '一辆汽车一次运 25 箱橘子，32 次一共：25 × 32 = 750 + 50 = 800（箱）。'
+      ],
+    },
+  ],
+  'math3sjb:si2': [
+    {
+      label: '公式·概念',
+      items: [
+        '长度进率：1 千米 = 1000 米；100 厘米 = 1 米（128 厘米 = 1 米 28 厘米）。',
+        '质量进率：1 吨 = 1000 千克。4 吨 = 4000 千克；8000 千克 = 8 吨；2 吨 500 千克 = 2000 + 500 = 2500 千克。',
+        '先算再换算：3000 米 + 2000 米 = 5000 米 = 5 千米；5000 米 + 4000 米 = 9000 米 = 9 千米。'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '量较长的路程用千米：一座长江大桥大约长 7 千米，马拉松全程大约 42 千米。',
+        '称很重的物品用吨：一头大象约重 4 吨。',
+        '常见质量：一只羊大约重 35 千克，一本数学书大约重 300 克。'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '1 千米和 1000 米一样长，1 千米不比 1000 米长。',
+        '单位要选合适：一本数学书大约重 300 克，不是 3 吨。',
+        '1 吨棉花和 1 吨铁一样重，都是 1 吨。'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '跑道一圈 400 米，跑两圈半：400 × 2 + 200 = 1000（米）= 1 千米；一圈 250 米，跑 4 圈：250 × 4 = 1000（米）= 1 千米。',
+        '一袋大米 25 千克，4 袋一共：25 × 4 = 100（千克），还不到 1 吨。',
+        '水泥每袋 50 千克：1 吨 = 1000 千克，1000 ÷ 50 = 20（袋）。',
+        '每天跑 2 千米，一星期（7 天）：2 × 7 = 14（千米）。'
+      ],
+    },
+  ],
+  'math3sjb:si3': [
+    {
+      label: '方法·要点',
+      items: [
+        '「从问题想起」的策略：先看要求什么，再找需要的条件。要求「全班一共有多少人」，先要知道男生人数和女生人数；要求「买 3 盒巧克力一共多少元」，先要知道每盒的价钱。',
+        '两种策略灵活用：可以从条件想起，也可以从问题想起；解决两步计算的问题，先想清楚先算什么、再算什么。',
+        '连乘问题：4 箱酸奶、每箱 12 瓶、每瓶 3 元：先算 4 × 12 = 48（瓶），再算 48 × 3 = 144（元）；3 栋楼、每栋 6 层、每层 8 户：8 × 6 = 48（户），48 × 3 = 144（户）。'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '常用数量关系：全班人数 = 男生 + 女生；总价 = 每份的价钱 × 数量。',
+        '「够不够」问题先算总量再比较：电影院 350 个座位，一年级 180 人 + 二年级 150 人 = 330 人，330 ＜ 350，坐得下；篮球 56 元 + 足球 48 元 = 104 元 ＞ 100 元，100 元不够。'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '求「一共多少」不只能用加法：连乘也能求总数，如 4 × 12 × 3 = 144（元）。',
+        '找回的钱要先算总价：2 支钢笔每支 8 元、付 50 元：2 × 8 = 16（元），找回 50 - 16 = 34（元），不是 42 元。'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '比多求总数：鸭 42 只，鸡比鸭多 15 只：42 + 15 = 57（只），一共 57 + 42 = 99（只）。',
+        '比少求总数：桃树 120 棵，梨树比桃树少 30 棵：120 - 30 = 90（棵），一共 120 + 90 = 210（棵）。',
+        '倍数求总数：上衣 36 件，裤子是上衣的 3 倍：36 × 3 = 108（件），一共 108 + 36 = 144（件）；苹果 45 箱，梨是苹果的 2 倍：45 + 90 = 135（箱）。',
+        '看书剩页：96 页的书，第一天看 28 页、第二天看 32 页：28 + 32 = 60（页），还剩 96 - 60 = 36（页）。'
+      ],
+    },
+  ],
+  'math3sjb:si4': [
+    {
+      label: '计算方法',
+      items: [
+        '运算顺序：先乘除、后加减。25 + 5 × 6 先算 5 × 6 = 30，再算 25 + 30 = 55；40 - 24 ÷ 4 先算 24 ÷ 4 = 6，再算 40 - 6 = 34。',
+        '有小括号先算括号里的：(25 + 5) × 6 = 30 × 6 = 180；(40 - 24) ÷ 4 = 16 ÷ 4 = 4；(54 - 18) ÷ 9 = 36 ÷ 9 = 4。',
+        '乘加、乘减混合：18 × 2 + 18 = 36 + 18 = 54；17 + 5 × 8 = 17 + 40 = 57；90 - 8 × 6 = 90 - 48 = 42。',
+        '除减混合与括号除法：36 ÷ 6 - 4 = 6 - 4 = 2；60 ÷ (2 × 3) 先算 2 × 3 = 6，再算 60 ÷ 6 = 10。'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '小括号的作用是改变运算顺序：要把 3 × 8 + 4 改成先算加法，就写成 3 × (8 + 4)。',
+        '算式里既有加减又有乘除，要先算乘除后算加减；既有减法又有除法，先算除法。'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '30 + 20 ÷ 5 要先算除法：20 ÷ 5 = 4，再算 30 + 4 = 34，不能先算加法。',
+        '18 ÷ (3 + 3) 要先算括号里的 3 + 3 = 6，再算 18 ÷ 6 = 3，不能先算 18 ÷ 3。',
+        '括号改变得数：25 + 5 × 6 = 55，(25 + 5) × 6 = 180，看清有没有小括号。'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '先乘后加：12 × 5 + 12 × 5 = 60 + 60 = 120；7 × 5 + 7 × 5 = 35 + 35 = 70。',
+        '购物找回：钢笔每支 12 元，买 4 支付 50 元：12 × 4 = 48（元），应找回 50 - 48 = 2（元）。',
+        '(6 + 3) × 7 = 9 × 7 = 63：小括号让加法先算。'
+      ],
+    },
+  ],
+  'math3sjb:si5': [
+    {
+      label: '概念·要点',
+      items: [
+        '一年有 12 个月：大月 7 个（每月 31 天，如 7 月、8 月），小月 4 个（每月 30 天：4 月、6 月、9 月、11 月），还有特殊的 2 月。',
+        '平年 2 月 28 天，闰年 2 月 29 天；平年全年 365 天，闰年全年 366 天。',
+        '通常每 4 年有一个闰年：2024 年是闰年，下一个闰年是 2028 年。',
+        '一天 = 24 时，钟面上时针要走两圈。'
+      ],
+    },
+    {
+      label: '计算方法',
+      items: [
+        '24 时记时法换算：下午、晚上的时刻加 12。下午 2 时是 14:00（14 - 12 = 2）；下午 4 时是 16:00；晚上 9 时 30 分是 21:30。',
+        '经过时间 = 结束时刻 - 开始时刻（统一成 24 时记时法）：晚上 9 时是 21 时，21 - 8 = 13（小时）。'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '不是每年的 2 月都是 29 天：只有闰年 2 月是 29 天，平年是 28 天。',
+        '24 时记时法里下午 3 时要写作 15:00，不能写 3:00。',
+        '跨上午、下午要先换算：上午 9 时到下午 4 时（16 时），经过 16 - 9 = 7（小时），不是 5 小时。'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '经过时间：一场电影 90 分钟（= 1 时 30 分），下午 2:00 开始，2:00 + 1 时 30 分 = 3:30 结束。',
+        '营业时长：9:00 到 20:30，到 20:00 是 11 小时，再加 30 分，共 11 小时 30 分。',
+        '大月末尾：8 月是大月有 31 天，8 月 31 日的第二天是 9 月 1 日；9 月 10 日教师节，9 月是小月（30 天）。',
+        '上午 8 时到上午 10 时，经过 10 - 8 = 2（小时）。'
+      ],
+    },
+  ],
+  'math3sjb:si6': [
+    {
+      label: '公式·概念',
+      items: [
+        '长方形的面积 = 长 × 宽：长 8 厘米、宽 5 厘米，面积 8 × 5 = 40（平方厘米）；长 15 厘米、宽 4 厘米，面积 60 平方厘米。',
+        '正方形的面积 = 边长 × 边长：边长 6 米，面积 6 × 6 = 36（平方米）；边长 30 厘米的手帕，面积 30 × 30 = 900（平方厘米）。',
+        '面积单位的进率是 100：1 平方米 = 100 平方分米，1 平方分米 = 100 平方厘米；700 平方分米 = 7 平方米。',
+        '面积单位的规定：边长 1 厘米的正方形面积是 1 平方厘米；边长 1 分米的正方形面积是 1 平方分米。'
+      ],
+    },
+    {
+      label: '概念·要点',
+      items: [
+        '面积的意义：物体表面或平面图形的大小叫做面积；绕图形一圈的长度才是周长。',
+        '面积和周长要分开算：长 12 厘米、宽 5 厘米，面积 12 × 5 = 60（平方厘米），周长 (12 + 5) × 2 = 34（厘米）。'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '正方形的面积 = 边长 × 边长；边长 × 4 算的是周长，别混。',
+        '周长用长度单位、面积用面积单位，单位不一样，不能直接比较。',
+        '单位要选合适：课桌面约 24 平方分米（24 平方厘米还没有手掌大）；操场面积约 1200 平方米。'
+      ],
+    },
+    {
+      label: '常用结果·应用',
+      items: [
+        '面积计算：长方形菜地长 9 米、宽 4 米：9 × 4 = 36（平方米）；长 6 米、宽 2 米的花坛：6 × 2 = 12（平方米）。',
+        '周长相等，面积不一定相等：周长都是 12 的长方形，4 × 2 = 8、5 × 1 = 5，面积不同。',
+        '辨认面积问题：给黑板面贴多大的膜、操场有多大，都是面积问题；绕花坛一圈有多远是长度问题。'
+      ],
+    },
+  ],
+  'math3sjb:si7': [
+    {
+      label: '概念·要点',
+      items: [
+        '把一个整体平均分成几份，每份就是总数的几分之一：8 个苹果平均分成 4 份，每份是总数的 1/4；西瓜平均切成 8 块，每块是 1/8。',
+        '同分母分数比大小：分子大的分数大，3/5 ＞ 2/5。',
+        '分子是 1 的分数：平均分的份数越少，每份越大：1/2 ＞ 1/4；1/3 ＞ 1/5 ＞ 1/7。',
+        '认识小数：0.5 元 = 5 角；2 角 = 0.2 元，1 元 2 角 = 1.2 元。',
+        '小数的读法：1.2 读作「一点二」，5.6 读作「五点六」——整数部分照读，小数点读「点」。'
+      ],
+    },
+    {
+      label: '计算方法',
+      items: [
+        '同分母加法：分母不变，分子相加：2/7 + 3/7 = 5/7；2/9 + 5/9 = 7/9。',
+        '同分母减法：分母不变，分子相减：8/9 - 5/9 = 3/9；6/7 - 2/7 = 4/7。',
+        '求一个数的几分之几：先除后乘。16 个桃的 3/4：16 ÷ 4 = 4，4 × 3 = 12（个）；15 个桃的 2/5：15 ÷ 5 = 3，3 × 2 = 6（个）；20 个球的 1/4 = 5（个）。'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '同分母相加减，分母不变：3/8 + 2/8 = 5/8（不是 5/16）；5/6 - 2/6 = 3/6（不是 3/12）。',
+        '0.8 元是 8 角，不是 80 角（80 角 = 8 元）。'
+      ],
+    },
+  ],
+  'math3sjb:si8': [
+    {
+      label: '概念·要点',
+      items: [
+        '统计的步骤：先确定要调查的问题，再去收集数据、分类整理，最后填进统计表，不能先公布结果。',
+        '「正」字记录法：一画记 1 个数据，写满一个「正」字是 5 个：2 个「正」字加 3 画 = 10 + 3 = 13（个）；3 个「正」字 = 5 × 3 = 15（票）。',
+        '收集数据要真实：统计全校各年级人数，要向每个年级了解真实人数并记录；调查喜欢的科目时每人只选一科并记录。',
+        '统计表分析：跳绳 15 人、踢毽 9 人、跑步 6 人，一共 15 + 9 + 6 = 30（人）；晴天 12 天、阴天 6 天，晴天比阴天多 12 - 6 = 6（天）。'
+      ],
+    },
+    {
+      label: '计算方法',
+      items: [
+        '加法回顾：543 + 268 = 811（个位 3 + 8 = 11，十位 4 + 6 + 1 = 11，百位 5 + 2 + 1 = 8，连续进位）。',
+        '乘法回顾：25 × 16 = 25 × 4 × 4 = 100 × 4 = 400；38 × 21 = 38 × 20 + 38 = 760 + 38 = 798。',
+        '除法回顾：720 ÷ 8 = 90（先算 72 ÷ 8 = 9，再添一个 0）。',
+        '乘法应用：每本笔记本 4 元，买 24 本：4 × 24 = 96（元）；一篇稿件 480 个字，每分钟打 60 个：60 × 8 = 480（个），8 分钟正好打完。'
+      ],
+    },
+    {
+      label: '公式·概念',
+      items: [
+        '二单元·千米和吨回顾：1 千米 = 1000 米，1 吨 = 1000 千克。',
+        '六单元·面积单位回顾：1 平方米 = 100 平方分米，1 平方分米 = 100 平方厘米。',
+        '五单元·年月日回顾：平年全年 365 天，闰年全年 366 天；平年 2 月 28 天，闰年 2 月 29 天。'
+      ],
+    },
+    {
+      label: '易错提醒',
+      items: [
+        '两位数乘两位数，个位上相乘满十要向十位进位（每一层积的进位和竖式加法一样）。',
+        '99 × 99 = 9801，不是 1980。',
+        '乘法应用别用加法：5 箱饮料每箱 12 瓶，一共 5 × 12 = 60（瓶），不是 5 + 12 = 17 瓶。'
       ],
     },
   ],
