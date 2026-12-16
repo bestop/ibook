@@ -176,7 +176,7 @@ export const QUESTIONS: Record<string, Question[]> = {
     { id: 'sb4-3', type: 'choice', q: '10 ÷ 2 = ?', options: ['5', '4', '8', '6'], answer: 0, explain: '想口诀「二五一十」：10 ÷ 2 = 5。', tag: '口诀求商' },
     { id: 'sb4-4', type: 'choice', q: '15 ÷ 3 = ?', options: ['5', '4', '6', '3'], answer: 0, explain: '想口诀「三五十五」：15 ÷ 3 = 5。', tag: '口诀求商' },
     { id: 'sb4-5', type: 'choice', q: '18 支铅笔，每 6 支装一盒，可以装几盒？', options: ['3 盒', '4 盒', '2 盒', '12 盒'], answer: 0, explain: '18 ÷ 6 = 3（盒），想「三六十八」。', tag: '除法应用' },
-    { id: 'sb4-6', type: 'choice', q: '12 ÷ 4 = 3，下面哪种说法对？', options: ['12 里面有 3 个 4', '12 里面有 4 个 3', '12 比 4 多 3', '12 加 4 等于 3'], answer: 0, explain: '12 ÷ 4 = 3 表示 12 里面有 3 个 4，也可以说 4 个 4 是 12。', tag: '除法意义' },
+    { id: 'sb4-6', type: 'choice', q: '12 ÷ 4 = 3，下面哪种说法对？', options: ['12 里面有 3 个 4', '12 里面有 4 个 3', '12 比 4 多 3', '12 加 4 等于 3'], answer: 0, explain: '12 ÷ 4 = 3 表示 12 里面有 3 个 4，也可以说 3 个 4 相加是 12。', tag: '除法意义' },
     { id: 'sb4-7', type: 'choice', q: '20 个苹果平均放在 4 个盘子里，每盘几个？', options: ['5 个', '4 个', '6 个', '16 个'], answer: 0, explain: '20 ÷ 4 = 5（个），想「四五二十」。', tag: '平均分' },
     { id: 'sb4-8', type: 'choice', q: '被除数是 16，除数是 2，商是几？', options: ['8', '7', '9', '6'], answer: 0, explain: '16 ÷ 2 = 8，想「二八十六」。', tag: '口诀求商' },
     { id: 'sb4-9', type: 'judge', q: '6 ÷ 6 = 1。', options: ['√ 对', '✗ 错'], answer: 0, explain: '对呀：6 平均分成 6 份，每份 1 个；想「一六得六」。', tag: '口诀求商' },

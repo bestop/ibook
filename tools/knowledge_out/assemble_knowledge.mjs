@@ -23,13 +23,20 @@ for (const f of files) {
   }
 }
 
-// 2. 校验
+// 2. 校验（幂等：键已存在于 UNIT_KNOWLEDGE 且内容逐字符一致 → 视为已合并，跳过；内容不同 → 报冲突）
+const deepEqual = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 const unitIndex = new Map()
 for (const s of SUBJECTS) for (const u of s.units) unitIndex.set(`${s.id}:${u.id}`, s.id)
 const problems = []
+let alreadyMerged = 0
+const pending = {}
 for (const [k, groups] of Object.entries(blocks)) {
   if (!unitIndex.has(k)) { problems.push(`${k}: 键不在 SUBJECTS 单元集内`); continue }
-  if (UNIT_KNOWLEDGE[k]) { problems.push(`${k}: 已存在于 UNIT_KNOWLEDGE（禁止覆盖）`); continue }
+  if (UNIT_KNOWLEDGE[k]) {
+    if (deepEqual(UNIT_KNOWLEDGE[k], groups)) { alreadyMerged++; continue }
+    problems.push(`${k}: 已存在于 UNIT_KNOWLEDGE 且内容不一致（禁止覆盖）`); continue
+  }
+  pending[k] = groups
   if (!Array.isArray(groups) || !groups.length) { problems.push(`${k}: 空分组`); continue }
   const labels = groups.map(g => g.label)
   if (new Set(labels).size !== labels.length) problems.push(`${k}: 标签重复`)
@@ -40,10 +47,10 @@ for (const [k, groups] of Object.entries(blocks)) {
 }
 if (problems.length) { console.log(problems.join('\n')); process.exit(1) }
 
-// 3. 生成插入文本（格式与既有条目逐字符一致：键 2 空格、组 4 空格、items 8 空格，末项无逗号）
+// 3. 生成插入文本（仅待插入新键；格式与既有条目逐字符一致：键 2 空格、组 4 空格、items 8 空格，末项无逗号）
 const q = (s) => "'" + s.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'"
 const entries = []
-for (const [k, groups] of Object.entries(blocks)) {
+for (const [k, groups] of Object.entries(pending)) {
   const lines = [`  ${q(k)}: [`]
   for (const g of groups) {
     lines.push('    {')
@@ -67,12 +74,17 @@ const before = text.slice(0, at)                    // 止于最后一个条目�
 const after = text.slice(at + 2)                    // 跳过 '\n' 与收口 '}' → 从 '\n\n/** 注释' 起
 const merged = before + '\n' + insertText + '\n}' + after
 
-// 统计
-const nKeys = Object.keys(blocks).length
-const nGroups = Object.values(blocks).reduce((a, g) => a + g.length, 0)
-const nItems = Object.values(blocks).reduce((a, g) => a + g.reduce((b, x) => b + x.items.length, 0), 0)
-console.log(`待插入：${nKeys} 键 / ${nGroups} 分组 / ${nItems} 条目，来自 ${files.length} 个数据块文件`)
+// 统计（仅计待插入新键；alreadyMerged 为已在 bank-knowledge.ts 且内容一致的既有数据块键）
+const nKeys = Object.keys(pending).length
+const nGroups = Object.values(pending).reduce((a, g) => a + g.length, 0)
+const nItems = Object.values(pending).reduce((a, g) => a + g.reduce((b, x) => b + x.items.length, 0), 0)
+console.log(`待插入：${nKeys} 键 / ${nGroups} 分组 / ${nItems} 条目（已合并跳过 ${alreadyMerged} 键，扫描 ${files.length} 个数据块文件）`)
 console.log(`拼装后 UNIT_KNOWLEDGE 总键数：${Object.keys(UNIT_KNOWLEDGE).length + nKeys}`)
+
+if (nKeys === 0) {
+  console.log('没有待插入的新键（全部为已合并数据块），无需写盘，结束')
+  process.exit(0)
+}
 
 if (process.argv.includes('--write')) {
   writeFileSync(BANK_KNOWLEDGE, merged)

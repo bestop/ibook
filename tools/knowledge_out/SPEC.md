@@ -30,7 +30,7 @@
 
 ## 三、输出文件格式（严格遵守）
 
-路径：`scripts/knowledge_out/<subjectId>.ts`，模板：
+路径：`tools/knowledge_out/<subjectId>.ts`，模板：
 
 ```ts
 // <年级册别>·<版本><学科>（<subjectId>）单元核心知识点数据块
@@ -58,7 +58,7 @@ export const BLOCK: Record<string, Array<{ label: string; items: string[] }>> = 
 
 ```bash
 cd /home/z/my-project/ibook-web && bun -e "
-import { BLOCK } from './scripts/knowledge_out/<subjectId>.ts'
+import { BLOCK } from './tools/knowledge_out/<subjectId>.ts'
 const keys = Object.keys(BLOCK)
 console.log('keys:', keys.length)
 for (const [k, groups] of Object.entries(BLOCK)) {

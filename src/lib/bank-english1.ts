@@ -327,7 +327,7 @@ export const QUESTIONS: Record<string, Question[]> = {
     { id: 'i6-8', type: 'choice', q: '"brother" 是指：', options: ['哥哥或弟弟', '姐姐或妹妹', '爸爸', '同学'], answer: 0, explain: 'brother 兄弟，英文里哥哥弟弟都叫 brother。', tag: '词汇' },
     { id: 'i6-9', type: 'choice', q: '"sister" 是指：', options: ['姐姐或妹妹', '哥哥或弟弟', '妈妈', '奶奶'], answer: 0, explain: 'sister 姐妹，英文里姐姐妹妹都叫 sister。', tag: '词汇' },
     { id: 'i6-10', type: 'choice', q: '"I love my family." 的意思是：', options: ['我爱我的家人。', '我有个大家庭。', '我在家里。', '我的家很大。'], answer: 0, explain: 'love 爱；I love my family. 我爱我家，可以对家人大声说出来！', tag: '句型' },
-    { id: 'i6-11', type: 'choice', q: '"mum" 的意思是：', options: ['爸爸', '爷爷', '妈妈', '奶奶'], answer: 2, explain: 'mum 是妈妈，father 的昵称；dad 是爸爸的昵称。', tag: '词汇' },
+    { id: 'i6-11', type: 'choice', q: '"mum" 的意思是：', options: ['爸爸', '爷爷', '妈妈', '奶奶'], answer: 2, explain: 'mum 是妈妈，mother 的昵称；dad 是爸爸的昵称。', tag: '词汇' },
     { id: 'i6-12', type: 'judge', q: '"grandpa" 的意思是姐姐。', options: ['√ 对', '✗ 错'], answer: 1, explain: 'grandpa 是爷爷/外公，sister 才是姐妹。', tag: '词汇' },
     { id: 'i6-13', type: 'choice', q: '拿出全家福介绍，说：', options: ['This is my family.', 'This is my schoolbag.', 'This is my classroom.', 'Good night.'], answer: 0, explain: '介绍全家福说 This is my family.（这是我的家庭）。', tag: '句型' },
     { id: 'i6-14', type: 'choice', q: '妈妈做饭很辛苦，你可以：', options: ['只顾自己玩', '帮她摆好碗筷', '大声吵闹', '把玩具扔满地'], answer: 1, explain: '帮妈妈摆好碗筷，做力所能及的小事，用小手表达爱。', tag: '品德' },

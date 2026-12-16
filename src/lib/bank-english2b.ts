@@ -242,7 +242,7 @@ export const QUESTIONS: Record<string, Question[]> = {
     { id: 'zth5-10', type: 'choice', q: '把"我喜欢面条和鱼"说成英语是：', options: ['I like noodles and fish.', 'I like noodles or fish not.', 'I like fish noodle.', 'Me like eat noodle fish.'], answer: 0, explain: 'I like A and B. 用 and 把两种食物连起来。', tag: '句型' },
     { id: 'zth5-11', type: 'choice', q: '别人问你 "What do you like?"，你可以回答：', options: ['I am hungry.', 'Yes, I do.', 'It is nice.', 'I like fish.'], answer: 3, explain: 'What do you like? 问你喜欢什么，用 I like... 说出美食。', tag: '句型' },
     { id: 'zth5-12', type: 'choice', q: '营养满满的"鸡蛋"是：', options: ['egg', 'pig', 'bag', 'leg'], answer: 0, explain: 'egg 鸡蛋，和 leg（腿）、bag（书包）长得像，别认错。', tag: '食物词汇' },
-    { id: 'zth5-13', type: 'choice', q: '热乎乎喝一口的"汤"是：', options: ['soup', 'soap', 'shop', 'sheep'], answer: 2, explain: 'soup 汤，soap 是肥皂，差一个字母差很远！', tag: '食物词汇' },
+    { id: 'zth5-13', type: 'choice', q: '热乎乎喝一口的"汤"是：', options: ['shop', 'soap', 'soup', 'sheep'], answer: 2, explain: 'soup 汤，soap 是肥皂，差一个字母差很远！', tag: '食物词汇' },
     { id: 'zth5-14', type: 'choice', q: '同桌问你 "What is your favourite food?"，你可以回答：', options: ['My favourite animal is the cat.', 'My favourite food is noodles.', 'My bag is new.', 'I am fine.'], answer: 1, explain: '用 My favourite food is... 回答，报出你的最爱美食。', tag: '对话' },
     { id: 'zth5-15', type: 'choice', q: '每天要按时吃饭，早餐应该：', options: ['吃饱吃好再出门', '来不及就不吃了', '只吃一块糖', '边跑边吃'], answer: 0, explain: '早餐吃得饱，上午听课才有精神。', tag: '健康常识' },
     { id: 'zth5-16', type: 'choice', q: '"I like rice and eggs." 的意思是：', options: ['我喜欢米饭，不喜欢鸡蛋。', '我喜欢米饭或鸡蛋。', '鸡蛋喜欢米饭。', '我喜欢米饭和鸡蛋。'], answer: 3, explain: 'and 是"和"——米饭和鸡蛋都喜欢吃。', tag: '句型' },

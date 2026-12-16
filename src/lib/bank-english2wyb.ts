@@ -159,7 +159,7 @@ export const QUESTIONS: Record<string, Question[]> = {
     { id: 'wh2-9', type: 'choice', q: '妈妈正在厨房做饭，应该说：', options: ['Mum is cooking.', 'Mum cooks.', 'Mum like cooking.', 'Mum is cook.'], answer: 0, explain: 'is + cooking 正在做饭，cooking 是 cook 的 ing 形式。', tag: '句型' },
     { id: 'wh2-10', type: 'judge', q: '画完画要把画笔和颜料收好，保持桌面整洁。', options: ['√ 对', '✗ 错'], answer: 0, explain: '工具用完放回原处，整洁习惯从小养成！', tag: '习惯养成' },
     { id: 'wh2-11', type: 'choice', q: "\"He's watching TV.\" 里 He's 的完整写法是：", options: ['His is', 'He is', 'He are', 'Him is'], answer: 1, explain: "He's = He is，他正在……，缩写里藏着一个 is。", tag: '语法' },
-    { id: 'wh2-12', type: 'choice', q: '"radio" 的意思是：', options: ['电视机', '收音机', '电话', '照相机'], answer: 2, explain: 'radio 收音机：listen to the radio 听广播。', tag: '单词' },
+    { id: 'wh2-12', type: 'choice', q: '"radio" 的意思是：', options: ['电视机', '电话', '收音机', '照相机'], answer: 2, explain: 'radio 收音机：listen to the radio 听广播。', tag: '单词' },
     { id: 'wh2-13', type: 'choice', q: '"singing" 的意思是：', options: ['正在跳舞', '正在画画', '正在睡觉', '正在唱歌'], answer: 3, explain: 'sing 唱歌，加 ing 变 singing：正在唱歌。', tag: '单词' },
     { id: 'wh2-14', type: 'choice', q: '爸爸正在看电视，应该说：', options: ['Dad is watching TV.', 'Dad watch TV.', 'Dad like TV.', 'Dad is TV.'], answer: 0, explain: 'is + watching 正在看：爸爸在看电视就这么说。', tag: '句型' },
     { id: 'wh2-15', type: 'choice', q: '"listen" 的 ing 形式是：', options: ['listens', 'listening', 'listenning', 'listen'], answer: 1, explain: 'listen 直接加 ing：listening 正在听。', tag: '语法' },

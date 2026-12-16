@@ -140,7 +140,7 @@ export const QUESTIONS: Record<string, Question[]> = {
     { id: 'zta3-8', type: 'judge', q: '零食糖果很好吃，可以不吃饭光吃糖。', options: ['√ 对', '✗ 错'], answer: 1, explain: '糖吃多了会蛀牙，正餐要好好吃，零食要少吃哦。', tag: '健康习惯' },
     { id: 'zta3-9', type: 'choice', q: '大苹果的"大"是：', options: ['big', 'small', 'long', 'new'], answer: 0, explain: 'big 大，small 小，a big apple 一个大苹果。', tag: '形容词' },
     { id: 'zta3-10', type: 'choice', q: '不挑食的孩子会：', options: ['蔬菜水果都爱吃', '只吃肉不吃菜', '只喝饮料', '把青菜挑出来'], answer: 0, explain: '不挑食才能营养全面，Eat well, grow well! 吃得好，长得棒！', tag: '健康习惯' },
-    { id: 'zta3-11', type: 'choice', q: '"面包"的英语是：', options: ['bread', 'milk', 'egg', 'fish'], answer: 1, explain: 'bread 面包，软软香香的 bread 是好多小朋友的早餐。', tag: '食物词汇' },
+    { id: 'zta3-11', type: 'choice', q: '"面包"的英语是：', options: ['milk', 'bread', 'egg', 'fish'], answer: 1, explain: 'bread 面包，软软香香的 bread 是好多小朋友的早餐。', tag: '食物词汇' },
     { id: 'zta3-12', type: 'choice', q: '下面哪些是水果 fruit？', options: ['apple 和 banana', 'rice 和 milk', 'egg 和 fish', 'carrot 和 bread'], answer: 0, explain: 'apple 苹果、banana 香蕉都是水果；胡萝卜是蔬菜，米饭可不是水果哦。', tag: '单词分类' },
     { id: 'zta3-13', type: 'choice', q: '"I like milk." 的意思是：', options: ['我不喜欢牛奶。', '牛奶在哪里？', '我喜欢牛奶。', '给我牛奶。'], answer: 2, explain: 'like 喜欢，I like milk. 我喜欢牛奶，天天喝奶长得高。', tag: '句型' },
     { id: 'zta3-14', type: 'choice', q: 'small fish 的意思是：', options: ['大鱼', '小鱼', '小鸟', '大猫'], answer: 1, explain: 'small 小的，fish 鱼，small fish 小鱼；big fish 就是大鱼。', tag: '形容词' },
