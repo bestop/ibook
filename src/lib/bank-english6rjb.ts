@@ -108,7 +108,7 @@ export const QUESTIONS: Record<string, Question[]> = {
     { id: 'ztf1-10', type: 'choice', q: '三个或以上比较"最高"用：', options: ['the tallest', 'taller', 'tall', 'more tall'], answer: 0, explain: '最高级 the tallest，比较级 taller 只用于两者。', tag: '最高级' },
     { id: 'ztf1-11', type: 'choice', q: '"How tall are you, Mike?" 的回答是：', options: ["I'm 48 kilograms.", "I'm 1.65 metres.", "I'm 12 years old.", "I'm fine."], answer: 1, explain: "问身高用 metres 米回答：I'm 1.65 metres. 我身高 1.65 米。", tag: '句型' },
     { id: 'ztf1-12', type: 'choice', q: 'tall 的比较级是：', options: ['tallest', 'more tall', 'tallerest', 'taller'], answer: 3, explain: '单音节词直接加 er：tall→taller 更高的。', tag: '比较级' },
-    { id: 'ztf1-13', type: 'choice', q: 'big 的比较级是：', options: ['biger', 'more big', 'biggest', 'bigger'], answer: 3, explain: '重读闭音节双写 g 再加 er：big→bigger 更大的。', tag: '比较级' },
+    { id: 'ztf1-13', type: 'choice', q: 'hot 的比较级是：', options: ['hoter', 'more hot', 'hottest', 'hotter'], answer: 3, explain: '重读闭音节双写 t 再加 er：hot→hotter 更热的。', tag: '比较级' },
     { id: 'ztf1-14', type: 'choice', q: '"我比哥哥年轻"是：', options: ["I'm older than my brother.", "I'm younger than my brother.", 'My brother is younger.', "I'm young."], answer: 1, explain: 'young→younger 更年轻，than 引出比较对象。', tag: '句型' },
     { id: 'ztf1-15', type: 'choice', q: '"Who is stronger, Mike or John?" 的意思是：', options: ['迈克和约翰谁更强壮？', '迈克是谁？', '约翰多大了？', '迈克喜欢约翰吗？'], answer: 0, explain: '两者比较用 or 问"谁更……"。', tag: '句型' },
     { id: 'ztf1-16', type: 'choice', q: '"longer" 的意思是：', options: ['最长的', '长的', '更长的', '短些'], answer: 2, explain: 'long→longer 更长的：My rope is longer. 我的绳子更长。', tag: '比较级' },

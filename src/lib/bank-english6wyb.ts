@@ -255,7 +255,7 @@ export const QUESTIONS: Record<string, Question[]> = {
     { id: 'wl6-14', type: 'choice', q: '"Shenzhou" 的意思是：', options: ['神州大地', '神舟（神圣的船）', '神仙', '香蕉'], answer: 1, explain: 'Shenzhou 神舟——中国载人飞船的名字。', tag: '常识' },
     { id: 'wl6-15', type: 'choice', q: '"He bought a book about space." 的意思是：', options: ['他卖了一本书。', '他写了一本书。', '他借了一本书。', '他买了一本关于太空的书。'], answer: 3, explain: 'bought 是 buy 的过去式：买书。', tag: '语法' },
     { id: 'wl6-16', type: 'choice', q: '生日聚会上送给大明礼物时说：', options: ['Give me a present!', 'Happy birthday! This present is for you.', "It's my present!", 'No presents!'], answer: 1, explain: '送礼物配祝福——Happy birthday! 生日快乐！', tag: '句型' },
-    { id: 'wl6-17', type: 'choice', q: '"rocket" 的意思是：', options: ['轮船', '火箭', '汽车', '自行车'], answer: 0, explain: 'rocket 火箭，把飞船送上太空的大功臣。', tag: '单词' },
+    { id: 'wl6-17', type: 'choice', q: '"rocket" 的意思是：', options: ['火箭', '轮船', '汽车', '自行车'], answer: 0, explain: 'rocket 火箭，把飞船送上太空的大功臣。', tag: '单词' },
     { id: 'wl6-18', type: 'judge', q: "\"Daming's birthday\" 的意思是\"大明的生日\"。", options: ['√ 对', '✗ 错'], answer: 0, explain: "对！'s 表示\"某某的\"：Daming's birthday。", tag: '语法' },
     { id: 'wl6-19', type: 'judge', q: '杨利伟乘神舟五号进入太空，是中国第一位飞上太空的航天员。', options: ['√ 对', '✗ 错'], answer: 0, explain: '对！2003 年飞天圆梦，全中国为之骄傲。', tag: '常识' },
     { id: 'wl6-20', type: 'judge', q: 'space 的意思是"超市"。', options: ['√ 对', '✗ 错'], answer: 1, explain: '错！space 是太空；超市是 supermarket，别弄混。', tag: '单词' },

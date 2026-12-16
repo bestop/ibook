@@ -265,7 +265,7 @@ export const QUESTIONS: Record<string, Question[]> = {
     { id: 'zu8-6', type: 'choice', q: '分针指着 12，时针指着 11，是几时？', options: ['11 时', '1 时', '12 时', '11 时半'], answer: 0, explain: '分针指 12，时针指几就是几时整，是 11 时。', tag: '认识钟表' },
     { id: 'zu8-7', type: 'choice', q: '下面哪个图形没有角？', options: ['圆', '长方形', '三角形', '正方形'], answer: 0, explain: '圆的边是弯弯的曲线，一个角都没有。', tag: '认识图形' },
     { id: 'zu8-8', type: 'choice', q: '解决问题：树上原来有 46 只鸟，飞走 20 只，又飞来 5 只，现在树上有几只？', options: ['31 只', '26 只', '41 只', '61 只'], answer: 0, explain: '46 - 20 = 26，26 + 5 = 31（只）。飞走用减，飞来用加。', tag: '解决问题' },
-    { id: 'zu8-9', type: 'choice', q: '1 米 = ? 厘米', options: ['100 厘米', '10 厘米', '50 厘米', '1000 厘米'], answer: 0, explain: '1 米 = 100 厘米，这是长度单位重要的进率。', tag: '长度单位' },
+    { id: 'zu8-9', type: 'choice', q: '2 米 = ? 厘米', options: ['200 厘米', '20 厘米', '100 厘米', '2000 厘米'], answer: 0, explain: '2 米 = 200 厘米，1 米 = 100 厘米，进率不变。', tag: '长度单位' },
     { id: 'zu8-10', type: 'judge', q: '89 的相邻数是 88 和 90。', options: ['√ 对', '✗ 错'], answer: 0, explain: '对！89 的前面是 88，后面是 90，两个邻居都记住。', tag: '数的顺序' },
     { id: 'zu8-11', type: 'choice', q: '14 - 8 = ?', options: ['6', '5', '7', '8'], answer: 0, explain: '破十法：先算 10 - 8 = 2，再算 2 + 4 = 6。', tag: '退位减法' },
     { id: 'zu8-12', type: 'choice', q: '34 + 7 = ?', options: ['40', '41', '42', '31'], answer: 1, explain: '个位 4 + 7 = 11，满十进一：30 + 11 = 41。', tag: '进位加法' },

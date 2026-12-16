@@ -175,7 +175,7 @@ export const QUESTIONS: Record<string, Question[]> = {
     { id: 'ztj2-9', type: 'choice', q: '"rough" 的意思是：', options: ['粗糙的', '光滑的', '柔软的', '锋利的'], answer: 0, explain: 'rough 粗糙，树皮、砂纸摸起来粗粗的。', tag: '触感词汇' },
     { id: 'ztj2-10', type: 'judge', q: 'sharp、blunt、hard、soft、rough、smooth 都是触感词。', options: ['√ 对', '✗ 错'], answer: 0, explain: '它们描述摸起来的感觉，How does it feel? 一问便知。', tag: '单词分类' },
     { id: 'ztj2-11', type: 'choice', q: '"hard" 的意思是：', options: ['硬的', '软的', '光滑的', '粗糙的'], answer: 0, explain: 'hard 硬的，石头、砖头摸起来硬硬的。', tag: '触感词汇' },
-    { id: 'ztj2-12', type: 'choice', q: '毛绒玩具摸起来软软的，"软的"是：', options: ['soft', 'hard', 'rough', 'sharp'], answer: 1, explain: 'soft 软的，毛绒玩具、枕头都是 soft。', tag: '触感词汇' },
+    { id: 'ztj2-12', type: 'choice', q: '毛绒玩具摸起来软软的，"软的"是：', options: ['hard', 'soft', 'rough', 'sharp'], answer: 1, explain: 'soft 软的，毛绒玩具、枕头都是 soft。', tag: '触感词汇' },
     { id: 'ztj2-13', type: 'choice', q: '"The stone is hard and rough." 的意思是：', options: ['石头又软又滑。', '石头又尖又钝。', '石头又硬又粗糙。', '石头又甜又酸。'], answer: 2, explain: 'hard 硬、rough 粗糙，石头的手感又硬又糙。', tag: '句型' },
     { id: 'ztj2-14', type: 'choice', q: '蒙眼摸一摸：滑滑的、软软的可能是：', options: ['brick 砖头', 'sandpaper 砂纸', 'pinecone 松果', 'silk scarf 丝巾'], answer: 3, explain: 'silk scarf 丝巾又滑又软；砖头硬糙，砂纸粗糙，松果扎手。', tag: '情景' },
     { id: 'ztj2-15', type: 'choice', q: '小刺猬身上的刺摸起来：', options: ['soft 软软的', 'smooth 光滑的', 'sharp 扎手', 'sweet 甜甜的'], answer: 2, explain: '刺猬的刺 sharp 扎手，远远观察就好，不要摸。', tag: '常识' },

@@ -206,7 +206,7 @@ export const QUESTIONS: Record<string, Question[]> = {
     { id: 'zar-8', type: 'choice', q: '想认识新朋友，可以先说：', options: ['Hello! I\'m...', 'Goodbye!', 'You\'re wrong!', 'Give me that!'], answer: 0, explain: '先打招呼再自我介绍：Hello! I\'m...，交朋友就是这么简单！', tag: '交友' },
     { id: 'zar-9', type: 'judge', q: '每天自己整理书包，是上学前的好习惯。', options: ['√ 对', '✗ 错'], answer: 0, explain: '自己的事情自己做，睡前整理书包，做能干的小学生！', tag: '习惯养成' },
     { id: 'zar-10', type: 'choice', q: '"family" 的意思是：', options: ['家庭', '学校', '教室', '朋友'], answer: 0, explain: 'family 家庭，家里的爸爸妈妈和你，组成温暖的一家人。', tag: '家庭词汇' },
-    { id: 'zar-11', type: 'choice', q: '下面哪个是文具？', options: ['ear 耳朵', 'dad 爸爸', 'ruler 尺子', 'teacher 老师'], answer: 2, explain: 'ruler 尺子是文具；ear 是身体部位，dad 是家人，teacher 是老师。', tag: '单词分类' },
+    { id: 'zar-11', type: 'choice', q: '下面哪个不是文具？', options: ['ruler 尺子', 'pencil 铅笔', 'dog 小狗', 'eraser 橡皮'], answer: 2, explain: '尺子、铅笔、橡皮都是文具；dog 小狗是动物，不是文具。', tag: '单词分类' },
     { id: 'zar-12', type: 'choice', q: '下面哪个是身体部位？', options: ['eye 眼睛', 'book 书本', 'mum 妈妈', 'pen 钢笔'], answer: 0, explain: 'eye 眼睛是身体部位；book 和 pen 是文具，mum 是家人。', tag: '单词分类' },
     { id: 'zar-13', type: 'choice', q: '"What\'s your name?" 是在：', options: ['和对方说再见', '谢谢对方', '向对方问好', '问对方的名字'], answer: 3, explain: 'What\'s your name? 你叫什么名字？想知道新朋友的名字，就这么问。', tag: '句型' },
     { id: 'zar-14', type: 'choice', q: '"Open your pencil case." 是让我们：', options: ['合上铅笔盒', '打开铅笔盒', '打开课本', '背起书包'], answer: 1, explain: 'open 打开：Open your pencil case. 打开铅笔盒，拿出小铅笔吧。', tag: '动词短语' },

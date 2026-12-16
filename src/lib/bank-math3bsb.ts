@@ -116,7 +116,7 @@ export const QUESTIONS: Record<string, Question[]> = {
     { id: 'ki1-10', type: 'judge', q: '一个三位数乘 1，积一定会变大。', options: ['√ 对', '✗ 错'], answer: 1, explain: '错啦：任何数乘 1 都等于它本身，不会变大。', tag: '乘法意义' },
     { id: 'ki1-11', type: 'choice', q: '32 × 3 = ?', options: ['69', '96', '93', '86'], answer: 1, explain: '30 × 3 = 90，2 × 3 = 6，90 + 6 = 96。', tag: '两位数乘一位数' },
     { id: 'ki1-12', type: 'choice', q: '214 × 2 = ?', options: ['428', '418', '248', '482'], answer: 0, explain: '200 × 2 = 400，14 × 2 = 28，400 + 28 = 428。', tag: '三位数乘一位数' },
-    { id: 'ki1-13', type: 'choice', q: '学校合唱队站了 3 排，每排 22 人，一共有多少人？', options: ['66 人', '62 人', '88 人', '60 人'], answer: 2, explain: '22 × 3 = 66（人）。', tag: '乘法应用' },
+    { id: 'ki1-13', type: 'choice', q: '学校合唱队站了 3 排，每排 22 人，一共有多少人？', options: ['88 人', '62 人', '66 人', '60 人'], answer: 2, explain: '22 × 3 = 66（人）。', tag: '乘法应用' },
     { id: 'ki1-14', type: 'choice', q: '竖式计算 216 × 3 时，先算：', options: ['个位 6 × 3', '百位 2 × 3', '十位 1 × 3', '随便哪位'], answer: 0, explain: '多位数乘一位数，竖式从个位算起。', tag: '乘法竖式' },
     { id: 'ki1-15', type: 'choice', q: '蝴蝶有 8 只，蜻蜓的只数是蝴蝶的 5 倍，蜻蜓有几只？', options: ['13 只', '40 只', '3 只', '45 只'], answer: 1, explain: '8 × 5 = 40（只）。求一个数的几倍用乘法。', tag: '倍的认识' },
     { id: 'ki1-16', type: 'choice', q: '425 × 4 的积是几位数？', options: ['三位数', '四位数', '五位数', '两位数'], answer: 1, explain: '425 × 4 = 1700，积是四位数。', tag: '积的位数' },

@@ -165,7 +165,7 @@ export const QUESTIONS: Record<string, Question[]> = {
     { id: 'wk2-14', type: 'choice', q: '"I had milk for breakfast." 的意思是：', options: ['我现在喝牛奶。', '我早饭喝了牛奶。', '我想要牛奶。', '我买牛奶了。'], answer: 1, explain: 'had 是 have 的过去式：早饭喝了牛奶。', tag: '语法' },
     { id: 'wk2-15', type: 'choice', q: '"cheese" 的意思是：', options: ['奶酪', '果汁', '米饭', '糖果'], answer: 0, explain: 'cheese 奶酪——英国人常吃 cheese sandwiches 奶酪三明治。', tag: '单词' },
     { id: 'wk2-16', type: 'choice', q: '英国人的午餐常常比较简单，常见的选择是：', options: ['火锅', '饺子宴', '烤全羊', 'fish and chips 或三明治'], answer: 3, explain: '炸鱼薯条、三明治是英国常见的简餐，方便又快捷。', tag: '文化' },
-    { id: 'wk2-17', type: 'choice', q: '安排一日三餐，健康的做法是：', options: ['只吃甜食和零食', '多喝可乐少喝水', '不吃早饭就去上学', '三餐按时吃，荤素搭配'], answer: 2, explain: '三餐按时吃、荤素搭配，营养均衡身体棒。', tag: '习惯养成' },
+    { id: 'wk2-17', type: 'choice', q: '安排一日三餐，健康的做法是：', options: ['只吃甜食和零食', '多喝可乐少喝水', '三餐按时吃，荤素搭配', '不吃早饭就去上学'], answer: 2, explain: '三餐按时吃、荤素搭配，营养均衡身体棒。', tag: '习惯养成' },
     { id: 'wk2-18', type: 'judge', q: '"have" 的过去式是 "haved"。', options: ['√ 对', '✗ 错'], answer: 1, explain: '错！have 的过去式是 had，不规则变化。', tag: '语法' },
     { id: 'wk2-19', type: 'judge', q: '"What did she have for dinner?" 问的是她晚饭吃了什么。', options: ['√ 对', '✗ 错'], answer: 0, explain: '对！have...for dinner 晚饭吃了……，did 提示问过去。', tag: '句型' },
     { id: 'wk2-20', type: 'judge', q: '"egg" 是"牛奶"的意思。', options: ['√ 对', '✗ 错'], answer: 1, explain: '错！egg 是鸡蛋，milk 才是牛奶。', tag: '单词' },

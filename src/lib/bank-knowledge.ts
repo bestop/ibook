@@ -6023,7 +6023,7 @@ export const UNIT_KNOWLEDGE: Record<string, KnowledgeGroup[]> = {
       label: '易错提醒',
       items: [
         '单音节词直接加 er：tall→taller、small→smaller',
-        '重读闭音节双写末尾辅音再加 er：big→bigger、thin→thinner',
+        '重读闭音节双写末尾辅音再加 er：big→bigger、hot→hotter、thin→thinner',
         '辅音字母 + y 结尾变 y 为 i 加 er：heavy→heavier（不是 heavyer）',
         '多音节形容词比较级用 more：My school is more beautiful now. 学校现在更美了',
       ],
