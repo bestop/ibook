@@ -45,13 +45,25 @@ Page({
     let fromWrong = !!snap
     // 1) 优先按 qid；2) 按考点在错题本里找；3) 取复习顺序第一题
     if (!snap && this.tag) {
+      // 按考点在错题本里找原题：学情建议入口带 subjectId/unitId，优先同学科同单元，
+      // 其次同学科，最后才任意命中——避免同名考点（如不同年级都有「加法」）抓到别的学科的题
       const qids = Object.keys(s.wrongSnaps)
-      for (let i = 0; i < qids.length; i++) {
-        if (s.wrongSnaps[qids[i]].tag === this.tag) {
-          this.qid = qids[i]
-          snap = s.wrongSnaps[this.qid]
-          fromWrong = true
-          break
+      const wantedSubject = this.subjectId
+      const wantedUnit = this.unitId
+      const tiers = [
+        function (sn) { return !!(wantedSubject && wantedUnit && sn.subjectId === wantedSubject && sn.unitId === wantedUnit) },
+        function (sn) { return !!(wantedSubject && sn.subjectId === wantedSubject) },
+        function () { return true },
+      ]
+      for (let t = 0; t < tiers.length && !snap; t++) {
+        for (let i = 0; i < qids.length; i++) {
+          const sn = s.wrongSnaps[qids[i]]
+          if (sn && sn.tag === this.tag && tiers[t](sn)) {
+            this.qid = qids[i]
+            snap = sn
+            fromWrong = true
+            break
+          }
         }
       }
     }
@@ -101,7 +113,8 @@ Page({
     }
     const that = this
     // 科目级题库版本号：命中缓存用（manifest 无 version 字段时退回全库 version，旧行为）
-    const sub = manifest.subjects.find(function (s) { return s.id === subjectId })
+    const subjects = (manifest && manifest.subjects) || []
+    const sub = subjects.find(function (s) { return s.id === subjectId })
     api
       .getBank(subjectId, (sub && sub.version) || manifest.version)
       .then(function (bank) {
@@ -135,7 +148,13 @@ Page({
       const wantedTag = this.tag
       let picked = null
       let pickedUnit = ''
-      ;(bank.units || []).forEach(function (u) {
+      // 学情建议入口带 unitId：先在建议单元里挑，挑不到再全库找（同单元题更贴近课堂进度）
+      const units = (bank.units || []).slice()
+      if (this.unitId) {
+        const at = units.findIndex(function (u) { return u.id === this.unitId }, this)
+        if (at > 0) units.unshift(units.splice(at, 1)[0])
+      }
+      units.forEach(function (u) {
         if (picked) return
         ;(u.questions || []).forEach(function (q) {
           if (!picked && q.tag === wantedTag) {
@@ -149,7 +168,9 @@ Page({
         return
       }
       snap = Object.assign({}, picked, { subjectId: subjectId, unitId: pickedUnit })
-      this.qid = ''
+      // 挑出的题作为「原题」（答案已在原题卡展示）：必须从练习池排除，否则它必然成为
+      // 「基础巩固」首题——孩子照抄答案必对，recordPracticeAnswer 还会把这次伪正确写进学情
+      this.qid = picked.id
       fromWrong = false
     }
     const practices = insight
@@ -174,6 +195,8 @@ Page({
     this.setData({
       loading: false,
       loadError: '',
+      // 练习池为空（如单元仅一道题、排除原题后无题可练）：页面只剩原题与 AI 卡，给出说明而非空白
+      noPractice: practices.length === 0,
       fromWrong: fromWrong,
       tag: snap.tag || this.tag,
       subjectLabel: this.subjectName(snap.subjectId),

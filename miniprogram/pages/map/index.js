@@ -77,8 +77,9 @@ Page({
     const unlockedIds = levels
       .filter(function (l) { return l.unlocked })
       .map(function (l) { return l.id })
+    // 旧缓存/服务端单元缺 questions 字段时视作无题，不能让 undefined.length 把渲染打断（页面卡在「题目准备中」）
     const hasQuestion = that.bank.units.some(function (u) {
-      return unlockedIds.indexOf(u.id) >= 0 && u.questions.length > 0
+      return unlockedIds.indexOf(u.id) >= 0 && (u.questions || []).length > 0
     })
     this.setData({ dailyOpen: hasQuestion })
   },
@@ -103,7 +104,11 @@ Page({
   },
 
   startDaily() {
-    if (!this.data.dailyOpen) return
+    // 按钮置灰时点了要有反馈，不能静默无响应（孩子会以为卡住了）
+    if (!this.data.dailyOpen) {
+      wx.showToast({ title: '先解锁一个有题的关卡，再来每日挑战', icon: 'none' })
+      return
+    }
     sfx.click()
     wx.navigateTo({
       url: '/pages/quiz/index?subjectId=' + this.subjectId + '&mode=daily&name=' + encodeURIComponent(this.data.subjectName),

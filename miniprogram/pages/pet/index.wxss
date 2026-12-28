@@ -153,7 +153,9 @@
 }
 @keyframes riseFade {
   0% { opacity: 1; transform: translateY(0) scale(0.6); }
-  100% { opacity: 0; transform: translateY(-110px) scale(1.25); }
+  /* 上浮行程收短 + 中段就开始退场：粒子起点在 hero 内约 90rpx 深，原 -110px(220rpx) 行程\n     会在 45% 处撞到 hero 的 overflow:hidden 上边缘被硬切；现在走到边缘时已近乎透明 */
+  55% { opacity: 0.35; }
+  100% { opacity: 0; transform: translateY(-64px) scale(1.2); }
 }
 
 /* 连击彩蛋转圈 */

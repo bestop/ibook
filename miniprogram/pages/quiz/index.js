@@ -47,7 +47,6 @@ Page({
     // 答错抖动（与网页版同构）
     shake: false,
     // 结算
-    correctCount: 0,
     finished: false,
     passed: false,
     stars: 0,
@@ -81,6 +80,7 @@ Page({
 
   boot() {
     const that = this
+    this._gone = false
     if (this.mode === 'review') {
       // 复习模式：题目来自本地错题快照，无需联网
       const snaps = store.getState().wrongSnaps
@@ -101,6 +101,9 @@ Page({
     api
       .getBank(this.subjectId, bankVersion)
       .then(function (bank) {
+        // 卸载守卫：题库下载中用户已返回，页面已销毁——不得再开考（否则启动的倒计时无
+        // onUnload 可清理，持续计时并写出幻影答题记录）
+        if (that._gone) return
         if (that.mode === 'daily') {
           // 防御：manifest 刷新后旧 subjectId 可能失配，直接取 units 会 TypeError 白屏
           if (!subject) {
@@ -122,6 +125,7 @@ Page({
         that.start()
       })
       .catch(function (err) {
+        if (that._gone) return
         that.setData({ loadError: err.message || '题库加载失败' })
       })
   },
@@ -163,7 +167,9 @@ Page({
 
   start() {
     if (this.items.length === 0) {
-      this.setData({ loadError: this.mode === 'review' ? '太棒了，错题本已经空啦！' : '该关卡暂无题目' })
+      // 复习空卷是好消息（错题清零），用庆祝态而非报错态展示
+      const notice = this.mode === 'review'
+      this.setData({ loadNotice: notice, loadError: notice ? '太棒了，错题本已经空啦！' : '该关卡暂无题目' })
       return
     }
     // 本关考点去重（最多 4 个，真实来自题库 tag，不剧透具体题目；与网页版同构）
@@ -230,6 +236,9 @@ Page({
     }
     this._toastQueue = []
     this._toastPlaying = false
+    // 正在展示的 toast 不随定时器消失（最长再挂 2s）：页退出/切后台时顺手收掉，
+    // 避免上一题的成就提示叠在结算页上
+    try { wx.hideToast({}) } catch (e) {}
   },
 
   // 连击里程碑：3/5/10 连击时居中弹出大徽章，弹入→上浮→淡出后自动清理
@@ -316,6 +325,7 @@ Page({
   },
 
   onUnload() {
+    this._gone = true
     this.stopTimer()
     this.clearToastQueue()
     if (this._comboTimer) {
@@ -363,7 +373,8 @@ Page({
     const correct = picked === this.data.question.answer
     const combo = correct ? this.data.combo + 1 : 0
     // 金币展示口径：闯关模式答对过程奖励只作过程展示（关卡结算另有 coinForLevel 入账）；
-    // 复习模式答对不入账金币，只展示真实入账的「消灭错题 +2」，避免展示与「我的」页余额对不上
+    // 复习模式答对不入账答题金币，只展示真实入账的「消灭错题 +2」（store.removeWrong 已即时入账，
+    // finish 不再重复入账，见 finish 注释），避免展示与「我的」页余额对不上
     const coins = correct && this.mode !== 'review' ? store.coinForAnswer(combo) : 0
     // 复习模式不扣命（借鉴聪聪学堂「错题复习不扣爱心且奖励经验值」）：
     // 复习是巩固不是惩罚，让孩子完整刷完复习题；普通关/每日挑战保持 3 命规则不变
@@ -381,9 +392,11 @@ Page({
     if (this.mode === 'review' && correct) {
       // 消灭错题：返回本次新解锁成就（如 clear10 错题克星），与连击成就一样当场提示，
       // 否则只能等到下次打开「我的」页才看得到；消灭同时 +2 金币（store.WRONG_CLEAR_COINS），
-      // 计入本次反馈的 coinsEarned 一起展示
+      // 计入本次反馈的 coinsEarned 一起展示。仅该题确在错题本里（真消灭）才计：
+      // 云档残留的孤儿快照（有快照无计数）removeWrong 返回空、不入账，展示也不应虚报 +2
+      const wasWrong = this.data.question.id in store.getState().wrongBook
       clearedNewly = store.removeWrong(this.data.question.id) || []
-      clearCoins = store.WRONG_CLEAR_COINS || 0
+      clearCoins = wasWrong ? store.WRONG_CLEAR_COINS || 0 : 0
     }
 
     this.setData({
@@ -451,6 +464,9 @@ Page({
   },
 
   next() {
+    // 防连点：未作答时「下一题」不应推进（慢机子上解析卡的按钮还会残上一层帧，
+    // 连点两次会跳过一题——该题既不计分也不入错题，结算对不上数）
+    if (!this.data.answered) return
     const isLast = this.currentIndex >= this.items.length - 1
     // 复习模式无生命限制，永远走完整卷（普通关/每日挑战仍按 3 命判定）
     const dead = this.data.lives <= 0 && this.mode !== 'review'
@@ -492,7 +508,9 @@ Page({
         allDone = r.allDone
       }
       finalCoins = this.data.coinsEarned + levelBonus
-      s.coins += finalCoins
+      // 复习模式：消灭错题的 +2 已在 pick() 内由 store.removeWrong 即时入账，coinsEarned
+      // 仅是过程展示；此处若再入账就等于每题双付（+4），且与「我的」页余额对不上
+      if (this.mode !== 'review') s.coins += finalCoins
     }
 
     // 宠物经验：与金币同处结算，保证展示与发放一致（升级/剧情事件由结算页弹窗消费）

@@ -203,7 +203,7 @@
         <view class="reader-close" catchtap="closeReader">✕</view>
       </view>
       <scroll-view class="reader-body" scroll-y scroll-top="{{readerLines.length * 200}}" scroll-with-animation>
-        <view wx:for="{{readerLines}}" wx:key="index" class="line {{item.who === '旁白' ? 'line-narr' : ''}}">
+        <view wx:for="{{readerLines}}" wx:key="_i" class="line {{item.who === '旁白' ? 'line-narr' : ''}}">
           <text class="line-emoji" wx:if="{{item.who !== '旁白'}}">{{item.emoji}}</text>
           <view class="line-bubble {{item.who === '旁白' ? 'line-bubble-narr' : ''}}">
             <view class="line-who" wx:if="{{item.who !== '旁白'}}">{{item.who}}{{item.who === pet.name ? '（你的伙伴）' : ''}}</view>
@@ -214,7 +214,7 @@
       </scroll-view>
       <view class="reader-foot">
         <view class="reader-dots">
-          <view class="dot {{index <= lineIdx ? 'dot-on' : ''}}" wx:for="{{reading.lines}}" wx:key="index"></view>
+          <view class="dot {{di <= lineIdx ? 'dot-on' : ''}}" wx:for="{{reading.lines.length}}" wx:for-index="di" wx:key="*this"></view>
         </view>
         <button class="reader-btn" bindtap="nextLine" hover-class="press">
           {{isLastLine ? '📖 合上书本，收下这段冒险！' : '下一句 ▶'}}
@@ -224,5 +224,5 @@
   </view>
 
   <view class="tabbar-space"></view>
-  <mp-tabbar active="pet" />
+  <mp-tabbar active="pet" wrong-count="{{wrongCount}}" />
 </view>

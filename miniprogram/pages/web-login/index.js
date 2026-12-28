@@ -29,6 +29,10 @@ Page({
   },
 
   onShow() {
+    // 已确认/确认中/加载中不重跑：后台切回时若重置到 loading→ready，会把已用过的凭证
+    // 再摆成「确认登录」按钮，点了只会报「二维码已使用或无效」；确认中重跑还会和在途请求抢 setData
+    const phase = this.data.phase
+    if (phase === 'done' || phase === 'confirming' || phase === 'loading') return
     this.bootstrap()
   },
 

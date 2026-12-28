@@ -13,7 +13,7 @@
     <view class="result-title">
       {{mode === 'review' ? '复习完成！' : (passed ? (stars === 3 ? '满分通关！太棒了！' : '通关成功！') : '挑战失败，再接再厉！')}}
     </view>
-    <view class="result-sub">{{name}} · {{unit || (mode === 'daily' ? '每日挑战' : '')}}</view>
+    <view class="result-sub">{{name ? name + ' · ' : ''}}{{unit || (mode === 'daily' ? '每日挑战' : '')}}</view>
 
     <!-- 星级 -->
     <view wx:if="{{mode !== 'review'}}" class="result-stars">

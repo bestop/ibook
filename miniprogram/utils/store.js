@@ -82,13 +82,21 @@ function notifyChange() {
 }
 
 // 历史版本只有 wrongBook 计数表、没有题目快照（wrongSnaps 为后续引入）：无快照的条目既不能复习
-// 也不能被消灭，只会一直占着错题本计数与「待消灭」名额。加载时顺手清理，仅真的删了东西才落盘一次
+// 也不能被消灭，只会一直占着错题本计数与「待消灭」名额。加载时顺手清理，仅真的删了东西才落盘一次。
+// 反向同样清理：有快照无计数的「孤儿快照」（两端版本错位的云档）会被复习组卷取出、答对后
+// removeWrong 永远清不掉（计数表里没它，返回空不入账），每次复习都反复出现——两表任一方向缺项即成对删除
 function pruneOrphanWrong(s) {
   if (!s.wrongBook || !s.wrongSnaps || typeof s.wrongBook !== 'object') return false
   let removed = false
   Object.keys(s.wrongBook).forEach(function (qid) {
     if (!s.wrongSnaps[qid]) {
       delete s.wrongBook[qid]
+      removed = true
+    }
+  })
+  Object.keys(s.wrongSnaps).forEach(function (qid) {
+    if (!(qid in s.wrongBook)) {
+      delete s.wrongSnaps[qid]
       removed = true
     }
   })

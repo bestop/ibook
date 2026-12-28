@@ -60,9 +60,9 @@
         </view>
         <view class="hint-bubble">{{hintText}}</view>
         <view class="hint-actions">
-          <button hover-class="none" class="hint-btn" hover-class="hint-press" bindtap="askHint">💡 给我一点提示</button>
-          <button hover-class="none" class="hint-btn" hover-class="hint-press" bindtap="askAnother">🔁 换一种方法讲</button>
-          <button hover-class="none" class="hint-btn" hover-class="hint-press" bindtap="thinkAgain">🤔 我再想想</button>
+          <button class="hint-btn" hover-class="hint-press" bindtap="askHint">💡 给我一点提示</button>
+          <button class="hint-btn" hover-class="hint-press" bindtap="askAnother">🔁 换一种方法讲</button>
+          <button class="hint-btn" hover-class="hint-press" bindtap="thinkAgain">🤔 我再想想</button>
         </view>
         <view class="ai-text">{{analysis}}</view>
         <view class="ai-cause" wx:if="{{causeLabel}}">已标记错因：{{causeLabel}}</view>
@@ -111,6 +111,7 @@
         bindtap="submit"
       >{{submitted ? '已提交 · 答对 ' + correctCount + '/' + practices.length : '提交练习'}}</button>
       <view wx:if="{{practices.length > 0}}" class="tip">💡 每答对 1 题得 5 金币；完成一次举一反三还能完成今日任务</view>
+      <view wx:if="{{noPractice}}" class="tip">💡 这个考点暂时只有这一道题，先看解析、听豆豆讲一讲，再回闯关练一练吧</view>
     </block>
   </block>
 </view>

@@ -37,6 +37,13 @@ Page({
     const name = e.currentTarget.dataset.name
     const cost = Number(e.currentTarget.dataset.cost)
     const that = this
+    // 金币不足的奖品按钮只有置灰样式（button 未设 disabled），点了会弹「用 500 金币兑换？」
+    // 确认后又提示「金币不够哦」——死胡同体验；在弹确认前就挡下并给出明确引导
+    const reward = this.data.rewards.find(function (r) { return r.id === id })
+    if (reward && !reward.affordable) {
+      wx.showToast({ title: '金币不够哦，先去闯关攒金币吧', icon: 'none' })
+      return
+    }
     wx.showModal({
       title: '兑换确认',
       content: '用 ' + cost + ' 金币兑换「' + name + '」？',

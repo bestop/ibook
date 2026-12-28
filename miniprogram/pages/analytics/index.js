@@ -55,8 +55,10 @@ Page({
       return Object.assign({}, x, { subjectLabel: nameMap[x.subjectId] || '', bad: x.pct !== null && x.pct < 60 })
     })
     const advice = insight.buildAdvice({ empty: empty, accuracy: accuracy, weakPoints: weak })
-    // 趋势提示：有上周数据时给环比，否则鼓励继续积累
-    let trendHint = '近四周还没有答题记录，先去闯一关吧'
+    // 趋势提示：有上周数据时给环比，否则鼓励继续积累；本周没答题但前几周有数据时，
+    // 不能说「近四周还没有答题记录」（与上面柱状图自相矛盾）
+    const hasAnyWeek = trend.some(function (t) { return t.pct !== null })
+    let trendHint = hasAnyWeek ? '本周还没有答题记录，去闯一关让趋势延续吧' : '近四周还没有答题记录，先去闯一关吧'
     if (trend[3].pct !== null) {
       const last = trend[2].pct
       if (last !== null) {

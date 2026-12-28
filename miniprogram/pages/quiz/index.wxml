@@ -1,8 +1,8 @@
 <view class="page">
   <!-- 加载 / 错误 -->
   <view wx:if="{{loadError}}" class="card error-box">
-    <view class="error-emoji">😵</view>
-    <view class="error-text">{{loadError}}</view>
+    <view class="error-emoji">{{loadNotice ? '🎉' : '😵'}}</view>
+    <view class="error-text {{loadNotice ? 'error-text-ok' : ''}}">{{loadError}}</view>
     <button hover-class="none" class="btn-ghost" bindtap="back">返回</button>
   </view>
 
@@ -21,7 +21,7 @@
 
     <!-- 模式与连击 -->
     <view class="quiz-sub">
-      <text class="tag">{{subjectName}} · {{title}}</text>
+      <text class="tag">{{subjectName ? subjectName + ' · ' : ''}}{{title}}</text>
       <text wx:if="{{combo >= 2}}" class="combo">🔥 连击 ×{{combo}}</text>
     </view>
 

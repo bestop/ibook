@@ -191,6 +191,8 @@ Page({
       moodPct: p.mood,
       moodTier: p.mood >= 85 ? 'happy' : (p.mood >= 40 ? 'mid' : 'low'),
       coins: s.coins,
+      // 底部导航错题角标（与错题本/我的/礼物屋页同源，否则在宠物页角标会消失）
+      wrongCount: Object.keys(s.wrongBook).length,
       feedLeft: pet.FEED_DAILY_LIMIT - p.feedCount,
       fullLevel: fullLevel,
       days: pet.petDaysOf(p.adoptedAt),
@@ -297,9 +299,12 @@ Page({
     this.setData({ particles: list })
     const that = this
     this._pTimers = this._pTimers || []
-    this._pTimers.push(setTimeout(function () {
+    // 只保留尚在等待的定时器：已触发的自己出队，否则每点一次宠物数组就永久长一项
+    const tid = setTimeout(function () {
+      that._pTimers = (that._pTimers || []).filter(function (t) { return t !== tid })
       that.setData({ particles: that.data.particles.filter(function (p) { return ids.indexOf(p.id) < 0 }) })
-    }, 1200))
+    }, 1200)
+    this._pTimers.push(tid)
   },
 
   tapPet() {
@@ -394,7 +399,12 @@ Page({
       return
     }
     sfx.click()
-    this.setData({ reading: ch, readerLines: [ch.lines[0]], lineIdx: 0, isLastLine: ch.lines.length === 1 })
+    this.setData({
+      reading: ch,
+      readerLines: [Object.assign({}, ch.lines[0], { _i: 0 })],
+      lineIdx: 0,
+      isLastLine: ch.lines.length === 1,
+    })
   },
 
   nextLine() {
@@ -416,7 +426,8 @@ Page({
     const nextIdx = idx + 1
     this.setData({
       lineIdx: nextIdx,
-      readerLines: ch.lines.slice(0, nextIdx + 1),
+      // 每行附 _i 稳定键：wx:key 不能指向对象不存在的属性
+      readerLines: ch.lines.slice(0, nextIdx + 1).map(function (l, i) { return Object.assign({}, l, { _i: i }) }),
       isLastLine: nextIdx === ch.lines.length - 1,
     })
   },

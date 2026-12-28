@@ -59,6 +59,9 @@ Page({
   loadBank(subject) {
     const that = this
     if (!subject) return
+    // 请求序号：每次加载（含命中缓存的同步渲染）都推进，慢响应回来时序号已过期则丢弃——
+    // 否则快速切页签时旧科目的题库晚到，会把新页签的标题下渲染成旧科目的知识树
+    const seq = (this._loadSeq = (this._loadSeq || 0) + 1)
     this.setData({ loading: true, error: '', subject: subject, units: [] })
     const manifest = getApp().globalData.manifest
     if (this.banks[subject.id]) {
@@ -68,10 +71,12 @@ Page({
     api
       .getBank(subject.id, subject.version || manifest.version)
       .then(function (bank) {
+        if (seq !== that._loadSeq) return
         that.banks[subject.id] = bank
         that.render(subject, bank)
       })
       .catch(function (err) {
+        if (seq !== that._loadSeq) return
         that.setData({ loading: false, error: err.message || '题库加载失败' })
       })
   },

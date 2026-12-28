@@ -15,6 +15,10 @@
   font-weight: 800;
   margin: 20rpx 0 24rpx;
 }
+/* 非错误的提示态（如「错题本已经空啦」）：绿色庆祝色，不用报错红 */
+.error-text-ok {
+  color: #16a34a;
+}
 
 /* ===== 顶栏：进度 / 生命 / 金币 ===== */
 .quiz-head {

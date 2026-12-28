@@ -36,7 +36,18 @@ Page({
     this.refresh()
   },
 
+  onUnload() {
+    // 登录后延时展开资料表单的定时器：页已退出还触发 setData 是无效调用
+    if (this._formTimer) {
+      clearTimeout(this._formTimer)
+      this._formTimer = null
+    }
+  },
+
   refresh() {
+    // 首行跨天归一化：小程序在「我的」页挂到次日时 onShow 直接 getState 不会跑跨天重置，
+    // 会把昨天的任务勾、今日分钟数、连续签到天数原样渲染出来（宠物页同口径）
+    store.ensureToday()
     const s = store.getState()
     const today = new Date()
     const t =
@@ -190,6 +201,11 @@ Page({
       .login()
       .then((u) => {
         wx.hideLoading()
+        // 登录承诺永不 reject，但存储写失败（空间不足）时 user 为空：不能报「登录成功」
+        if (!u) {
+          wx.showToast({ title: '登录失败，请清理手机空间后重试', icon: 'none', duration: 2500 })
+          return
+        }
         // 有资料按昵称欢迎，无资料（首次直登）提示登录成功并自动带出资料填写
         const hasProfile = !!(u && u.profile && u.profile.nickname)
         const title = hasProfile ? '欢迎，' + u.profile.nickname : '微信登录成功'
@@ -197,7 +213,8 @@ Page({
         that.refresh()
         if (!hasProfile) {
           // 等欢迎 toast 展示后再展开表单：点头像可选微信头像，点昵称框键盘上方一键填入微信昵称
-          setTimeout(() => {
+          this._formTimer = setTimeout(() => {
+            this._formTimer = null
             that.setData({ profileFormOpen: true, draftNickname: '', draftAvatar: '' })
           }, 650)
         }
@@ -250,6 +267,11 @@ Page({
       .then(() => user.saveProfile({ nickname: nick, avatar: that.data.draftAvatar }))
       .then((u) => {
         wx.hideLoading()
+        // saveProfile 未登录/存储写失败时返回 null：不能报「资料已保存」
+        if (!u) {
+          wx.showToast({ title: '保存失败，请清理手机空间后重试', icon: 'none', duration: 2500 })
+          return
+        }
         that.setData({ profileFormOpen: false })
         wx.showToast({ title: '资料已保存', icon: 'none', duration: 2000 })
         cloud.pushProfile(nick) // 昵称同步到云端（fire-and-forget）：网页端登录后展示同一昵称
