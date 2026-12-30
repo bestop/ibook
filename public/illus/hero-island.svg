@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480">
+  <defs>
+    <radialGradient id="sunG" cx="42%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#FFE9A8"/><stop offset="60%" stop-color="#FFC93C"/><stop offset="100%" stop-color="#F5A623"/>
+    </radialGradient>
+    <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8FD8CC"/><stop offset="100%" stop-color="#4FA8A0"/>
+    </linearGradient>
+    <linearGradient id="sandG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCE8BC"/><stop offset="100%" stop-color="#F2CE8F"/>
+    </linearGradient>
+    <linearGradient id="grassG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8ED69A"/><stop offset="100%" stop-color="#57B06E"/>
+    </linearGradient>
+    <linearGradient id="leafG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6FCF8B"/><stop offset="100%" stop-color="#3E9B5F"/>
+    </linearGradient>
+    <linearGradient id="trunkG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C98A4B"/><stop offset="55%" stop-color="#A8743C"/><stop offset="100%" stop-color="#8C5A2B"/>
+    </linearGradient>
+    <linearGradient id="pageG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF6"/><stop offset="100%" stop-color="#F7EBCB"/>
+    </linearGradient>
+    <linearGradient id="coverG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E8846B"/><stop offset="100%" stop-color="#C9502F"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="soft2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+
+  <!-- 太阳与光晕 -->
+  <circle cx="392" cy="86" r="58" fill="#FFC93C" opacity="0.18"/>
+  <circle cx="392" cy="86" r="40" fill="url(#sunG)"/>
+  <ellipse cx="378" cy="72" rx="13" ry="9" fill="#FFFFFF" opacity="0.45" filter="url(#soft2)"/>
+
+  <!-- 云朵 -->
+  <g fill="#FFFFFF">
+    <ellipse cx="92" cy="96" rx="42" ry="20" opacity="0.95"/>
+    <ellipse cx="122" cy="84" rx="30" ry="18" opacity="0.95"/>
+    <ellipse cx="64" cy="86" rx="24" ry="15" opacity="0.9"/>
+    <ellipse cx="356" cy="168" rx="34" ry="15" opacity="0.85"/>
+    <ellipse cx="380" cy="158" rx="22" ry="13" opacity="0.85"/>
+  </g>
+
+  <!-- 星光 -->
+  <g fill="#F5B84C">
+    <path d="M150,52 l4.5,12 12,4.5 -12,4.5 -4.5,12 -4.5,-12 -12,-4.5 12,-4.5 Z"/>
+    <path d="M64,196 l3.5,9.5 9.5,3.5 -9.5,3.5 -3.5,9.5 -3.5,-9.5 -9.5,-3.5 9.5,-3.5 Z" opacity="0.85"/>
+    <path d="M424,238 l3,8 8,3 -8,3 -3,8 -3,-8 -8,-3 8,-3 Z" opacity="0.8"/>
+  </g>
+  <circle cx="206" cy="88" r="4" fill="#F5B84C" opacity="0.7"/>
+  <circle cx="96" cy="262" r="3.5" fill="#7FC8BC" opacity="0.8"/>
+
+  <!-- 地面柔影 -->
+  <ellipse cx="240" cy="428" rx="150" ry="18" fill="#B08A4F" opacity="0.20" filter="url(#soft)"/>
+
+  <!-- 海面 -->
+  <path d="M64,402 Q128,388 192,402 T320,402 T416,402 L416,418 Q352,430 288,418 T160,418 T64,418 Z" fill="url(#seaG)"/>
+  <path d="M96,410 Q128,403 160,410 M272,411 Q304,404 336,411" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- 小帆船 -->
+  <g transform="translate(34,-26)">
+    <path d="M368,352 L368,318 L392,352 Z" fill="#FFFFFF"/>
+    <path d="M364,352 L364,326 L348,352 Z" fill="#FCE8BC"/>
+    <path d="M344,356 L396,356 L386,370 L354,370 Z" fill="#C9502F"/>
+    <rect x="366" y="314" width="3.5" height="42" rx="1.7" fill="#8C5A2B"/>
+    <path d="M370,314 l13,4 -13,4 Z" fill="#E8604C"/>
+  </g>
+
+  <!-- 打开的书（小岛基座） -->
+  <path d="M78,352 Q158,326 240,348 Q322,326 402,352 L402,378 Q322,354 240,374 Q158,354 78,378 Z" fill="url(#coverG)"/>
+  <path d="M88,344 Q162,320 240,340 Q318,320 392,344 L392,366 Q318,344 240,362 Q162,344 88,366 Z" fill="url(#pageG)"/>
+  <path d="M240,340 L240,362" stroke="#E4D3AC" stroke-width="3" stroke-linecap="round"/>
+  <g stroke="#E8D9B4" stroke-width="3" stroke-linecap="round" opacity="0.8">
+    <path d="M112,344 Q160,330 214,342" fill="none"/>
+    <path d="M112,354 Q160,341 214,352" fill="none"/>
+    <path d="M266,342 Q320,330 368,344" fill="none"/>
+    <path d="M266,352 Q320,341 368,354" fill="none"/>
+  </g>
+
+  <!-- 沙岛与草地 -->
+  <ellipse cx="240" cy="330" rx="118" ry="30" fill="url(#sandG)"/>
+  <ellipse cx="240" cy="320" rx="96" ry="26" fill="url(#grassG)"/>
+  <ellipse cx="206" cy="310" rx="44" ry="13" fill="#FFFFFF" opacity="0.22" filter="url(#soft2)"/>
+  <!-- 草丛与小花 -->
+  <g stroke="#3E9B5F" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M168,322 q-3,-12 -9,-16 M174,324 q0,-13 4,-19 M180,324 q3,-11 9,-15"/>
+    <path d="M306,324 q-3,-11 -9,-15 M312,326 q0,-12 4,-18"/>
+  </g>
+  <g>
+    <circle cx="196" cy="326" r="5" fill="#F7A8B8"/><circle cx="196" cy="326" r="2" fill="#FFC93C"/>
+    <circle cx="292" cy="318" r="5" fill="#FFFFFF"/><circle cx="292" cy="318" r="2" fill="#FFC93C"/>
+    <circle cx="322" cy="330" r="4.5" fill="#F7A8B8"/><circle cx="322" cy="330" r="1.8" fill="#FFC93C"/>
+  </g>
+
+  <!-- 椰子树 -->
+  <path d="M238,322 Q232,258 252,206 L268,212 Q254,262 256,322 Z" fill="url(#trunkG)"/>
+  <g stroke="#8C5A2B" stroke-width="3" stroke-linecap="round" opacity="0.45" fill="none">
+    <path d="M238,296 Q247,300 256,297"/>
+    <path d="M240,268 Q249,272 258,269"/>
+    <path d="M245,240 Q253,244 261,241"/>
+  </g>
+  <g fill="url(#leafG)">
+    <path d="M260,208 Q214,168 158,178 Q206,206 258,218 Z"/>
+    <path d="M260,206 Q238,152 188,132 Q224,178 254,214 Z"/>
+    <path d="M262,204 Q276,148 322,128 Q300,180 268,212 Z"/>
+    <path d="M264,208 Q316,172 368,186 Q316,212 266,218 Z"/>
+    <path d="M262,214 Q306,206 340,232 Q296,234 264,222 Z" opacity="0.92"/>
+    <path d="M258,216 Q214,212 184,238 Q226,238 256,224 Z" opacity="0.92"/>
+  </g>
+  <g stroke="#2F7D4A" stroke-width="2.5" stroke-linecap="round" opacity="0.5" fill="none">
+    <path d="M258,210 Q212,188 168,184"/>
+    <path d="M264,210 Q312,190 356,192"/>
+  </g>
+  <circle cx="252" cy="220" r="10" fill="#8C5A2B"/>
+  <circle cx="270" cy="222" r="9" fill="#A8743C"/>
+  <ellipse cx="248" cy="216" rx="3.5" ry="2.5" fill="#FFFFFF" opacity="0.4"/>
+
+  <!-- 铅笔（斜插沙滩） -->
+  <g transform="rotate(24 150 306)">
+    <rect x="142" y="252" width="16" height="52" rx="3" fill="#FFC93C"/>
+    <rect x="142" y="252" width="5.5" height="52" fill="#F5A623"/>
+    <path d="M142,304 L150,322 L158,304 Z" fill="#F7DFA6"/>
+    <path d="M147,316 L150,322 L153,316 Z" fill="#3D2B1F"/>
+    <rect x="142" y="244" width="16" height="10" rx="3" fill="#F7A8B8"/>
+    <rect x="142" y="252" width="16" height="4" fill="#C6CFDB"/>
+  </g>
+
+  <!-- 小猫小狗探头（与毛绒宠物呼应） -->
+  <g>
+    <path d="M296,318 L290,296 L308,306 Z" fill="#FDF3E3"/>
+    <path d="M326,318 L332,296 L314,306 Z" fill="#FDF3E3"/>
+    <path d="M298,313 L295,302 L304,307 Z" fill="#F7B7C4"/>
+    <path d="M324,313 L327,302 L318,307 Z" fill="#F7B7C4"/>
+    <circle cx="311" cy="322" r="17" fill="#FDF3E3"/>
+    <circle cx="304" cy="320" r="2.6" fill="#4A3728"/>
+    <circle cx="318" cy="320" r="2.6" fill="#4A3728"/>
+    <path d="M308,326 L314,326 L311,330 Z" fill="#E88098"/>
+    <ellipse cx="298" cy="327" rx="4" ry="2.6" fill="#F9A8A8" opacity="0.8"/>
+    <ellipse cx="324" cy="327" rx="4" ry="2.6" fill="#F9A8A8" opacity="0.8"/>
+  </g>
+  <g>
+    <ellipse cx="182" cy="316" rx="8" ry="14" fill="#E0A24E" transform="rotate(14 182 316)"/>
+    <ellipse cx="214" cy="316" rx="8" ry="14" fill="#E0A24E" transform="rotate(-14 214 316)"/>
+    <circle cx="198" cy="320" r="17" fill="#F6C875"/>
+    <ellipse cx="198" cy="327" rx="8" ry="6" fill="#FFF3DC"/>
+    <circle cx="191" cy="318" r="2.6" fill="#3D2B1F"/>
+    <circle cx="205" cy="318" r="2.6" fill="#3D2B1F"/>
+    <ellipse cx="198" cy="324" rx="3.4" ry="2.6" fill="#5B4030"/>
+    <ellipse cx="186" cy="325" rx="4" ry="2.6" fill="#F9A8A0" opacity="0.8"/>
+    <ellipse cx="210" cy="325" rx="4" ry="2.6" fill="#F9A8A0" opacity="0.8"/>
+  </g>
+</svg>

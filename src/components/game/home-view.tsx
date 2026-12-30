@@ -433,14 +433,13 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
                   className="relative"
                 >
                   {/* 手账贴纸插画：书中小岛（与奶油杏黄横幅同色系） */}
-                  <span aria-hidden className="dl-tape absolute -top-1.5 left-1/2 z-10 -translate-x-1/2" />
                   <img
-                    src="/illus/hero-island.webp"
+                    src="/illus/hero-island.svg"
                     alt=""
                     width={104}
                     height={104}
                     draggable={false}
-                    className="block h-[104px] w-[104px] rounded-[2rem] bg-white/95 p-1.5 shadow-[0_18px_36px_rgba(176,138,79,0.28)] ring-1 ring-white/70 sm:h-[132px] sm:w-[132px]"
+                    className="block h-[116px] w-[116px] drop-shadow-[0_18px_24px_rgba(176,138,79,0.28)] sm:h-[148px] sm:w-[148px]"
                   />
                 </motion.div>
               )}
