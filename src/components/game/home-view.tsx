@@ -57,91 +57,91 @@ const HOME_BADGES = ACHIEVEMENTS.slice(0, 5)
 const THEME = {
   orange: {
     title: 'text-ink',
-    btn: 'bg-honey-500 shadow-[0_5px_0_0_rgba(58,82,102,0.22)]',
+    btn: 'bg-honey-500 ',
     bar: 'bg-honey-100 [&>div]:bg-honey-500',
     ring: 'ring-honey-200',
   },
   emerald: {
     title: 'text-ink',
-    btn: 'bg-sage-500 shadow-[0_5px_0_0_rgba(58,82,102,0.22)]',
+    btn: 'bg-sage-500 ',
     bar: 'bg-sage-100 [&>div]:bg-sage-500',
     ring: 'ring-sage-200',
   },
   sky: {
     title: 'text-ink',
-    btn: 'bg-mist-500 shadow-[0_5px_0_0_rgba(58,82,102,0.22)]',
+    btn: 'bg-mist-500 ',
     bar: 'bg-mist-100 [&>div]:bg-mist-500',
     ring: 'ring-mist-200',
   },
   rose: {
     title: 'text-ink',
-    btn: 'bg-salmon-500 shadow-[0_5px_0_0_rgba(58,82,102,0.22)]',
+    btn: 'bg-salmon-500 ',
     bar: 'bg-salmon-100 [&>div]:bg-salmon-500',
     ring: 'ring-salmon-200',
   },
   violet: {
     title: 'text-ink',
-    btn: 'bg-lilac-500 shadow-[0_5px_0_0_rgba(58,82,102,0.22)]',
+    btn: 'bg-lilac-500 ',
     bar: 'bg-lilac-100 [&>div]:bg-lilac-500',
     ring: 'ring-lilac-200',
   },
   teal: {
     title: 'text-ink',
-    btn: 'bg-seafoam-500 shadow-[0_5px_0_0_rgba(58,82,102,0.22)]',
+    btn: 'bg-seafoam-500 ',
     bar: 'bg-seafoam-100 [&>div]:bg-seafoam-500',
     ring: 'ring-seafoam-200',
   },
   amber: {
     title: 'text-ink',
-    btn: 'bg-apricot-500 shadow-[0_5px_0_0_rgba(58,82,102,0.22)]',
+    btn: 'bg-apricot-500 ',
     bar: 'bg-apricot-100 [&>div]:bg-apricot-500',
     ring: 'ring-apricot-200',
   },
   lime: {
     title: 'text-ink',
-    btn: 'bg-olive-500 shadow-[0_5px_0_0_rgba(58,82,102,0.22)]',
+    btn: 'bg-olive-500 ',
     bar: 'bg-olive-100 [&>div]:bg-olive-500',
     ring: 'ring-olive-200',
   },
   cyan: {
     title: 'text-ink',
-    btn: 'bg-aqua-500 shadow-[0_5px_0_0_rgba(58,82,102,0.22)]',
+    btn: 'bg-aqua-500 ',
     bar: 'bg-aqua-100 [&>div]:bg-aqua-500',
     ring: 'ring-aqua-200',
   },
   pink: {
     title: 'text-ink',
-    btn: 'bg-blush-500 shadow-[0_5px_0_0_rgba(58,82,102,0.22)]',
+    btn: 'bg-blush-500 ',
     bar: 'bg-blush-100 [&>div]:bg-blush-500',
     ring: 'ring-blush-200',
   },
   indigo: {
     title: 'text-ink',
-    btn: 'bg-iris-500 shadow-[0_5px_0_0_rgba(58,82,102,0.22)]',
+    btn: 'bg-iris-500 ',
     bar: 'bg-iris-100 [&>div]:bg-iris-500',
     ring: 'ring-iris-200',
   },
   fuchsia: {
     title: 'text-ink',
-    btn: 'bg-orchid-500 shadow-[0_5px_0_0_rgba(58,82,102,0.22)]',
+    btn: 'bg-orchid-500 ',
     bar: 'bg-orchid-100 [&>div]:bg-orchid-500',
     ring: 'ring-orchid-200',
   },
   blue: {
     title: 'text-ink',
-    btn: 'bg-denim-500 shadow-[0_5px_0_0_rgba(58,82,102,0.22)]',
+    btn: 'bg-denim-500 ',
     bar: 'bg-denim-100 [&>div]:bg-denim-500',
     ring: 'ring-denim-200',
   },
   green: {
     title: 'text-ink',
-    btn: 'bg-moss-500 shadow-[0_5px_0_0_rgba(58,82,102,0.22)]',
+    btn: 'bg-moss-500 ',
     bar: 'bg-moss-100 [&>div]:bg-moss-500',
     ring: 'ring-moss-200',
   },
   red: {
     title: 'text-ink',
-    btn: 'bg-coral-500 shadow-[0_5px_0_0_rgba(58,82,102,0.22)]',
+    btn: 'bg-coral-500 ',
     bar: 'bg-coral-100 [&>div]:bg-coral-500',
     ring: 'ring-coral-200',
   },
@@ -219,7 +219,7 @@ function FilterPill({ emoji, label, children, title }: { emoji: string; label: s
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <button
-          className="flex w-full items-center justify-center gap-1 rounded-full bg-white px-2 py-2.5 text-sm font-black text-[#3E4A5C] shadow-[0_2px_10px_rgba(58,82,102,0.08)] ring-1 ring-black/[0.04] transition-transform active:scale-95 sm:py-3"
+          className="flex w-full items-center justify-center gap-1.5 rounded-full bg-white px-3 py-3 text-sm font-extrabold text-[#22303E] shadow-[0_8px_20px_rgba(20,52,58,0.07)] ring-1 ring-black/[0.05] transition hover:ring-apricot-300 active:scale-95"
           title={title}
         >
           <span className="truncate">
@@ -249,12 +249,12 @@ function TaskRow({
 }) {
   return (
     <li
-      className={`flex items-center gap-3 rounded-2xl px-3 py-3 transition-colors ${
-        done ? 'bg-sage-50/80' : 'bg-[#EEF3F9]'
+      className={`flex items-center gap-3 rounded-2xl px-3.5 py-3 ring-1 transition-colors ${
+        done ? 'bg-sage-50/70 ring-sage-100' : 'bg-[#F7FAFC] ring-black/[0.03]'
       }`}
     >
       {done ? (
-        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage-500 text-[11px] font-black text-white shadow-[0_2px_0_0_rgba(100,152,120,0.4)]">
+        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage-500 text-[11px] font-black text-white shadow-[0_4px_10px_rgba(100,152,120,0.35)]">
           ✓
         </span>
       ) : (
@@ -360,44 +360,44 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
   }
 
   return (
-    <div className="relative mx-auto w-full max-w-5xl px-3 pb-24 pt-4 sm:px-5 sm:pt-6 lg:px-6">
+    <div className="relative mx-auto w-full max-w-6xl px-3 pb-24 pt-4 sm:px-6 sm:pt-8 lg:px-8">
       <div className="relative z-10">
         {/* 顶部横幅（参考图同构）：米黄手账扉页 + 时段问候/日期 + 成长简报 + 宠物气泡 */}
         <motion.section
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="home-banner relative overflow-hidden rounded-[1.75rem] border border-apricot-900/[0.08] p-4 shadow-[0_14px_34px_rgba(125,85,39,0.12)] sm:p-5"
+          className="home-banner relative overflow-hidden rounded-[2rem] p-5 shadow-[0_28px_56px_rgba(13,47,51,0.32)] sm:p-8"
         >
           <div className="flex items-center gap-3">
             <div className="min-w-0 flex-1">
               {/* 日期行：手账扉页的日期钢笔字 */}
-              <p className="text-[11px] font-black tracking-[0.12em] text-apricot-800/60">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.24em] text-apricot-300/90">
                 {heroDateLine(today)}
               </p>
               <div className="mt-1 flex items-center gap-2.5">
                 <IconChip tone="sky" size="lg" round className="hidden sm:inline-flex">🏝️</IconChip>
                 <div className="min-w-0">
-                  <h1 className="truncate text-xl font-black leading-snug tracking-tight text-[#65441F] sm:text-3xl">
+                  <h1 className="truncate text-2xl font-black leading-tight tracking-tight text-white sm:text-4xl">
                     {heroGreeting(today.getHours())}，{user?.nickname ?? '小岛民'}
                   </h1>
-                  <p className="mt-0.5 truncate text-[11px] font-bold text-apricot-900/55 sm:mt-1 sm:text-sm">
+                  <p className="mt-1 truncate text-xs font-semibold text-white/65 sm:mt-1.5 sm:text-sm">
                     {pet ? `每一次努力，都陪 ${pet.name} 一起成长` : '每一座小岛，都藏着新惊喜'}
                   </p>
                 </div>
               </div>
 
               {/* 成长简报行：今日时长/星星/连续天数，信息从伙伴卡上提一层 */}
-              <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                <span className="flex items-center gap-1 rounded-full bg-white/75 px-2.5 py-1 text-[11px] font-black text-apricot-800 shadow-[0_1px_4px_rgba(125,85,39,0.08)]">
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <span className="flex items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-extrabold text-white ring-1 ring-white/15 backdrop-blur-sm">
                   ⏱ 今日 {minutes} 分钟
                 </span>
-                <span className="flex items-center gap-1 rounded-full bg-white/75 px-2.5 py-1 text-[11px] font-black text-apricot-800 shadow-[0_1px_4px_rgba(125,85,39,0.08)]">
+                <span className="flex items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-extrabold text-white ring-1 ring-white/15 backdrop-blur-sm">
                   ⭐ {stars} 颗星星
                 </span>
-                <span className="flex items-center gap-1 rounded-full bg-white/75 px-2.5 py-1 text-[11px] font-black text-apricot-800 shadow-[0_1px_4px_rgba(125,85,39,0.08)]">
+                <span className="flex items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-extrabold text-white ring-1 ring-white/15 backdrop-blur-sm">
                   🔥 连续 {streak} 天
                 </span>
-                <span className="flex items-center gap-1 rounded-full bg-white/75 px-2.5 py-1 text-[11px] font-black text-apricot-800 shadow-[0_1px_4px_rgba(125,85,39,0.08)]">
+                <span className="flex items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-extrabold text-white ring-1 ring-white/15 backdrop-blur-sm">
                   🪙 {coins} 金币
                 </span>
               </div>
@@ -410,9 +410,9 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
                   <motion.div
                     animate={{ y: [0, -6, 0] }}
                     transition={{ repeat: Infinity, duration: 3.2, ease: 'easeInOut' }}
-                    className="drop-shadow-[0_10px_14px_rgba(125,85,39,0.22)]"
+                    className="drop-shadow-[0_16px_20px_rgba(0,0,0,0.35)]"
                   >
-                    <PetAvatar kind={pet.kind} stage={petStageIndexOf(petProg.level)} size={92} />
+                    <PetAvatar kind={pet.kind} stage={petStageIndexOf(petProg.level)} size={116} />
                   </motion.div>
                   <motion.div
                     initial={{ opacity: 0, scale: 0.8 }}
@@ -440,7 +440,7 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
                     width={104}
                     height={104}
                     draggable={false}
-                    className="block h-[104px] w-[104px] rounded-[2rem] bg-white/85 p-1.5 shadow-[0_12px_24px_rgba(125,85,39,0.2)] ring-1 ring-white/80 sm:h-[124px] sm:w-[124px]"
+                    className="block h-[104px] w-[104px] rounded-[2rem] bg-white/95 p-1.5 shadow-[0_18px_36px_rgba(0,0,0,0.35)] ring-1 ring-white/40 sm:h-[132px] sm:w-[132px]"
                   />
                 </motion.div>
               )}
@@ -448,12 +448,14 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
           </div>
         </motion.section>
 
-        {/* 我的伙伴卡（参考图宠物信息卡同构；未领养时引导领养） */}
+        {/* 伙伴 + 今日任务：桌面双栏（2:3），移动端纵向 */}
+        <div className="mt-5 grid items-stretch gap-4 lg:grid-cols-5 lg:gap-5">
+        {/* 我的伙伴卡（未领养时引导领养） */}
         <motion.section
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.05 }}
-          className="home-card mt-4 rounded-[1.75rem] p-4 sm:p-5"
+          className="home-card home-lift rounded-[1.75rem] p-5 sm:p-6 lg:col-span-2"
         >
           {pet && petProg ? (
             <button onClick={() => { sfx.click(); onOpenPet() }} className="flex w-full items-center gap-4 text-left" title="去宠物乐园">
@@ -496,12 +498,13 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.08 }}
-          className="home-card relative mt-4 rounded-[1.75rem] p-4 sm:p-5"
+          className="home-card home-lift relative rounded-[1.75rem] p-5 sm:p-6 lg:col-span-3"
         >
           <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-base font-black text-[#3E4A5C]">
-              <IconChip tone="sky" size="md">⛵</IconChip> 今日成长任务
-            </h2>
+            <div>
+              <span className="home-eyebrow">Daily Quest</span>
+              <h2 className="mt-1 text-lg font-black tracking-tight text-[#22303E]">今日成长任务</h2>
+            </div>
             <span className={`rounded-full px-2.5 py-1 text-xs font-black text-white ${taskDoneCount === 4 ? 'bg-sage-500' : 'bg-apricot-400'}`}>
               {taskDoneCount}/4
             </span>
@@ -551,21 +554,27 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
           )}
         </motion.section>
 
-        {/* 积分商城（参考图同构：礼物屋精选三瓦片 + 金币余额 + 去礼物屋入口） */}
+        </div>
+
+        {/* 商城 + 徽章：桌面双栏 */}
+        <div className="mt-4 grid items-stretch gap-4 lg:mt-5 lg:grid-cols-2 lg:gap-5">
+        {/* 积分商城（礼物屋精选三瓦片 + 金币余额 + 去礼物屋入口） */}
         <motion.section
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.11 }}
-          className="home-card mt-4 rounded-[1.75rem] p-4 sm:p-5"
+          className="home-card home-lift rounded-[1.75rem] p-5 sm:p-6"
         >
           <div className="mb-3 flex flex-wrap items-center gap-2">
-            <IconChip tone="amber" size="md">🎁</IconChip>
-            <h2 className="text-base font-black text-[#3E4A5C]">积分商城</h2>
+            <div>
+              <span className="home-eyebrow">Rewards</span>
+              <h2 className="mt-1 text-lg font-black tracking-tight text-[#22303E]">积分商城</h2>
+            </div>
             <span className="ml-auto flex items-center gap-2">
               <span className="rounded-full bg-apricot-50 px-2.5 py-1 text-xs font-black text-apricot-600 ring-1 ring-apricot-100" title="金币可在礼物屋兑换奖励">🪙 {coins}</span>
               <button
                 onClick={() => { sfx.click(); onOpenGifts() }}
-                className="rounded-full bg-[#996830] px-3.5 py-1.5 text-xs font-black text-white shadow-[0_3px_0_0_rgba(125,85,39,0.5)] transition-transform active:translate-y-[2px] active:shadow-none"
+                className="rounded-full bg-[#12454A] px-4 py-2 text-xs font-extrabold text-white shadow-[0_8px_18px_rgba(18,69,74,0.28)] transition hover:bg-[#17635C] active:scale-95"
               >
                 去礼物屋 ›
               </button>
@@ -593,15 +602,17 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.13 }}
-          className="home-card mt-4 rounded-[1.75rem] p-4 sm:p-5"
+          className="home-card home-lift rounded-[1.75rem] p-5 sm:p-6"
         >
           <div className="mb-3 flex items-center gap-2">
-            <IconChip tone="amber" size="md">🏅</IconChip>
-            <h2 className="text-base font-black text-[#3E4A5C]">我的学习徽章</h2>
+            <div>
+              <span className="home-eyebrow">Badges</span>
+              <h2 className="mt-1 text-lg font-black tracking-tight text-[#22303E]">我的学习徽章</h2>
+            </div>
             <span className="rounded-full bg-[#EEF3F9] px-2 py-0.5 text-[11px] font-black text-gray-500">已解锁 {badgeGotCount}/5</span>
             <button
               onClick={() => { sfx.click(); onOpenAchievements() }}
-              className="ml-auto rounded-full bg-[#996830] px-3.5 py-1.5 text-xs font-black text-white shadow-[0_3px_0_0_rgba(125,85,39,0.5)] transition-transform active:translate-y-[2px] active:shadow-none"
+              className="ml-auto rounded-full bg-[#12454A] px-4 py-2 text-xs font-extrabold text-white shadow-[0_8px_18px_rgba(18,69,74,0.28)] transition hover:bg-[#17635C] active:scale-95"
             >
               成就墙 ›
             </button>
@@ -628,17 +639,21 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
           </div>
         </motion.section>
 
-        {/* 学习中心（与小程序首页 hub 同构）：学情分析 / 知识地图 / 智能复习 / 举一反三 */}
+        </div>
+
+        {/* 学习中心：学情分析 / 知识地图 / 智能复习 / 举一反三 */}
         <motion.section
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15 }}
-          className="home-card relative mt-4 rounded-[1.75rem] p-4 sm:p-5"
+          className="home-card home-lift relative mt-4 rounded-[1.75rem] p-5 sm:p-6 lg:mt-5"
         >
           <div className="mb-3 flex items-center gap-2">
-            <IconChip tone="violet" size="md">📚</IconChip>
-            <h2 className="text-base font-black text-[#3E4A5C]">学习中心</h2>
-            <span className="text-[11px] font-bold text-gray-400">四个小帮手，学习更清楚</span>
+            <div>
+              <span className="home-eyebrow">Study Center</span>
+              <h2 className="mt-1 text-lg font-black tracking-tight text-[#22303E]">学习中心</h2>
+            </div>
+            <span className="ml-auto text-[11px] font-semibold text-gray-400">四个小帮手，学习更清楚</span>
           </div>
           <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
             {(
@@ -669,8 +684,15 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
           </div>
         </motion.section>
 
-        {/* 筛选药丸：年级 / 上下册 / 版本 */}
-        <div className="mt-4 grid grid-cols-3 gap-2.5">
+        {/* 科目岛区标题 + 筛选药丸：年级 / 上下册 / 版本 */}
+        <div className="mt-8 flex flex-wrap items-end justify-between gap-3 sm:mt-10">
+          <div>
+            <span className="home-eyebrow">Adventure Islands</span>
+            <h2 className="mt-1 text-xl font-black tracking-tight text-[#22303E] sm:text-2xl">选择你的冒险岛</h2>
+          </div>
+          <p className="text-xs font-semibold text-gray-400">语数英三科 · 每岛 8 关 · 通关攒星星</p>
+        </div>
+        <div className="mt-4 grid grid-cols-3 gap-2.5 sm:max-w-xl">
           <FilterPill emoji="🎓" label={gradeText} title="切换年级">
             <DropdownMenuContent align="start" className="max-h-72 w-32 overflow-y-auto rounded-2xl">
               {[1, 2, 3, 4, 5, 6].map((n) => (
@@ -722,7 +744,7 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
             </button>
           </div>
         ) : (
-          <div className="mt-4 flex flex-col gap-3">
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:gap-5 xl:grid-cols-3">
             {visibleSubjects.map((subject, i) => {
               const t = THEME[subject.theme]
               const stats = subjectStats(levels, subject.id)
@@ -737,21 +759,25 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
                     sfx.click()
                     onSelectSubject(subject.id)
                   }}
-                  className="home-card w-full rounded-[1.75rem] p-4 text-left sm:p-5"
+                  className="home-card home-lift group w-full rounded-[1.75rem] p-5 text-left sm:p-6"
                 >
-                  <div className="flex items-center gap-3 sm:gap-4">
+                  <div className="flex items-start justify-between gap-3">
                     <motion.span
                       animate={{ rotate: [0, -6, 6, 0] }}
                       transition={{ repeat: Infinity, duration: 4.5, delay: i * 0.8, ease: 'easeInOut' }}
                       className="shrink-0"
                     >
-                      <IconChip tone={CHIP_TONE[subject.theme]} size="lg" className="h-[60px] w-[60px] text-3xl sm:h-[68px] sm:w-[68px] sm:text-4xl">
+                      <IconChip tone={CHIP_TONE[subject.theme]} size="lg" className="h-16 w-16 text-3xl sm:h-[72px] sm:w-[72px] sm:text-4xl">
                         {subject.emoji}
                       </IconChip>
                     </motion.span>
-                    <div className="min-w-0 flex-1">
+                    <span className={`flex shrink-0 items-center gap-1 rounded-full px-3.5 py-2 text-xs font-extrabold text-white shadow-[0_10px_20px_rgba(20,52,58,0.18)] transition-transform group-hover:scale-[1.04] ${t.btn}`}>
+                      {stats.completed > 0 ? '继续冒险' : '出发冒险'} <span aria-hidden>→</span>
+                    </span>
+                  </div>
+                  <div className="mt-4">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <p className="text-lg font-black text-[#3E4A5C] sm:text-xl">{subject.name}岛</p>
+                        <p className="text-xl font-black tracking-tight text-[#22303E]">{subject.name}岛</p>
                         {subject.badge && (
                           <span className="rounded-full bg-lilac-100 px-2 py-0.5 text-[10px] font-black text-lilac-500">
                             {subject.badge}
@@ -761,22 +787,15 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
                           {subject.grade}
                         </span>
                       </div>
-                      <p className="mt-0.5 truncate text-xs font-bold text-gray-400">
+                      <p className="mt-1 line-clamp-2 min-h-[2rem] text-[13px] font-semibold leading-relaxed text-gray-500">
                         {KID_LINES[subject.id] ?? subject.tagline}
                       </p>
-                      <div className="mt-1.5 flex items-center gap-1.5 text-[13px] font-black">
+                      <div className="mt-3 flex items-center gap-1.5 text-[13px] font-extrabold">
                         <span className="text-apricot-500">⭐ {stats.stars}</span>
                         <span className="text-gray-300">·</span>
                         <span className="text-gray-400">✅ {stats.completed}/{stats.total} 关</span>
                       </div>
-                      <Progress value={(stats.completed / stats.total) * 100} className={`mt-1.5 h-2 rounded-full ${t.bar}`} />
-                    </div>
-                    <span
-                      className={`flex h-[78px] w-[68px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-2xl text-white transition-transform active:translate-y-[3px] active:shadow-none sm:h-[84px] sm:w-[78px] ${t.btn}`}
-                    >
-                      <span className="text-lg leading-none sm:text-xl">🚀</span>
-                      <span className="text-[11px] font-black leading-none sm:text-xs">{stats.completed > 0 ? '继续冒险' : '出发冒险'}</span>
-                    </span>
+                      <Progress value={(stats.completed / stats.total) * 100} className={`mt-2 h-2 rounded-full ${t.bar}`} />
                   </div>
                 </motion.button>
               )

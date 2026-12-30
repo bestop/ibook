@@ -62,12 +62,44 @@ html {
   background-attachment: fixed;
 }
 
-/* 首页横幅：米黄手账扉页（对齐参考图 FAE8C8 族）+ 柔和内光 */
+/* 首页横幅（2026-12-30 高级改版）：深海青渐变 + 金色辉光 + 等高线海图纹，
+   作为整页的深色锚点，与冷白卡片区形成明暗层次 */
 .home-banner {
   background:
-    radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.65) 0, rgba(255, 255, 255, 0) 38%),
-    radial-gradient(circle at 8% 92%, rgba(255, 255, 255, 0.4) 0, rgba(255, 255, 255, 0) 30%),
-    linear-gradient(115deg, #fbf2d8 0%, #fae8c8 52%, #f7dcb2 100%);
+    radial-gradient(circle at 88% 12%, rgba(231, 179, 101, 0.38) 0, rgba(231, 179, 101, 0) 42%),
+    radial-gradient(circle at 6% 108%, rgba(94, 200, 184, 0.30) 0, rgba(94, 200, 184, 0) 46%),
+    repeating-radial-gradient(circle at 92% -30%, rgba(255, 255, 255, 0.055) 0 1.5px, rgba(255, 255, 255, 0) 1.5px 34px),
+    linear-gradient(118deg, #0d2f33 0%, #12454a 46%, #17635c 100%);
+}
+
+/* 区块眉题：小字距大写英文 + 金色短线，编辑式排版层级 */
+.home-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b08a4f;
+}
+.home-eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #e7b365, #d99a45);
+}
+
+/* 卡片悬停浮起（桌面端）：柔影加深 + 上移 3px */
+@media (hover: hover) {
+  .home-lift {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+  }
+  .home-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 22px 44px rgba(20, 52, 58, 0.13), 0 4px 12px rgba(20, 52, 58, 0.06);
+  }
 }
 
 /* 手账内页细格：资料卡/知识面板可用的淡方格纸肌理 */
@@ -79,11 +111,11 @@ html {
   background-size: 22px 22px;
 }
 
-/* 简洁高级白卡：暖细边 + 柔影（奶油手账的卡片基底） */
+/* 简洁高级白卡：近白渐变 + 发丝边 + 分层柔影 */
 .home-card {
-  background: #ffffff;
-  border: 1px solid rgba(62, 74, 92, 0.08);
-  box-shadow: 0 10px 28px rgba(58, 82, 102, 0.07), 0 2px 6px rgba(58, 82, 102, 0.04);
+  background: linear-gradient(180deg, #ffffff 0%, #fdfefe 100%);
+  border: 1px solid rgba(20, 52, 58, 0.07);
+  box-shadow: 0 14px 36px rgba(20, 52, 58, 0.07), 0 2px 8px rgba(20, 52, 58, 0.04);
 }
 
 /* 手账纸胶带：贴在卡片/标题上的半透明和纸胶带（冷雾蓝 + 两端柔光） */
