@@ -2,7 +2,7 @@
 
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { SUBJECTS, findQuestionById } from '@/lib/questions'
+import { SUBJECTS } from '@/lib/questions'
 import type { SubjectId, PublisherKey } from '@/lib/questions'
 import { petLevelOf, MOOD_DECAY_PER_DAY, MOOD_MIN, MOOD_MAX, FEED_COST, FEED_MOOD, FEED_DAILY_LIMIT, PET_EXP, STORY_UNLOCK_LEVELS } from '@/lib/pet'
 import type { PetKind, PetState, PetEvent } from '@/lib/pet'
@@ -97,7 +97,7 @@ export interface GameState {
   signIn: () => void
   addTodaySeconds: (n: number) => void
   finishLevel: (levelId: string, stars: number) => void
-  recordAnswer: (qid: string, correct: boolean, isReview?: boolean) => void
+  recordAnswer: (qid: string, correct: boolean, isReview?: boolean, meta?: { subjectId: string; unitId: string; tag: string }) => void
   // 举一反三等「只练不计错」场景：只进学情统计，不写错题本、不动 SRS 盒位（与小程序同构）
   recordPracticeAnswer: (meta: { subjectId: string; unitId: string; tag: string }, correct: boolean) => void
   // 完成一次举一反三：每日任务 variant 首次达成 +10 金币；每答对 1 题另得 5 金币（最多 3 题）
@@ -532,7 +532,7 @@ export const useGame = create<GameState>()(
         set({ ...patch, ...(extra ? { achievements: extra.achievements, unseenAchievements: extra.unseenAchievements } : {}) })
       },
 
-      recordAnswer: (qid, correct, isReview = false) => {
+      recordAnswer: (qid, correct, isReview = false, meta) => {
         get().ensureToday()
         const s = get()
         const wrongBook = { ...s.wrongBook }
@@ -555,12 +555,8 @@ export const useGame = create<GameState>()(
           wrongBox[qid] = promote.box
           wrongNextAt[qid] = datePlusDays(promote.days)
         }
-        const meta = findQuestionById(qid)
-        const learn = recordLearnStats(
-          s,
-          meta ? { subjectId: meta.subjectId, unitId: meta.unitId, tag: meta.q.tag } : null,
-          correct
-        )
+        // 考点元数据由答题页随题传入（题库按科懒加载，不再全库反查）
+        const learn = recordLearnStats(s, meta ?? null, correct)
         const patch: Partial<GameState> = {
           wrongBook,
           wrongLastAt,

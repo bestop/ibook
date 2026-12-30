@@ -4,7 +4,7 @@
 // 不生成任何示例数字；无数据时返回空值，由页面渲染空态与引导。
 import { weekSignDays, weekReport } from '@/lib/week'
 import { SUBJECTS } from '@/lib/questions'
-import type { Subject, SubjectId, Question } from '@/lib/questions'
+import type { Subject, SubjectId, Question, LoadedSubject } from '@/lib/questions'
 import type { TextbookChoice, LevelProgress } from '@/lib/game'
 
 // ---------- 数据形状（与小程序 store 字段同构） ----------
@@ -320,7 +320,7 @@ export interface KmapUnit {
 }
 
 // 知识地图：题库单元 → 考点树 + 掌握状态（已掌握 / 待加强 / 待学习）
-export function buildKmap(bank: Subject, kpStats: KpStats | undefined): KmapUnit[] {
+export function buildKmap(bank: LoadedSubject, kpStats: KpStats | undefined): KmapUnit[] {
   const stats = kpStats && typeof kpStats === 'object' ? kpStats : {}
   return ((bank && bank.units) || []).map((u, i) => {
     const tags: string[] = []
@@ -449,7 +449,7 @@ export interface VariantItem {
 }
 
 // 举一反三选题：从题库挑「基础巩固 / 同类变式 / 进阶挑战」三题（同题去重，不足则逐级放宽）
-export function pickVariantQuestions(bank: Subject, snap: { unitId: string; tag: string }, qid?: string): VariantItem[] {
+export function pickVariantQuestions(bank: LoadedSubject, snap: { unitId: string; tag: string }, qid?: string): VariantItem[] {
   if (!bank || !Array.isArray(bank.units) || !snap) return []
   const units = bank.units
   const curIdx = units.findIndex((u) => u.id === snap.unitId)

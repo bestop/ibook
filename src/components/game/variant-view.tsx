@@ -8,7 +8,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
-import { getSubject, shuffle, subjectOfQuestion, findQuestionById } from '@/lib/questions'
+import { getSubject, shuffle, loadQuestionsByIds, loadSubjectBank } from '@/lib/questions'
+import { useSubjectBank } from '@/lib/use-bank'
 import type { SubjectId } from '@/lib/questions'
 import { useGame, ACHIEVEMENTS } from '@/lib/game'
 import { sfx } from '@/lib/sound'
@@ -65,91 +66,100 @@ export default function VariantView({ entry, onGoWrongbook, onGoHome, onBack }: 
   const [submitted, setSubmitted] = useState(false)
 
   // ----- 错题原题定位（与小程序 boot 同构）：1) 按 qid；2) 按考点在错题本找；3) SRS 复习顺序第一题；
-  // 4) 学情建议进入且错题本无该考点 → 从题库挑一道同考点题作原题；都没有 → 空态
-  const boot = useMemo(() => {
+  // 4) 学情建议进入且错题本无该考点 → 从题库挑一道同考点题作原题；都没有 → 空态。
+  // 题库按科懒加载：只下载错题涉及科目（+ 学情入口指定科目）的分片。
+  const [boot, setBoot] = useState<{ snap: WrongSnap | null; fromWrong: boolean } | null>(null)
+  useEffect(() => {
+    let alive = true
     const st = { wrongBook, wrongLastAt, wrongBox, wrongNextAt, wrongCause }
-    let snap: WrongSnap | null = null
-    let fromWrong = false
-
-    const synthesize = (qid: string): WrongSnap | null => {
-      const hit = findQuestionById(qid)
-      if (!hit) return null
-      return wrongSnapOf(qid, st, hit)
-    }
-
-    if (entry.qid && wrongBook[entry.qid] !== undefined) {
-      snap = synthesize(entry.qid)
-      fromWrong = !!snap
-    }
-    if (!snap && entry.tag) {
-      for (const qid of Object.keys(wrongBook)) {
-        const sn = synthesize(qid)
-        if (sn && sn.tag === entry.tag) {
-          snap = sn
-          fromWrong = true
-          break
-        }
+    ;(async () => {
+      const index = await loadQuestionsByIds(Object.keys(wrongBook)).catch(() => new Map())
+      if (!alive) return
+      let snap: WrongSnap | null = null
+      let fromWrong = false
+      const synthesize = (qid: string): WrongSnap | null => {
+        const hit = index.get(qid)
+        if (!hit) return null
+        return wrongSnapOf(qid, st, hit)
       }
-    }
-    if (!snap && !entry.tag && Object.keys(wrongBook).length > 0) {
-      // SRS 顺序：到期题优先（盒低 → 越久未错 → 错次多），与错题本排序同规则
-      const today = new Date()
-      const t = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
-      const list = Object.keys(wrongBook)
-        .map((qid) => synthesize(qid))
-        .filter((sn): sn is WrongSnap => !!sn)
-      const due = list.filter((sn) => !sn.nextReviewAt || sn.nextReviewAt <= t)
-      const later = list.filter((sn) => !!sn.nextReviewAt && sn.nextReviewAt > t)
-      due.sort((a, b) => {
-        if (a.box !== b.box) return a.box - b.box
-        if (a.lastWrongAt !== b.lastWrongAt) return a.lastWrongAt < b.lastWrongAt ? -1 : 1
-        return b.count - a.count
-      })
-      later.sort((a, b) => {
-        if (a.nextReviewAt !== b.nextReviewAt) return a.nextReviewAt < b.nextReviewAt ? -1 : 1
-        return a.box - b.box
-      })
-      const sorted = [...due, ...later]
-      if (sorted.length > 0) {
-        snap = sorted[0]
-        fromWrong = true
+      if (entry.qid && wrongBook[entry.qid] !== undefined) {
+        snap = synthesize(entry.qid)
+        fromWrong = !!snap
       }
-    }
-    // 从学情建议进入（无 qid，错题本没有该考点）：从题库挑一道同考点题作练习原题
-    let pickedFromBank = false
-    if (!snap && entry.tag && entry.subjectId) {
-      const bank = getSubject(entry.subjectId)
-      outer: for (const u of bank.units) {
-        for (const q of bank.questions[u.id] || []) {
-          if (q.tag === entry.tag) {
-            snap = {
-              qid: '',
-              subjectId: entry.subjectId,
-              unitId: u.id,
-              type: q.type,
-              q: q.q,
-              options: q.options,
-              answer: q.answer,
-              explain: q.explain,
-              tag: q.tag,
-              lastWrongAt: '',
-              count: 0,
-              box: 1,
-              nextReviewAt: '',
-            }
-            pickedFromBank = true
-            break outer
+      if (!snap && entry.tag) {
+        for (const qid of Object.keys(wrongBook)) {
+          const sn = synthesize(qid)
+          if (sn && sn.tag === entry.tag) {
+            snap = sn
+            fromWrong = true
+            break
           }
         }
       }
+      if (!snap && !entry.tag && Object.keys(wrongBook).length > 0) {
+        const today = new Date()
+        const t = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
+        const list = Object.keys(wrongBook)
+          .map((qid) => synthesize(qid))
+          .filter((sn): sn is WrongSnap => !!sn)
+        const due = list.filter((sn) => !sn.nextReviewAt || sn.nextReviewAt <= t)
+        const later = list.filter((sn) => !!sn.nextReviewAt && sn.nextReviewAt > t)
+        due.sort((a, b) => {
+          if (a.box !== b.box) return a.box - b.box
+          if (a.lastWrongAt !== b.lastWrongAt) return a.lastWrongAt < b.lastWrongAt ? -1 : 1
+          return b.count - a.count
+        })
+        later.sort((a, b) => {
+          if (a.nextReviewAt !== b.nextReviewAt) return a.nextReviewAt < b.nextReviewAt ? -1 : 1
+          return a.box - b.box
+        })
+        const sorted = [...due, ...later]
+        if (sorted.length > 0) {
+          snap = sorted[0]
+          fromWrong = true
+        }
+      }
+      let pickedFromBank = false
+      if (!snap && entry.tag && entry.subjectId) {
+        const bank = await loadSubjectBank(entry.subjectId).catch(() => null)
+        if (!alive) return
+        if (bank) {
+          outer: for (const u of bank.units) {
+            for (const q of bank.questions[u.id] || []) {
+              if (q.tag === entry.tag) {
+                snap = {
+                  qid: '',
+                  subjectId: entry.subjectId,
+                  unitId: u.id,
+                  type: q.type,
+                  q: q.q,
+                  options: q.options,
+                  answer: q.answer,
+                  explain: q.explain,
+                  tag: q.tag,
+                  lastWrongAt: '',
+                  count: 0,
+                  box: 1,
+                  nextReviewAt: '',
+                }
+                pickedFromBank = true
+                break outer
+              }
+            }
+          }
+        }
+      }
+      if (alive) setBoot({ snap, fromWrong: fromWrong && !pickedFromBank })
+    })()
+    return () => {
+      alive = false
     }
-    return { snap, fromWrong: fromWrong && !pickedFromBank }
-  }, [entry.qid, entry.tag, entry.subjectId, wrongBook, wrongLastAt, wrongBox, wrongNextAt, wrongCause])
+  }, [entry.qid, entry.tag, entry.subjectId]) // 仅按入口定位一次，错题本后续变化不重定位
 
-  const snap = boot.snap
-  const fromWrong = boot.fromWrong
+  const snap = boot?.snap ?? null
+  const fromWrong = boot?.fromWrong ?? false
   const subjectId = snap?.subjectId
-  const bank = useMemo(() => (subjectId ? getSubject(subjectId) : null), [subjectId])
+  const { bank } = useSubjectBank(subjectId)
 
   // 三题变式（与小程序 render 同构：非判断题选项洗牌）
   const practicesInit = useMemo<PracticeState[]>(() => {
@@ -241,7 +251,15 @@ export default function VariantView({ entry, onGoWrongbook, onGoHome, onBack }: 
     }
   }, [practices, practicesInit, snap, recordPracticeAnswer, finishVariant])
 
-  // ----- 空态：错题本为空且无指定考点
+  // ----- 加载态 / 空态：错题本为空且无指定考点
+  if (!boot) {
+    return (
+      <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-3 px-4 pb-24 pt-16 text-center">
+        <span className="block text-6xl leading-none">🔬</span>
+        <p className="text-sm font-bold text-gray-500">正在准备变式练习…</p>
+      </div>
+    )
+  }
   if (!snap) {
     return (
       <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-3 px-4 pb-24 pt-16 text-center">
@@ -282,7 +300,7 @@ export default function VariantView({ entry, onGoWrongbook, onGoHome, onBack }: 
 
   const subjectLabel = (() => {
     try {
-      const sub = subjectOfQuestion(snap.subjectId as SubjectId)
+      const sub = getSubject(snap.subjectId as SubjectId)
       return `${sub.grade}${sub.name}`
     } catch (e) {
       return String(snap.subjectId)

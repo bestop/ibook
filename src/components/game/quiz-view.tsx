@@ -17,6 +17,8 @@ export interface QuizItem {
   question: Question
   options: string[]
   answer: number
+  subjectId?: string
+  unitId?: string
 }
 
 export interface QuizResult {
@@ -131,7 +133,14 @@ export default function QuizView({ title, emoji, mode, items, onExit, onFinish }
       answeredRef.current = true
       setSelected(choice)
       const correct = choice !== null && choice === current.answer
-      recordAnswer(current.question.id, correct, mode === 'review')
+      recordAnswer(
+        current.question.id,
+        correct,
+        mode === 'review',
+        current.subjectId && current.unitId
+          ? { subjectId: current.subjectId, unitId: current.unitId, tag: current.question.tag }
+          : undefined
+      )
       // 本题后的连击数：提到外层作用域，反馈标题也需要（答对夸奖随连击档位变化）
       const newCombo = combo + 1
 

@@ -17,8 +17,8 @@
 //     云端 savedAt > 本机最近一次成功上传时刻(lastpush) → 其他端推过新档 → 拉取应用
 //     否则                → 本机即最新，不动
 // 本地进度仍以 localStorage（zustand persist）为准，云端是跨端备份。
-import { ALL_QUESTIONS, SUBJECTS } from '@/lib/questions'
-import type { Question, SubjectId } from '@/lib/questions'
+import { loadQuestionsByIds } from '@/lib/questions'
+import type { QuestionHit } from '@/lib/questions'
 import { useGame, srsBoxOf } from '@/lib/game'
 import type { GameState, WrongCauseId } from '@/lib/game'
 
@@ -333,22 +333,12 @@ interface SnapEntry {
   cause?: string // 错因四分类（calc/read/concept/other）：小程序 wrongSnaps.cause 同名直拷，两端互通
 }
 
-// qid → 题目与归属科目/单元（懒构建一次；网页端题库常驻内存）
-let qIndex: Map<string, { q: Question; subjectId: SubjectId; unitId: string }> | null = null
-function questionIndex(): Map<string, { q: Question; subjectId: SubjectId; unitId: string }> {
-  if (qIndex) return qIndex
-  qIndex = new Map()
-  for (const s of SUBJECTS) {
-    for (const [unitId, qs] of Object.entries(s.questions)) {
-      for (const q of qs) qIndex.set(q.id, { q, subjectId: s.id, unitId })
-    }
-  }
-  return qIndex
-}
-
-// 网页原生 → canonical（小程序原生形态）：为错题本合成题目快照
-export function toCanonical(s: GameState): { v: number; platform: 'web'; savedAt: number; state: Record<string, unknown> } {
-  const idx = questionIndex()
+// 网页原生 → canonical（小程序原生形态）：为错题本合成题目快照。
+// idx 为按错题涉及科目懒加载的题目索引（loadQuestionsByIds），不再全库常驻。
+export function toCanonical(
+  s: GameState,
+  idx: Map<string, QuestionHit>
+): { v: number; platform: 'web'; savedAt: number; state: Record<string, unknown> } {
   const wrongSnaps: Record<string, SnapEntry> = {}
   Object.keys(s.wrongBook).forEach((qid) => {
     const hit = idx.get(qid)
@@ -611,7 +601,9 @@ async function uploadNow(keepalive = false): Promise<boolean> {
   }
   uploading = true
   try {
-    const body = JSON.stringify(toCanonical(useGame.getState()))
+    const state = useGame.getState()
+    const idx = await loadQuestionsByIds(Object.keys(state.wrongBook))
+    const body = JSON.stringify(toCanonical(state, idx))
     const res = await apiFetch('/api/account/save', { method: 'PUT', body, ...(keepalive ? { keepalive: true } : {}) })
     if (res.ok && res.data && typeof res.data === 'object') {
       const savedAt = (res.data as { savedAt?: string }).savedAt

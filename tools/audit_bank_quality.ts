@@ -15,7 +15,8 @@ import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
-const { SUBJECTS } = await import(join(ROOT, 'src/lib/questions.ts'))
+const { SUBJECTS, loadSubjectBank } = await import(join(ROOT, 'src/lib/questions.ts'))
+const BANKS = await Promise.all(SUBJECTS.map((s: any) => loadSubjectBank(s.id)))
 
 const norm = (s: string) => (s || '').replace(/\s+/g, '')
 let totalQ = 0
@@ -25,7 +26,7 @@ const RE_ARITH = /^\s*([0-9.]+)\s*([+×x*÷/\-−])\s*([0-9.]+)\s*=\s*[?？]/
 const op = (a: number, o: string, b: number) => o === '+' ? a + b : (o === '−' || o === '-') ? a - b
   : (o === '×' || o === 'x' || o === '*') ? a * b : (o === '÷' || o === '/') ? a / b : null
 
-for (const s of SUBJECTS) {
+for (const s of BANKS) {
   const seenIds = new Set<string>()
   const seenStems = new Map<string, string>()
   for (const u of s.units) {

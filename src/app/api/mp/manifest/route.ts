@@ -6,12 +6,14 @@
 import { NextResponse } from 'next/server'
 import { createHash } from 'crypto'
 import { bankVersionOf } from '@/lib/bank-version'
-import { SUBJECTS } from '@/lib/questions'
+import { SUBJECTS, loadSubjectBank } from '@/lib/questions'
 
 export const dynamic = 'force-static' // 构建时预渲染，Vercel CDN 直出
 
-export function GET() {
-  const subjects = SUBJECTS.map((s) => ({
+export async function GET() {
+  // 构建时预渲染（force-static）：逐科加载题库分片算 version，内容不变则哈希不变
+  const banks = await Promise.all(SUBJECTS.map((s) => loadSubjectBank(s.id)))
+  const subjects = banks.map((s) => ({
     id: s.id,
     name: s.name,
     grade: s.grade,

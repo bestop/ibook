@@ -4,17 +4,18 @@
 // 小程序缓存命中同 version 时无需重复下载。
 import { NextResponse } from 'next/server'
 import { bankUnitsPayload, bankVersionOf } from '@/lib/bank-version'
-import { SUBJECTS } from '@/lib/questions'
+import { findSubject, loadSubjectBank } from '@/lib/questions'
 
 export const dynamic = 'force-dynamic' // 含查询参数，按科目返回
 
-export function GET(req: Request) {
+export async function GET(req: Request) {
   const { searchParams } = new URL(req.url)
   const id = searchParams.get('subject') || ''
-  const subject = SUBJECTS.find((s) => s.id === id)
-  if (!subject) {
+  const meta = findSubject(id)
+  if (!meta) {
     return NextResponse.json({ error: `unknown subject: ${id}` }, { status: 404 })
   }
+  const subject = await loadSubjectBank(meta.id)
   const units = bankUnitsPayload(subject)
   const version = bankVersionOf(subject)
   return new NextResponse(JSON.stringify({ subjectId: subject.id, version, units }), {

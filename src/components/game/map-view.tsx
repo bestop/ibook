@@ -1,11 +1,12 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
-import { getSubject } from '@/lib/questions'
-import type { SubjectId, Unit } from '@/lib/questions'
-import { getUnitKnowledge, type KnowledgeGroup } from '@/lib/bank-knowledge'
+import { getSubject, loadSubjectBank } from '@/lib/questions'
+import type { SubjectId, Unit, UnitLite } from '@/lib/questions'
+import type { KnowledgeGroup } from '@/lib/bank-knowledge'
 import { useGame, isUnitUnlocked, DAILY_GOAL_SECONDS, TASK_REWARDS } from '@/lib/game'
 import { sfx } from '@/lib/sound'
 
@@ -393,15 +394,27 @@ function KnowledgePanel({ knowledge, badgeCls }: { knowledge: KnowledgeGroup[]; 
   )
 }
 
-function UnitCard({ subject, unit, index, onStart }: { subject: SubjectId; unit: Unit; index: number; onStart: () => void }) {
+function UnitCard({
+  subject,
+  unit,
+  index,
+  knowledge,
+  onStart,
+}: {
+  subject: SubjectId
+  unit: UnitLite & Partial<Pick<Unit, 'lessons' | 'intro'>>
+  index: number
+  knowledge: KnowledgeGroup[]
+  onStart: () => void
+}) {
   const levels = useGame((s) => s.levels)
   const progress = levels[`${subject}:${unit.id}`]
   const unlocked = isUnitUnlocked(subject, index, levels)
   const style = UNIT_STYLES[unit.color] || UNIT_STYLES.orange
   const subjectData = getSubject(subject)
   const prevTitle = subjectData.units[index - 1]?.title
-  // 已解锁单元的知识点分组（无数据的科目/单元返回空数组不渲染）
-  const knowledge = unlocked ? getUnitKnowledge(subject, unit.id) : []
+  // 已解锁单元的知识点分组（按科接口下发，未加载/无数据时为空不渲染）
+  if (!unlocked) knowledge = []
 
   return (
     <motion.div
@@ -435,7 +448,7 @@ function UnitCard({ subject, unit, index, onStart }: { subject: SubjectId; unit:
           </span>
         </div>
         <p className={`mt-1 line-clamp-1 text-xs sm:text-sm ${unlocked ? 'text-gray-500' : 'text-gray-400'}`}>
-          {unlocked ? unit.lessons.join(' · ') : `先通过「${prevTitle}」才能解锁`}
+          {unlocked ? (unit.lessons || []).join(' · ') : `先通过「${prevTitle}」才能解锁`}
         </p>
         {/* 单元主题简介（借鉴聪聪学堂知识讲解形式，与小程序同构） */}
         {unlocked && unit.intro && (
@@ -485,6 +498,28 @@ export default function MapView({ subject, onStartLevel, onStartDaily, onBackHom
 
   const subjectData = getSubject(subject)
   const t = SUBJECT_THEME[subjectData.theme]
+
+  // 完整单元信息（lessons/intro）随题库分片加载，知识点走按科接口；
+  // 先用元数据轻量单元渲染，加载完成后填充（失败不阻塞闯关）
+  const [fullUnits, setFullUnits] = useState<Record<string, Unit>>({})
+  const [knowledgeByUnit, setKnowledgeByUnit] = useState<Record<string, KnowledgeGroup[]>>({})
+  useEffect(() => {
+    let alive = true
+    loadSubjectBank(subject)
+      .then((bank) => {
+        if (alive) setFullUnits(Object.fromEntries(bank.units.map((u) => [u.id, u])))
+      })
+      .catch(() => {})
+    fetch(`/api/web/knowledge?subject=${encodeURIComponent(subject)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (alive && d && d.units) setKnowledgeByUnit(d.units)
+      })
+      .catch(() => {})
+    return () => {
+      alive = false
+    }
+  }, [subject])
 
   const minutes = Math.floor(todaySeconds / 60)
   const unlockedUnitIds = subjectData.units.filter((u) => levels[`${subject}:${u.id}`]?.completed).map((u) => u.id)
@@ -590,7 +625,13 @@ export default function MapView({ subject, onStartLevel, onStartDaily, onBackHom
       <div id="unit-list" className="flex flex-col gap-3 sm:gap-4">
         {subjectData.units.map((unit, i) => (
           <div key={unit.id} className={i % 2 === 1 ? 'sm:translate-x-4' : ''}>
-            <UnitCard subject={subject} unit={unit} index={i} onStart={() => onStartLevel(unit.id)} />
+            <UnitCard
+              subject={subject}
+              unit={fullUnits[unit.id] || unit}
+              index={i}
+              knowledge={knowledgeByUnit[unit.id] || []}
+              onStart={() => onStartLevel(unit.id)}
+            />
           </div>
         ))}
       </div>

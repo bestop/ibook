@@ -13,8 +13,9 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { SUBJECTS, getSubject } from '@/lib/questions'
-import type { Subject, SubjectId } from '@/lib/questions'
+import { SUBJECTS } from '@/lib/questions'
+import type { SubjectId } from '@/lib/questions'
+import { useSubjectBank } from '@/lib/use-bank'
 import { isUnitUnlocked, useGame } from '@/lib/game'
 import { sfx } from '@/lib/sound'
 import { buildKmap, kmapRecommend, subjectsForTextbook } from '@/lib/insight'
@@ -58,10 +59,10 @@ export default function KmapView({ onStartLevel, onGoHome }: KmapViewProps) {
   const activeGroup = versionGroups[Math.min(Math.max(0, activeIndex), versionGroups.length - 1)]
   const canSwitchVersion = textbook.publisher === 'all' && !!activeGroup && activeGroup.versions.length > 1
 
+  const { bank: activeBank, loading: bankLoading } = useSubjectBank(active?.id)
   const data = useMemo(() => {
-    if (!active) return null
-    const bank = getSubject(active.id)
-    const units = buildKmap(bank, kpStats)
+    if (!active || !activeBank) return null
+    const units = buildKmap(activeBank, kpStats)
     // 已解锁的最远单元下标：AI 推荐只挑已解锁单元里的薄弱点；锁定态预计算
     let unlockedIndex = 0
     units.forEach((u, i) => {
@@ -84,13 +85,13 @@ export default function KmapView({ onStartLevel, onGoHome }: KmapViewProps) {
     if (!currentUnitName && units.length > 0) currentUnitName = units[units.length - 1].name
     const progressPct = totalTags > 0 ? Math.round((masteredCount / totalTags) * 100) : 0
     return { units, recommend, masteredCount, totalTags, progressPct, completedUnits, currentUnitName }
-  }, [active, kpStats, levels])
+  }, [active, activeBank, kpStats, levels])
 
   if (!active || !data) {
     return (
       <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-3 px-4 pb-24 pt-16 text-center">
         <span className="block text-6xl leading-none">🗺️</span>
-        <h2 className="text-xl font-black text-gray-700">这个教材组合下暂无科目</h2>
+        <h2 className="text-xl font-black text-gray-700">{bankLoading ? '正在加载知识地图…' : '这个教材组合下暂无科目'}</h2>
         <p className="text-sm font-bold text-gray-500">先回首页换一个年级/册别试试吧</p>
         <Button
           variant="outline"

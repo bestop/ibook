@@ -14,7 +14,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { SUBJECTS, subjectsFor } from '@/lib/questions'
+import { subjectsFor } from '@/lib/questions'
 import type { SubjectId } from '@/lib/questions'
 import { useGame, subjectStats, totalStars, DAILY_GOAL_SECONDS, TASK_REWARDS, DEFAULT_REWARDS, ACHIEVEMENTS } from '@/lib/game'
 import type { TextbookChoice } from '@/lib/game'

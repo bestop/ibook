@@ -11,20 +11,23 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog'
+import dynamic from 'next/dynamic'
 import HomeView from '@/components/game/home-view'
 import MapView from '@/components/game/map-view'
 import QuizView, { type QuizItem, type QuizMode, type QuizResult } from '@/components/game/quiz-view'
 import ResultView from '@/components/game/result-view'
-import WrongBook from '@/components/game/wrong-book'
-import AchievementsView from '@/components/game/achievements-view'
-import RewardShop from '@/components/game/reward-shop'
-import PetView from '@/components/game/pet-view'
 import TextbookPicker from '@/components/game/textbook-picker'
-import AnalyticsView from '@/components/game/analytics-view'
-import KmapView from '@/components/game/kmap-view'
-import VariantView from '@/components/game/variant-view'
 import type { VariantEntry } from '@/components/game/variant-view'
-import { getSubject, buildLevelQuestions, buildDailyQuestions, subjectsFor } from '@/lib/questions'
+
+// 非首屏视图按需加载（首屏只下首页/地图/答题核心路径）
+const WrongBook = dynamic(() => import('@/components/game/wrong-book'))
+const AchievementsView = dynamic(() => import('@/components/game/achievements-view'))
+const RewardShop = dynamic(() => import('@/components/game/reward-shop'))
+const PetView = dynamic(() => import('@/components/game/pet-view'))
+const AnalyticsView = dynamic(() => import('@/components/game/analytics-view'))
+const KmapView = dynamic(() => import('@/components/game/kmap-view'))
+const VariantView = dynamic(() => import('@/components/game/variant-view'))
+import { getSubject, buildLevelQuestions, buildDailyQuestions, subjectsFor, loadSubjectBank, preloadSubjectBank } from '@/lib/questions'
 import type { SubjectId } from '@/lib/questions'
 import { ACHIEVEMENTS, useGame, totalStars } from '@/lib/game'
 import { petLevelProgress, petStageIndexOf, petStageOf, PET_STAGES } from '@/lib/pet'
@@ -32,11 +35,11 @@ import type { PetEvent } from '@/lib/pet'
 import PetAvatar from '@/components/game/pet-avatar'
 import { PET_STORIES, STORY_BOOK_TITLE } from '@/lib/pet-stories'
 import { sfx, subscribeSound, getSoundSnapshot, loadSoundPref, setSoundEnabled } from '@/lib/sound'
-import UserDialog from '@/components/game/user-dialog'
+const UserDialog = dynamic(() => import('@/components/game/user-dialog'))
 import IconChip from '@/components/game/icon-chip'
 import SideNav from '@/components/game/side-nav'
 import type { SideNavKey } from '@/components/game/side-nav'
-import SettingsView from '@/components/game/settings-view'
+const SettingsView = dynamic(() => import('@/components/game/settings-view'))
 import { alignCloud, cloudProfile, getCloudUISnapshot, startAutoSync, subscribeCloudUI } from '@/lib/cloud'
 import { toast } from '@/hooks/use-toast'
 
@@ -142,36 +145,47 @@ export default function Home() {
   const petStage = pet ? petStageIndexOf(petLevelProgress(pet.exp).level) : null
 
   const selectSubject = useCallback((id: SubjectId) => {
+    preloadSubjectBank(id) // 进地图即预下载该科分片，点挑战不等待
     setSubject(id)
     setView({ name: 'map' })
   }, [])
 
   const startLevel = useCallback(
-    (unitId: string) => {
+    async (unitId: string) => {
       const subjectData = getSubject(subject)
       const unit = subjectData.units.find((u) => u.id === unitId)
-      setView({
-        name: 'quiz',
-        mode: 'level',
-        levelId: unitId,
-        title: unit ? `${unit.name}·${unit.title}` : '闯关挑战',
-        emoji: subjectData.emoji,
-        items: buildLevelQuestions(subject, unitId),
-      })
+      try {
+        const bank = await loadSubjectBank(subject)
+        setView({
+          name: 'quiz',
+          mode: 'level',
+          levelId: unitId,
+          title: unit ? `${unit.name}·${unit.title}` : '闯关挑战',
+          emoji: subjectData.emoji,
+          items: buildLevelQuestions(bank, unitId),
+        })
+      } catch {
+        toast({ title: '题库加载失败，请检查网络后重试' })
+      }
     },
     [subject]
   )
 
-  const startDaily = useCallback(() => {
+  const startDaily = useCallback(async () => {
     const subjectData = getSubject(subject)
     const unlocked = subjectData.units.filter((u) => levels[`${subject}:${u.id}`]?.completed).map((u) => u.id)
-    setView({
-      name: 'quiz',
-      mode: 'daily',
-      title: '每日挑战',
-      emoji: '🎲',
-      items: buildDailyQuestions(subject, unlocked.length ? unlocked : [subjectData.units[0].id]),
-    })
+    try {
+      const bank = await loadSubjectBank(subject)
+      setView({
+        name: 'quiz',
+        mode: 'daily',
+        title: '每日挑战',
+        emoji: '🎲',
+        items: buildDailyQuestions(bank, unlocked.length ? unlocked : [subjectData.units[0].id]),
+      })
+    } catch {
+      toast({ title: '题库加载失败，请检查网络后重试' })
+    }
   }, [subject, levels])
 
   const startReview = useCallback((items: QuizItem[]) => {
@@ -195,18 +209,23 @@ export default function Home() {
     [openVariant]
   )
   // 知识地图「同步练习」：先切科目再进关（避免 startLevel 闭包依赖旧 subject 状态）
-  const startLevelFor = useCallback((subjectId: SubjectId, unitId: string) => {
+  const startLevelFor = useCallback(async (subjectId: SubjectId, unitId: string) => {
     const subjectData = getSubject(subjectId)
     const unit = subjectData.units.find((u) => u.id === unitId)
-    setSubject(subjectId)
-    setView({
-      name: 'quiz',
-      mode: 'level',
-      levelId: unitId,
-      title: unit ? `${unit.name}·${unit.title}` : '闯关挑战',
-      emoji: subjectData.emoji,
-      items: buildLevelQuestions(subjectId, unitId),
-    })
+    try {
+      const bank = await loadSubjectBank(subjectId)
+      setSubject(subjectId)
+      setView({
+        name: 'quiz',
+        mode: 'level',
+        levelId: unitId,
+        title: unit ? `${unit.name}·${unit.title}` : '闯关挑战',
+        emoji: subjectData.emoji,
+        items: buildLevelQuestions(bank, unitId),
+      })
+    } catch {
+      toast({ title: '题库加载失败，请检查网络后重试' })
+    }
   }, [])
 
   const handleFinish = useCallback((result: QuizResult, mode: QuizMode, levelId?: string) => {

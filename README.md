@@ -27,14 +27,15 @@ bun run typecheck      # tsc --noEmit（需先 prisma generate）
 bun run lint
 ```
 
-题库数据在 `src/lib/bank-*.ts`（一科一文件，`src/lib/questions.ts` 注册中心），
-单元知识点在 `src/lib/bank-knowledge.ts`；`tools/` 下是可复跑的体检/校验脚本
+题库数据在 `src/lib/bank-*.ts`（一科一文件）；首屏只常驻科目元数据
+（`src/lib/subjects-meta.ts`），题目按科懒加载分片（`src/lib/bank-loader.ts`），
+单元知识点在 `src/lib/bank-knowledge.ts`（仅服务端，经 `/api/web/knowledge` 按科下发）。
+新增科目或改单元信息后跑 `bun tools/gen_subjects_meta.mjs` 重新生成元数据与加载器
+（`check:bank` 会校验一致性）。`tools/` 下是可复跑的体检/校验脚本
 与历史扩题、修复脚本（一次性脚本使命已完成，勿重复执行带快照断言的 fix_*）。
 
 ## 已知待办（2026-12-30 审计）
 
-- 首屏性能：网页端仍全量静态打包 98 科题库 + 知识点（gzip 约 1.7MB），
-  应拆为「科目元数据常驻 + 按科懒加载」（可复用 `/api/mp/bank` 按科接口）。
 - 依赖瘦身：脚手架残留的未用依赖与 38 个未引用 shadcn ui 组件待清理；
   清理后关闭 `next.config.ts` 的 `ignoreBuildErrors`、开启 `reactStrictMode`。
 - 无 CI：建议加 GitHub Actions 跑 `check:bank` + typecheck + lint。

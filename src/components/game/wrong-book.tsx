@@ -3,7 +3,8 @@
 import { useMemo } from 'react'
 import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
-import { ALL_QUESTIONS, shuffle, subjectOfQuestion } from '@/lib/questions'
+import { shuffle, subjectOfQuestion } from '@/lib/questions'
+import { useQuestionsByIds } from '@/lib/use-bank'
 import { useGame, todayStr, srsBoxOf } from '@/lib/game'
 import { sfx } from '@/lib/sound'
 import { CAUSE_OPTIONS } from '@/lib/insight'
@@ -77,19 +78,27 @@ export default function WrongBook({ onStartReview, onOpenVariant, onBack }: Wron
   const wrongCause = useGame((s) => s.wrongCause || {})
   const markWrongCause = useGame((s) => s.markWrongCause)
   const today = todayStr()
+  // 只加载错题涉及科目的题库分片（不再全库常驻）
+  const { index: questionIndex, loading: bankLoading } = useQuestionsByIds(Object.keys(wrongBook))
 
   // SRS 间隔调度排序（借鉴聪聪学堂 srs.ts Leitner 3 盒，与小程序 quiz.srsSortList 同构）：
   // 1) 到期题优先（nextAt 缺失或 <= 今天）：盒低优先 → 越久未错优先 → 错次多者优先
   // 2) 未到期补位：最近到期优先 → 盒低优先
   // 旧档无 SRS 字段时视作「盒 1 + 立即到期」，排序退化与历史行为一致（向后兼容）
   const wrongQuestions = useMemo(() => {
-    const list = ALL_QUESTIONS.filter((q) => q.id in wrongBook).map((q) => ({
-      q,
-      count: wrongBook[q.id],
-      lastAt: (wrongLastAt || {})[q.id] || '',
-      box: srsBoxOf((wrongBox || {})[q.id]),
-      nextAt: (wrongNextAt || {})[q.id] || '',
-    }))
+    if (!questionIndex) return []
+    const list = Object.keys(wrongBook)
+      .map((qid) => questionIndex.get(qid))
+      .filter((hit): hit is NonNullable<typeof hit> => !!hit)
+      .map((hit) => ({
+        q: hit.q,
+        subjectId: hit.subjectId,
+        unitId: hit.unitId,
+        count: wrongBook[hit.q.id],
+        lastAt: (wrongLastAt || {})[hit.q.id] || '',
+        box: srsBoxOf((wrongBox || {})[hit.q.id]),
+        nextAt: (wrongNextAt || {})[hit.q.id] || '',
+      }))
     const due = list.filter((it) => !it.nextAt || it.nextAt <= today)
     const later = list.filter((it) => !!it.nextAt && it.nextAt > today)
     due.sort((a, b) => {
@@ -102,7 +111,7 @@ export default function WrongBook({ onStartReview, onOpenVariant, onBack }: Wron
       return a.box - b.box
     })
     return [...due, ...later]
-  }, [wrongBook, wrongLastAt, wrongBox, wrongNextAt, today])
+  }, [questionIndex, wrongBook, wrongLastAt, wrongBox, wrongNextAt, today])
 
   // 薄弱考点 Top3：聚合错题 tag 频次（对标聪聪学堂掌握度闭环，数据真实来自错题本）
   const weakTags = useMemo(() => {
@@ -118,13 +127,22 @@ export default function WrongBook({ onStartReview, onOpenVariant, onBack }: Wron
     // wrongQuestions 已按「到期优先→未到期补位」排好，直接取前 10，不再随机洗牌
     const items: QuizItem[] = wrongQuestions
       .slice(0, 10)
-      .map(({ q }) => {
-        if (q.type === 'judge') return { question: q, options: q.options, answer: q.answer }
+      .map(({ q, subjectId, unitId }) => {
+        if (q.type === 'judge') return { question: q, options: q.options, answer: q.answer, subjectId, unitId }
         const idx = shuffle(q.options.map((_, i) => i))
-        return { question: q, options: idx.map((i) => q.options[i]), answer: idx.indexOf(q.answer) }
+        return { question: q, options: idx.map((i) => q.options[i]), answer: idx.indexOf(q.answer), subjectId, unitId }
       })
     sfx.click()
     onStartReview(items)
+  }
+
+  if (bankLoading) {
+    return (
+      <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-3 px-4 pb-24 pt-16 text-center">
+        <span className="block text-6xl leading-none">📕</span>
+        <p className="text-sm font-bold text-gray-500">正在加载错题…</p>
+      </div>
+    )
   }
 
   if (wrongQuestions.length === 0) {

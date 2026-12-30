@@ -7,7 +7,8 @@
 import { useMemo } from 'react'
 import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
-import { SUBJECTS, findQuestionById } from '@/lib/questions'
+import { SUBJECTS } from '@/lib/questions'
+import { useQuestionsByIds } from '@/lib/use-bank'
 import type { SubjectId } from '@/lib/questions'
 import { useGame, todayStr } from '@/lib/game'
 import { sfx } from '@/lib/sound'
@@ -53,6 +54,7 @@ export default function AnalyticsView({ onGoHome, onGoWrongbook, onOpenVariant, 
   const levels = useGame((s) => s.levels)
   const textbook = useGame((s) => s.textbook)
 
+  const { index: questionIndex } = useQuestionsByIds(Object.keys(wrongBook))
   const today = todayStr()
   const accuracy = accuracyPct(totalCorrect, totalWrong)
   const empty = accuracy === null
@@ -67,10 +69,10 @@ export default function AnalyticsView({ onGoHome, onGoWrongbook, onOpenVariant, 
     const streak = streakDays(dayAccuracy, today)
     const subjects = subjectProgress(subjectsForTextbook(SUBJECTS, textbook), levels)
     const nameMap = subjectNameMap()
-    // 错题快照按需合成（题库常驻内存反查；题库已下线的旧题跳过）
+    // 错题快照按需合成（只加载错题涉及科目分片；题库已下线的旧题跳过）
     const snaps: Record<string, { tag: string; cause?: string }> = {}
     Object.keys(wrongBook).forEach((qid) => {
-      const hit = findQuestionById(qid)
+      const hit = questionIndex?.get(qid)
       if (hit) snaps[qid] = { tag: hit.q.tag, cause: wrongCause[qid] }
     })
     const weak = weakPoints(kpStats, snaps as never, 3)
@@ -107,7 +109,7 @@ export default function AnalyticsView({ onGoHome, onGoWrongbook, onOpenVariant, 
       advice,
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dayAccuracy, dayStats, kpStats, wrongBook, wrongLastAt, wrongBox, wrongNextAt, wrongCause, levels, textbook, today, empty, accuracy])
+  }, [questionIndex, dayAccuracy, dayStats, kpStats, wrongBook, wrongLastAt, wrongBox, wrongNextAt, wrongCause, levels, textbook, today, empty, accuracy])
 
   const causes = useMemo(
     () => causeDistribution(wrongCause),
