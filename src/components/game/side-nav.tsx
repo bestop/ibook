@@ -128,12 +128,12 @@ export default function SideNav({ active, onNavigate, wrongCount, user, onOpenAc
           </div>
         ) : (
           <img
-            src="/illus/study-journal.webp"
+            src="/illus/study-journal.svg"
             alt=""
             width={96}
             height={96}
             draggable={false}
-            className="h-24 w-24 rounded-3xl bg-white p-1.5 shadow-[0_8px_18px_rgba(58,82,102,0.10)] ring-1 ring-[#E4EBF5]"
+            className="h-28 w-28 drop-shadow-[0_10px_16px_rgba(79,168,160,0.22)]"
           />
         )}
       </div>

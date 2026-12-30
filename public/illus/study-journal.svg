@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480">
+  <defs>
+    <linearGradient id="coverG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7FC8BC"/><stop offset="100%" stop-color="#4FA8A0"/>
+    </linearGradient>
+    <linearGradient id="pageG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF6"/><stop offset="100%" stop-color="#F7EBCB"/>
+    </linearGradient>
+    <linearGradient id="mugG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7A8B8"/><stop offset="100%" stop-color="#E87A92"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+
+  <g fill="#F5B84C">
+    <path d="M398,64 l5,13.5 13.5,5 -13.5,5 -5,13.5 -5,-13.5 -13.5,-5 13.5,-5 Z"/>
+    <path d="M70,120 l4,10.5 10.5,4 -10.5,4 -4,10.5 -4,-10.5 -10.5,-4 10.5,-4 Z" opacity="0.85"/>
+    <path d="M428,180 l3,8 8,3 -8,3 -3,8 -3,-8 -8,-3 8,-3 Z" opacity="0.75"/>
+  </g>
+  <circle cx="118" cy="70" r="4.5" fill="#7FC8BC" opacity="0.8"/>
+  <circle cx="352" cy="120" r="3.5" fill="#F7A8B8" opacity="0.9"/>
+
+  <ellipse cx="240" cy="416" rx="158" ry="17" fill="#4FA8A0" opacity="0.16" filter="url(#soft)"/>
+
+  <!-- 小猫小狗从书后探头 -->
+  <g>
+    <path d="M150,196 L140,158 L176,178 Z" fill="#FDF3E3"/>
+    <path d="M214,196 L224,158 L188,178 Z" fill="#FDF3E3"/>
+    <path d="M153,188 L148,168 L167,179 Z" fill="#F7B7C4"/>
+    <path d="M211,188 L216,168 L197,179 Z" fill="#F7B7C4"/>
+    <circle cx="182" cy="206" r="36" fill="#FDF3E3"/>
+    <path d="M172,176 L172,188 M182,174 L182,187 M192,176 L192,188" stroke="#F9B24E" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+    <circle cx="168" cy="204" r="4.6" fill="#4A3728"/>
+    <circle cx="196" cy="204" r="4.6" fill="#4A3728"/>
+    <circle cx="169.6" cy="202.4" r="1.6" fill="#FFFFFF"/>
+    <circle cx="197.6" cy="202.4" r="1.6" fill="#FFFFFF"/>
+    <path d="M176,214 L188,214 L182,221 Z" fill="#E88098"/>
+    <ellipse cx="156" cy="216" rx="7.5" ry="4.8" fill="#F9A8A8" opacity="0.8"/>
+    <ellipse cx="208" cy="216" rx="7.5" ry="4.8" fill="#F9A8A8" opacity="0.8"/>
+  </g>
+  <g>
+    <ellipse cx="268" cy="202" rx="14" ry="26" fill="#E0A24E" transform="rotate(16 268 202)"/>
+    <ellipse cx="332" cy="202" rx="14" ry="26" fill="#E0A24E" transform="rotate(-16 332 202)"/>
+    <circle cx="300" cy="206" r="36" fill="#F6C875"/>
+    <ellipse cx="300" cy="220" rx="16" ry="12" fill="#FFF3DC"/>
+    <circle cx="286" cy="202" r="4.6" fill="#3D2B1F"/>
+    <circle cx="314" cy="202" r="4.6" fill="#3D2B1F"/>
+    <circle cx="287.6" cy="200.4" r="1.6" fill="#FFFFFF"/>
+    <circle cx="315.6" cy="200.4" r="1.6" fill="#FFFFFF"/>
+    <ellipse cx="300" cy="215" rx="6" ry="4.6" fill="#5B4030"/>
+    <path d="M292,226 Q296,231 300,226 Q304,231 308,226" fill="none" stroke="#3D2B1F" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="274" cy="216" rx="7.5" ry="4.8" fill="#F9A8A0" opacity="0.8"/>
+    <ellipse cx="326" cy="216" rx="7.5" ry="4.8" fill="#F9A8A0" opacity="0.8"/>
+  </g>
+
+  <!-- 摊开的手账本 -->
+  <path d="M56,268 Q148,240 240,262 Q332,240 424,268 L424,392 Q332,366 240,386 Q148,366 56,392 Z" fill="url(#coverG)"/>
+  <path d="M68,260 Q152,234 240,254 Q328,234 412,260 L412,378 Q328,354 240,372 Q152,354 68,378 Z" fill="url(#pageG)"/>
+  <path d="M240,254 L240,372" stroke="#E4D3AC" stroke-width="4" stroke-linecap="round"/>
+  <g stroke="#E8C9A8" stroke-width="4.5" stroke-linecap="round" opacity="0.85" fill="none">
+    <path d="M96,282 Q152,266 212,276"/>
+    <path d="M96,306 Q152,290 212,300"/>
+    <path d="M96,330 Q152,314 212,324"/>
+    <path d="M268,276 Q328,266 384,282"/>
+    <path d="M268,300 Q328,290 384,306"/>
+    <path d="M268,324 Q328,314 384,330"/>
+  </g>
+  <!-- 书签带 -->
+  <path d="M356,246 L380,252 L380,300 L368,288 L356,300 Z" fill="#E8604C"/>
+  <path d="M388,252 L410,258 L410,296 L399,286 L388,296 Z" fill="#FFC93C"/>
+  <!-- 猫爪压页 -->
+  <ellipse cx="150" cy="262" rx="15" ry="11" fill="#FDF3E3"/>
+  <path d="M142,256 L142,264 M150,254 L150,262 M158,256 L158,264" stroke="#E4C491" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="332" cy="262" rx="15" ry="11" fill="#F6C875"/>
+  <path d="M324,256 L324,264 M332,254 L332,262 M340,256 L340,264" stroke="#D99A45" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- 铅笔 -->
+  <g transform="rotate(32 392 340)">
+    <rect x="383" y="272" width="18" height="66" rx="4" fill="#FFC93C"/>
+    <rect x="383" y="272" width="6" height="66" fill="#F5A623"/>
+    <path d="M383,338 L392,360 L401,338 Z" fill="#F7DFA6"/>
+    <path d="M388.5,352 L392,360 L395.5,352 Z" fill="#3D2B1F"/>
+    <rect x="383" y="262" width="18" height="12" rx="4" fill="#F7A8B8"/>
+    <rect x="383" y="272" width="18" height="5" fill="#C6CFDB"/>
+  </g>
+
+  <!-- 热牛奶杯 -->
+  <g>
+    <path d="M96,368 q6,-12 0,-22 M118,368 q6,-12 0,-22" fill="none" stroke="#C6CFDB" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+    <path d="M72,376 L142,376 L136,424 Q134,438 120,438 L94,438 Q80,438 78,424 Z" fill="url(#mugG)"/>
+    <ellipse cx="107" cy="376" rx="35" ry="8" fill="#FFF3DC"/>
+    <ellipse cx="107" cy="375" rx="28" ry="6" fill="#F7DFA6"/>
+    <path d="M142,388 q24,2 20,18 q-3,14 -24,13" fill="none" stroke="#E87A92" stroke-width="8" stroke-linecap="round"/>
+    <path d="M107,402 c-7,-8 -20,-2 -20,7 c0,8 11,13 20,20 c9,-7 20,-12 20,-20 c0,-9 -13,-15 -20,-7 Z" fill="#FFFFFF" opacity="0.92"/>
+  </g>
+</svg>
