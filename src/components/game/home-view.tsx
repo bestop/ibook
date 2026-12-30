@@ -366,21 +366,21 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
         <motion.section
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="home-banner relative overflow-hidden rounded-[2rem] p-5 shadow-[0_28px_56px_rgba(13,47,51,0.32)] sm:p-8"
+          className="home-banner relative overflow-hidden rounded-[2rem] p-5 shadow-[0_28px_56px_rgba(176,138,79,0.20)] sm:p-8"
         >
           <div className="flex items-center gap-3">
             <div className="min-w-0 flex-1">
               {/* 日期行：手账扉页的日期钢笔字 */}
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.24em] text-apricot-300/90">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.24em] text-[#B08A4F]">
                 {heroDateLine(today)}
               </p>
               <div className="mt-1 flex items-center gap-2.5">
                 <IconChip tone="sky" size="lg" round className="hidden sm:inline-flex">🏝️</IconChip>
                 <div className="min-w-0">
-                  <h1 className="truncate text-2xl font-black leading-tight tracking-tight text-white sm:text-4xl">
+                  <h1 className="truncate text-2xl font-black leading-tight tracking-tight text-[#2B2118] sm:text-4xl">
                     {heroGreeting(today.getHours())}，{user?.nickname ?? '小岛民'}
                   </h1>
-                  <p className="mt-1 truncate text-xs font-semibold text-white/65 sm:mt-1.5 sm:text-sm">
+                  <p className="mt-1 truncate text-xs font-semibold text-[#8A7557] sm:mt-1.5 sm:text-sm">
                     {pet ? `每一次努力，都陪 ${pet.name} 一起成长` : '每一座小岛，都藏着新惊喜'}
                   </p>
                 </div>
@@ -388,16 +388,16 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
 
               {/* 成长简报行：今日时长/星星/连续天数，信息从伙伴卡上提一层 */}
               <div className="mt-4 flex flex-wrap items-center gap-2">
-                <span className="flex items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-extrabold text-white ring-1 ring-white/15 backdrop-blur-sm">
+                <span className="flex items-center gap-1 rounded-full bg-white/80 px-3 py-1.5 text-[11px] font-extrabold text-[#7D5527] ring-1 ring-[#E7D9BC] shadow-[0_4px_12px_rgba(176,138,79,0.10)]">
                   ⏱ 今日 {minutes} 分钟
                 </span>
-                <span className="flex items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-extrabold text-white ring-1 ring-white/15 backdrop-blur-sm">
+                <span className="flex items-center gap-1 rounded-full bg-white/80 px-3 py-1.5 text-[11px] font-extrabold text-[#7D5527] ring-1 ring-[#E7D9BC] shadow-[0_4px_12px_rgba(176,138,79,0.10)]">
                   ⭐ {stars} 颗星星
                 </span>
-                <span className="flex items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-extrabold text-white ring-1 ring-white/15 backdrop-blur-sm">
+                <span className="flex items-center gap-1 rounded-full bg-white/80 px-3 py-1.5 text-[11px] font-extrabold text-[#7D5527] ring-1 ring-[#E7D9BC] shadow-[0_4px_12px_rgba(176,138,79,0.10)]">
                   🔥 连续 {streak} 天
                 </span>
-                <span className="flex items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-extrabold text-white ring-1 ring-white/15 backdrop-blur-sm">
+                <span className="flex items-center gap-1 rounded-full bg-white/80 px-3 py-1.5 text-[11px] font-extrabold text-[#7D5527] ring-1 ring-[#E7D9BC] shadow-[0_4px_12px_rgba(176,138,79,0.10)]">
                   🪙 {coins} 金币
                 </span>
               </div>
@@ -410,7 +410,7 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
                   <motion.div
                     animate={{ y: [0, -6, 0] }}
                     transition={{ repeat: Infinity, duration: 3.2, ease: 'easeInOut' }}
-                    className="drop-shadow-[0_16px_20px_rgba(0,0,0,0.35)]"
+                    className="drop-shadow-[0_16px_20px_rgba(176,138,79,0.30)]"
                   >
                     <PetAvatar kind={pet.kind} stage={petStageIndexOf(petProg.level)} size={116} />
                   </motion.div>
@@ -440,7 +440,7 @@ export default function HomeView({ onSelectSubject, onOpenAnalytics, onOpenKmap,
                     width={104}
                     height={104}
                     draggable={false}
-                    className="block h-[104px] w-[104px] rounded-[2rem] bg-white/95 p-1.5 shadow-[0_18px_36px_rgba(0,0,0,0.35)] ring-1 ring-white/40 sm:h-[132px] sm:w-[132px]"
+                    className="block h-[104px] w-[104px] rounded-[2rem] bg-white/95 p-1.5 shadow-[0_18px_36px_rgba(176,138,79,0.28)] ring-1 ring-white/70 sm:h-[132px] sm:w-[132px]"
                   />
                 </motion.div>
               )}

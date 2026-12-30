@@ -62,14 +62,15 @@ html {
   background-attachment: fixed;
 }
 
-/* 首页横幅（2026-12-30 高级改版）：深海青渐变 + 金色辉光 + 等高线海图纹，
-   作为整页的深色锚点，与冷白卡片区形成明暗层次 */
+/* 首页横幅（浅色高级版）：奶油象牙渐变 + 金色辉光 + 淡等高线海图纹，
+   深墨标题 + 白色玻璃统计胶囊，与冷白卡片区同族但更暖更亮 */
 .home-banner {
   background:
-    radial-gradient(circle at 88% 12%, rgba(231, 179, 101, 0.38) 0, rgba(231, 179, 101, 0) 42%),
-    radial-gradient(circle at 6% 108%, rgba(94, 200, 184, 0.30) 0, rgba(94, 200, 184, 0) 46%),
-    repeating-radial-gradient(circle at 92% -30%, rgba(255, 255, 255, 0.055) 0 1.5px, rgba(255, 255, 255, 0) 1.5px 34px),
-    linear-gradient(118deg, #0d2f33 0%, #12454a 46%, #17635c 100%);
+    radial-gradient(circle at 88% 8%, rgba(231, 179, 101, 0.42) 0, rgba(231, 179, 101, 0) 44%),
+    radial-gradient(circle at 4% 112%, rgba(147, 197, 181, 0.34) 0, rgba(147, 197, 181, 0) 48%),
+    repeating-radial-gradient(circle at 94% -34%, rgba(176, 138, 79, 0.10) 0 1.5px, rgba(176, 138, 79, 0) 1.5px 36px),
+    linear-gradient(118deg, #fffaf0 0%, #fdf3dd 48%, #f9e8c6 100%);
+  border: 1px solid rgba(176, 138, 79, 0.16);
 }
 
 /* 区块眉题：小字距大写英文 + 金色短线，编辑式排版层级 */
