@@ -218,24 +218,27 @@ html {
     justify-content: center;
     flex-shrink: 0;
     box-sizing: border-box;
-    border-radius: 30%;
+    border-radius: 32%;
     line-height: 1;
-    background: var(--ico-bg, var(--dl-mist-pale));
+    background: linear-gradient(155deg, #ffffff 0%, var(--ico-bg, var(--dl-mist-pale)) 42%, var(--ico-bg2, var(--ico-bg, var(--dl-mist-pale))) 100%);
     box-shadow:
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
-      inset 0 -3px 0 rgba(0, 0, 0, 0.055),
-      0 3px 0 var(--ico-edge, var(--dl-mist-deep));
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.9),
+      inset 0 -6px 10px rgba(255, 255, 255, 0.35),
+      0 6px 14px var(--ico-shadow, rgba(58, 82, 102, 0.16)),
+      0 1.5px 4px rgba(20, 52, 58, 0.08);
+    outline: 1px solid rgba(255, 255, 255, 0.65);
+    outline-offset: -1px;
   }
-  /* 光泽面：顶部弧形高光，轻微拟物但不油腻 */
+  /* 顶部弧形高光：玻璃面反光，克制不油腻 */
   .ico-chip::before {
     content: '';
     position: absolute;
-    left: 12%;
-    right: 12%;
-    top: 8%;
-    height: 34%;
+    left: 14%;
+    right: 14%;
+    top: 7%;
+    height: 30%;
     border-radius: 999px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0));
     pointer-events: none;
   }
   .ico-chip-glyph {
@@ -244,36 +247,25 @@ html {
     display: block;
     line-height: 1;
     font-size: inherit;
+    filter: drop-shadow(0 2px 2px rgba(20, 52, 58, 0.18));
   }
   .ico-round { border-radius: 50%; }
   /* 尺寸档：xs 角标 / sm 行内胶囊 / md 导航与标题 / lg 贴片 / xl 英雄 */
-  .ico-xs {
-    width: 24px; height: 24px; font-size: 14px;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -2px 0 rgba(0,0,0,.055), 0 2px 0 var(--ico-edge, var(--dl-mist-deep));
-  }
-  .ico-sm {
-    width: 30px; height: 30px; font-size: 18px;
-    box-shadow: inset 0 1.5px 0 rgba(255,255,255,.65), inset 0 -2px 0 rgba(0,0,0,.055), 0 2px 0 var(--ico-edge, var(--dl-mist-deep));
-  }
-  .ico-md { width: 36px; height: 36px; font-size: 22px; }
-  .ico-lg {
-    width: 60px; height: 60px; font-size: 36px;
-    box-shadow: inset 0 2px 0 rgba(255,255,255,.65), inset 0 -3px 0 rgba(0,0,0,.055), 0 4px 0 var(--ico-edge, var(--dl-mist-deep));
-  }
-  .ico-xl {
-    width: 96px; height: 96px; font-size: 58px;
-    box-shadow: inset 0 3px 0 rgba(255,255,255,.6), inset 0 -4px 0 rgba(0,0,0,.055), 0 5px 0 var(--ico-edge, var(--dl-mist-deep));
-  }
-  /* 色调：彩色扁平 = 浅彩底 + 同系饱和底边（多邻国官方色系派生） */
-  .ico-green { --ico-bg: #E3EDF4; --ico-edge: #6B8DAB; }
-  .ico-amber { --ico-bg: #FAECD2; --ico-edge: #D99C48; }
-  .ico-orange { --ico-bg: #FBE8CB; --ico-edge: #C08A3E; }
-  .ico-red { --ico-bg: #FAE0DB; --ico-edge: #C26A5E; }
-  .ico-pink { --ico-bg: #FAE5E8; --ico-edge: #D27B8B; }
-  .ico-sky { --ico-bg: #E3EDF4; --ico-edge: #7495B2; }
-  .ico-violet { --ico-bg: #EDE7F4; --ico-edge: #9A7FB6; }
-  .ico-teal { --ico-bg: #DCEBE1; --ico-edge: #649878; }
-  .ico-gray { --ico-bg: #F1F4F8; --ico-edge: #C6CFDB; }
+  .ico-xs { width: 24px; height: 24px; font-size: 14px; }
+  .ico-sm { width: 30px; height: 30px; font-size: 17px; }
+  .ico-md { width: 38px; height: 38px; font-size: 21px; }
+  .ico-lg { width: 60px; height: 60px; font-size: 34px; }
+  .ico-xl { width: 96px; height: 96px; font-size: 54px; }
+  /* 色调：浅彩渐变底 + 同系柔影（与浅色高级版首页同族） */
+  .ico-green { --ico-bg: #DFF2E4; --ico-bg2: #BFE6CC; --ico-shadow: rgba(80, 160, 110, 0.28); }
+  .ico-amber { --ico-bg: #FCEFD2; --ico-bg2: #F7DFA6; --ico-shadow: rgba(217, 156, 72, 0.30); }
+  .ico-orange { --ico-bg: #FDEBD2; --ico-bg2: #FAD9AC; --ico-shadow: rgba(216, 145, 60, 0.30); }
+  .ico-red { --ico-bg: #FBE3DE; --ico-bg2: #F6C8BF; --ico-shadow: rgba(208, 117, 102, 0.30); }
+  .ico-pink { --ico-bg: #FCE7EC; --ico-bg2: #F8CDD8; --ico-shadow: rgba(210, 123, 139, 0.30); }
+  .ico-sky { --ico-bg: #E1EEF8; --ico-bg2: #C3DDF2; --ico-shadow: rgba(107, 141, 171, 0.30); }
+  .ico-violet { --ico-bg: #EEE8F7; --ico-bg2: #DACDF0; --ico-shadow: rgba(154, 127, 182, 0.30); }
+  .ico-teal { --ico-bg: #DDF0E9; --ico-bg2: #BCE3D4; --ico-shadow: rgba(84, 160, 140, 0.30); }
+  .ico-gray { --ico-bg: #F1F4F8; --ico-bg2: #E1E8F0; --ico-shadow: rgba(120, 140, 165, 0.24); }
   /* 通用光泽材质：任意彩色胶囊加顶部高光 + 底部收影（不动布局与字色） */
   .gloss-pill {
     box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 0 rgba(0, 0, 0, 0.06);

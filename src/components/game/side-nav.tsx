@@ -14,6 +14,7 @@
 import { GRADE_LABELS } from '@/components/game/textbook-picker'
 import { useGame } from '@/lib/game'
 import PetAvatar from '@/components/game/pet-avatar'
+import IconChip, { type IconTone } from '@/components/game/icon-chip'
 import type { PetKind } from '@/lib/pet'
 import { sfx } from '@/lib/sound'
 
@@ -39,17 +40,17 @@ interface SideNavProps {
   petStage: number | null
 }
 
-const MENU: { key: SideNavKey; emoji: string; label: string }[] = [
-  { key: 'home', emoji: '🏠', label: '学习首页' },
-  { key: 'map', emoji: '🏰', label: '同步学习' },
-  { key: 'wrongbook', emoji: '🎯', label: '智能错题本' },
-  { key: 'variant', emoji: '🔬', label: '举一反三' },
-  { key: 'kmap', emoji: '🗺️', label: '知识地图' },
-  { key: 'analytics', emoji: '📊', label: '学情分析' },
-  { key: 'achievements', emoji: '🏅', label: '成就墙' },
-  { key: 'rewards', emoji: '🎁', label: '礼物屋' },
-  { key: 'pet', emoji: '🐾', label: '我的宠物' },
-  { key: 'settings', emoji: '⚙️', label: '偏好设置' },
+const MENU: { key: SideNavKey; emoji: string; label: string; tone: IconTone }[] = [
+  { key: 'home', emoji: '🏠', label: '学习首页', tone: 'amber' },
+  { key: 'map', emoji: '🏰', label: '同步学习', tone: 'sky' },
+  { key: 'wrongbook', emoji: '🎯', label: '智能错题本', tone: 'red' },
+  { key: 'variant', emoji: '🔬', label: '举一反三', tone: 'violet' },
+  { key: 'kmap', emoji: '🗺️', label: '知识地图', tone: 'teal' },
+  { key: 'analytics', emoji: '📊', label: '学情分析', tone: 'sky' },
+  { key: 'achievements', emoji: '🏅', label: '成就墙', tone: 'amber' },
+  { key: 'rewards', emoji: '🎁', label: '礼物屋', tone: 'pink' },
+  { key: 'pet', emoji: '🐾', label: '我的宠物', tone: 'orange' },
+  { key: 'settings', emoji: '⚙️', label: '偏好设置', tone: 'gray' },
 ]
 
 export default function SideNav({ active, onNavigate, wrongCount, user, onOpenAccount, petKind, petStage }: SideNavProps) {
@@ -60,7 +61,7 @@ export default function SideNav({ active, onNavigate, wrongCount, user, onOpenAc
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-[#E4EBF5] bg-[#F3F7FC] text-[#3E4A5C] lg:flex">
       {/* 品牌区（参考图同构：学习帽 + 站名） */}
       <div className="mx-3 mt-4 mb-2 flex items-center gap-2.5 rounded-2xl bg-white px-3 py-2.5 shadow-[0_2px_10px_rgba(58,82,102,0.06)] ring-1 ring-[#E4EBF5]">
-        <span className="text-2xl leading-none">🎓</span>
+        <IconChip tone="amber" size="md">🎓</IconChip>
         <div className="min-w-0">
           <p className="truncate text-sm font-black leading-tight text-[#2E3A4E]">童学冒险岛</p>
           <p className="truncate text-[11px] font-bold text-[#8A9BB3]">一至六年级 · 语数英闯关</p>
@@ -76,7 +77,7 @@ export default function SideNav({ active, onNavigate, wrongCount, user, onOpenAc
         className="mx-3 mb-2 flex items-center gap-2.5 rounded-2xl bg-white/80 p-2.5 text-left ring-1 ring-[#E4EBF5] transition-colors hover:bg-white"
         title="账号与云端同步"
       >
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FDF1EE] text-xl">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FDF1EE] to-[#F8DCD4] text-xl shadow-[0_4px_10px_rgba(208,117,102,0.22)] ring-2 ring-white">
           {user?.avatar ?? '🧒'}
         </span>
         <span className="min-w-0 flex-1">
@@ -106,7 +107,7 @@ export default function SideNav({ active, onNavigate, wrongCount, user, onOpenAc
                   : 'text-[#52627A] hover:bg-white hover:text-[#3E4A5C]'
               }`}
             >
-              <span className="w-6 text-center text-lg leading-none">{item.emoji}</span>
+              <IconChip tone={item.tone} size="sm" className={isActive ? 'scale-110' : 'opacity-90'}>{item.emoji}</IconChip>
               <span className="min-w-0 flex-1 text-left">{item.label}</span>
               {item.key === 'wrongbook' && wrongCount > 0 && (
                 <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-coral-500 px-1.5 text-[10px] font-black leading-none text-white ring-2 ring-[#D6E6FD]">
