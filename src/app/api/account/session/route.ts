@@ -15,6 +15,12 @@ export async function POST(req: NextRequest) {
 
   const owned = await accountOwned(body.uid)
   const authInfo = await auth(req)
+  // 无令牌开通只允许本机降级身份 gid-：微信/网页账号（w1_/wu_）被吊销全部令牌后
+  // 不得凭 uid 重新领取（uid 本人设备上就有，吊销将形同虚设、且绕过网页密码），
+  // 必须走微信登录/用户名密码/绑定码回来
+  if (!authInfo && !body.uid.startsWith('gid-')) {
+    return NextResponse.json({ error: 'account_taken' }, { status: 403 })
+  }
   if (owned && !authInfo) return NextResponse.json({ error: 'account_taken' }, { status: 403 })
   if (authInfo && authInfo.uid !== body.uid) return NextResponse.json({ error: 'token_mismatch' }, { status: 403 })
 

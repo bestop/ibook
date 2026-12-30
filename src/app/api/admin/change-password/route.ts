@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic'
 
 export async function POST(req: NextRequest) {
   if (!sameOriginOk(req)) return NextResponse.json({ error: 'bad_origin' }, { status: 403 })
-  const r = await requireAdmin(req)
+  const r = await requireAdmin(req, { allowMustChange: true })
   if ('denied' in r) return r.denied
   const body = (await req.json().catch(() => null)) as { oldPassword?: unknown; newPassword?: unknown } | null
   const oldPassword = body ? passwordOk(body.oldPassword) : null

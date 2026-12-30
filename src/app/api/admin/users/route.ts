@@ -39,7 +39,10 @@ export async function GET(req: NextRequest) {
 
   // 页内聚合：活跃令牌数 + 存档元信息（两表 groupBy/findMany，避免逐行 N+1）
   const uids = rows.map((p) => p.uid)
-  const [tokenGroups, saves] = uids.length
+  const [tokenGroups, saves]: [
+    Array<{ uid: string; _count: { _all: number } }>,
+    Array<{ uid: string; rev: number; savedAt: Date }>,
+  ] = uids.length
     ? await Promise.all([
         db.authToken.groupBy({
           by: ['uid'],

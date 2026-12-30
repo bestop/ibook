@@ -224,7 +224,7 @@ export default function WrongBook({ onStartReview, onOpenVariant, onBack }: Wron
               className="rounded-2xl border-2 border-gray-200 bg-white p-4"
             >
               <div className="mb-1.5 flex flex-wrap items-center gap-2">
-                <span className={`rounded-md px-1.5 py-0.5 text-[11px] font-black ${SUBJECT_BADGE[subj.id]}`}>
+                <span className={`rounded-md px-1.5 py-0.5 text-[11px] font-black ${SUBJECT_BADGE[subj.id as keyof typeof SUBJECT_BADGE] ?? 'bg-mist-100 text-mist-700'}`}>
                   {subj.emoji} {subj.name}·{subj.badge ?? subj.grade.slice(0, 2)}
                 </span>
                 <span className="rounded-md bg-apricot-100 px-1.5 py-0.5 text-[11px] font-black text-apricot-700">{q.tag}</span>

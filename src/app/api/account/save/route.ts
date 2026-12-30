@@ -29,9 +29,11 @@ export async function PUT(req: NextRequest) {
   const data = body ? saveDataOk(body.state) : null
   if (!data) return NextResponse.json({ error: 'bad_payload' }, { status: 400 })
 
-  const prev = await db.cloudSave.findUnique({ where: { uid: authInfo.uid } })
-  const row = prev
-    ? await db.cloudSave.update({ where: { uid: authInfo.uid }, data: { data, platform, rev: { increment: 1 } } })
-    : await db.cloudSave.create({ data: { uid: authInfo.uid, data, platform, rev: 1 } })
+  // upsert 消首次并发上传的查-建竞态（双端同时首传曾直接 500）
+  const row = await db.cloudSave.upsert({
+    where: { uid: authInfo.uid },
+    create: { uid: authInfo.uid, data, platform, rev: 1 },
+    update: { data, platform, rev: { increment: 1 } },
+  })
   return NextResponse.json({ rev: row.rev, savedAt: row.savedAt.toISOString() })
 }

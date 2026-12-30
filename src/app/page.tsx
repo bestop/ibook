@@ -154,7 +154,7 @@ export default function Home() {
         name: 'quiz',
         mode: 'level',
         levelId: unitId,
-        title: `${unit?.name}·${unit?.title}` || '',
+        title: unit ? `${unit.name}·${unit.title}` : '闯关挑战',
         emoji: subjectData.emoji,
         items: buildLevelQuestions(subject, unitId),
       })
@@ -203,7 +203,7 @@ export default function Home() {
       name: 'quiz',
       mode: 'level',
       levelId: unitId,
-      title: `${unit?.name}·${unit?.title}` || '',
+      title: unit ? `${unit.name}·${unit.title}` : '闯关挑战',
       emoji: subjectData.emoji,
       items: buildLevelQuestions(subjectId, unitId),
     })

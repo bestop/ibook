@@ -6,7 +6,7 @@ import { requireAdmin } from '@/lib/admin-server'
 export const dynamic = 'force-dynamic'
 
 export async function GET(req: NextRequest) {
-  const r = await requireAdmin(req)
+  const r = await requireAdmin(req, { allowMustChange: true })
   if ('denied' in r) return r.denied
-  return NextResponse.json({ id: r.session.id, username: r.session.username, role: r.session.role })
+  return NextResponse.json({ id: r.session.id, username: r.session.username, role: r.session.role, mustChange: r.session.mustChange })
 }

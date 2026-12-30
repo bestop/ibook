@@ -1,12 +1,12 @@
 // 初始管理员播种：`npx prisma db seed`（package.json prisma.seed 已配置）
 //
 // 行为（幂等，可重复执行）：
-//   - 不存在用户名 admin → 创建初始管理员：角色 admin、mustChange=true（首登强制改密）；
-//     密码取环境变量 ADMIN_INITIAL_PASSWORD（≥6 位），未设置时用默认值 admin123456；
+//   - 不存在用户名 admin → 创建初始管理员：角色 admin、mustChange=true（首登强制改密，服务端强制）；
+//     密码取环境变量 ADMIN_INITIAL_PASSWORD（6-32 位），未设置时随机生成并在日志打印一次；
 //   - 已存在 admin → 仅确保 role=admin（密码与 mustChange 一律不动，不覆盖线上已改密码）。
 //
-// 安全说明：默认密码仅供首登引导，登录后页面会强制走「修改密码」；生产建议
-// 通过环境变量 ADMIN_INITIAL_PASSWORD 指定初始密码，首登后立即更换。
+// 安全说明：不再使用公开默认口令（admin123456 全网可知，首登改密前窗口即被接管）；
+// 未设环境变量时随机生成，务必保存日志里打印的那一次，首登后立即更换。
 import { PrismaClient } from '@prisma/client'
 import { randomBytes, scryptSync } from 'crypto'
 
@@ -31,7 +31,7 @@ async function main() {
     }
     return
   }
-  const initialPassword = process.env.ADMIN_INITIAL_PASSWORD || 'admin123456'
+  const initialPassword = process.env.ADMIN_INITIAL_PASSWORD || randomBytes(9).toString('base64url')
   if (initialPassword.length < 6 || initialPassword.length > 32) {
     throw new Error('ADMIN_INITIAL_PASSWORD 需为 6-32 位')
   }
@@ -47,7 +47,9 @@ async function main() {
   const fromEnv = !!process.env.ADMIN_INITIAL_PASSWORD
   console.log(
     `[seed] 初始管理员创建成功：用户名 admin，角色 admin（首登强制改密）。` +
-      `初始密码来自${fromEnv ? '环境变量 ADMIN_INITIAL_PASSWORD' : '默认值 admin123456（未设 ADMIN_INITIAL_PASSWORD）'}，首登后请立即修改。`
+      (fromEnv
+        ? '初始密码来自环境变量 ADMIN_INITIAL_PASSWORD，首登后请立即修改。'
+        : `随机初始密码（仅打印这一次，请立即保存）：${initialPassword}`)
   )
 }
 

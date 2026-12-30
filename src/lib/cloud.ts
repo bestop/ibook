@@ -99,10 +99,30 @@ function setProfile(p: CloudProfile | null) {
   emitUIChange()
 }
 
-// 最近一次成功上传的服务端时间（ISO），供 UI 展示与对齐比较
+// 最近一次成功上传的服务端时间（ISO），供 UI 展示与对齐比较。
+// 必须按 uid 隔离：换账号后沿用上一账号的游标会误判 in-sync 不拉取，
+// 随后自动同步把上一账号的本地进度写进新账号云端（串档覆盖）。
+function lastPushKey(): string {
+  const uid = cloudProfile()?.uid
+  return uid ? `${LASTPUSH_KEY}:${uid}` : LASTPUSH_KEY
+}
+
 function lastPush(): string {
   try {
-    return localStorage.getItem(LASTPUSH_KEY) || ''
+    const key = lastPushKey()
+    const v = localStorage.getItem(key)
+    if (v) return v
+    // 旧版单键迁移：仅当当前已有登录资料时把旧游标认领给当前账号并删旧键，
+    // 之后换账号各自独立，不再串档
+    if (key !== LASTPUSH_KEY) {
+      const legacy = localStorage.getItem(LASTPUSH_KEY)
+      if (legacy) {
+        localStorage.setItem(key, legacy)
+        localStorage.removeItem(LASTPUSH_KEY)
+        return legacy
+      }
+    }
+    return ''
   } catch (e) {
     return ''
   }
@@ -110,7 +130,7 @@ function lastPush(): string {
 
 function setLastPush(iso: string) {
   try {
-    if (iso) localStorage.setItem(LASTPUSH_KEY, iso)
+    if (iso) localStorage.setItem(lastPushKey(), iso)
   } catch (e) {
     /* ignore */
   }
@@ -580,9 +600,15 @@ export function applyCanonical(payload: CloudSavePayload): boolean {
 
 let applying = false // 恢复应用引发的 store 变更不回环上传
 let uploading = false
+let uploadAgain = false // 上传在途时又有变更：结束后补传一轮，不丢
+let aligning = false // 启动对齐未完成前不自动上传，防本地旧档抢先覆盖云端新档
 
 async function uploadNow(keepalive = false): Promise<boolean> {
-  if (uploading || !cloudToken()) return false
+  if (!cloudToken()) return false
+  if (uploading) {
+    uploadAgain = true
+    return false
+  }
   uploading = true
   try {
     const body = JSON.stringify(toCanonical(useGame.getState()))
@@ -597,6 +623,10 @@ async function uploadNow(keepalive = false): Promise<boolean> {
     return false
   } finally {
     uploading = false
+    if (uploadAgain) {
+      uploadAgain = false
+      void uploadNow(keepalive)
+    }
   }
 }
 
@@ -614,6 +644,7 @@ export type AlignResult = 'pulled' | 'pushed' | 'in-sync' | 'off' | 'error'
 // 启动对齐（规则见文件头注释）：登录态下拉取/推送一次
 export async function alignCloud(): Promise<AlignResult> {
   if (!cloudToken()) return 'off'
+  aligning = true
   try {
     const cloud = await fetchCloudSave()
     if (cloud === null) return 'error'
@@ -636,6 +667,8 @@ export async function alignCloud(): Promise<AlignResult> {
     return 'in-sync'
   } catch (e) {
     return 'error'
+  } finally {
+    aligning = false
   }
 }
 
@@ -648,7 +681,7 @@ export async function pushCloudNow(): Promise<boolean> {
 export function startAutoSync(): () => void {
   let timer: ReturnType<typeof setTimeout> | null = null
   const unsub = useGame.subscribe(() => {
-    if (applying || !cloudToken()) return
+    if (applying || aligning || !cloudToken()) return
     if (timer) clearTimeout(timer)
     timer = setTimeout(() => {
       timer = null

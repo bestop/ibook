@@ -54,8 +54,9 @@ if [ ! -f .env ]; then
   say "管理后台会话密钥：随机 32 字节 hex（回车=自动生成）；泄露=任何人可伪造管理员登录"
   ADMIN_SECRET_GEN=$(od -An -tx1 -N32 /dev/urandom 2>/dev/null | tr -d ' \n')
   ask "ADMIN_SESSION_SECRET" "${ADMIN_SECRET_GEN:-change-me-random-32byte-hex}" ADMIN_SECRET_IN
-  say "初始管理员密码：播种 admin 账号用（6-32 位；回车=admin123456，首登强制改密）"
-  ask "ADMIN_INITIAL_PASSWORD" "admin123456" ADMIN_PW_IN
+  say "初始管理员密码：播种 admin 账号用（6-32 位；回车=随机生成并显示，首登强制改密）"
+  ADMIN_PW_GEN=$(od -An -tx1 -N6 /dev/urandom 2>/dev/null | tr -d ' \n')
+  ask "ADMIN_INITIAL_PASSWORD" "${ADMIN_PW_GEN:-change-me-please}" ADMIN_PW_IN
 
   sed -i "s|^DATABASE_URL=.*|DATABASE_URL=${DB_URL}|" .env
   sed -i "s|^DIRECT_URL=.*|DIRECT_URL=${DB_DIRECT}|" .env

@@ -4,7 +4,7 @@ import ts from 'typescript'
 import { readFileSync } from 'fs'
 import path from 'path'
 
-const ROOT = '/home/z/my-project/ibook-web'
+const ROOT = path.resolve(import.meta.dirname, '..')
 const GROUPS = [
   ['bank-chinese6b', 'bank-chinese54b'],
   ['bank-math6rjb', 'bank-math54b', 'bank-math6bsb', 'bank-math6sjb'],

@@ -14,7 +14,7 @@
 //   - 令牌不设过期，退出登录吊销；账号「先到先得」——已有活跃令牌的账号
 //     不能被无令牌请求重新开通（防陌生设备顶号），绑定码与网页账号密码是跨设备入口。
 import { NextRequest } from 'next/server'
-import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'crypto'
+import { createHash, randomBytes, randomInt, scryptSync, timingSafeEqual } from 'crypto'
 import { Prisma } from '@prisma/client'
 import { db } from '@/lib/db'
 
@@ -47,11 +47,13 @@ export async function auth(req: NextRequest): Promise<{ uid: string; platform: s
   if (!m) return null
   const row = await db.authToken.findUnique({ where: { token: m[1] } })
   if (!row || row.revoked) return null
-  // 滑动续期失败不影响本次请求（仅统计用途）
-  try {
-    await db.authToken.update({ where: { token: row.token }, data: { lastSeenAt: new Date() } })
-  } catch (e) {
-    /* ignore */
+  // lastSeenAt 仅统计用途：距上次活跃超过 1 小时才写，避免每请求一次写放大
+  if (Date.now() - row.lastSeenAt.getTime() > 60 * 60 * 1000) {
+    try {
+      await db.authToken.update({ where: { token: row.token }, data: { lastSeenAt: new Date() } })
+    } catch (e) {
+      /* ignore */
+    }
   }
   return { uid: row.uid, platform: row.platform }
 }
@@ -60,14 +62,13 @@ export async function auth(req: NextRequest): Promise<{ uid: string; platform: s
 
 // 开通账号（不存在则创建；存在则仅在显式给昵称时更新资料）
 export async function ensurePlayer(uid: string, source: 'wechat' | 'local', patch?: { nickname?: string }): Promise<void> {
-  const exist = await db.player.findUnique({ where: { uid } })
-  if (exist) {
-    if (patch && typeof patch.nickname === 'string' && patch.nickname && patch.nickname !== exist.nickname) {
-      await db.player.update({ where: { uid }, data: { nickname: patch.nickname } })
-    }
-    return
-  }
-  await db.player.create({ data: { uid, source, nickname: patch?.nickname || null } })
+  // upsert 消并发首登的查-建竞态（双请求同时 create 会 P2002 500）
+  const nickname = patch && typeof patch.nickname === 'string' && patch.nickname ? patch.nickname : undefined
+  await db.player.upsert({
+    where: { uid },
+    create: { uid, source, nickname: nickname || null },
+    update: nickname ? { nickname } : {},
+  })
 }
 
 // 对外资料视图（昵称跨端同步；avatar 为网页端 emoji，小程序不用；
@@ -96,7 +97,7 @@ export async function createPairCode(uid: string): Promise<{ code: string; expir
   await db.pairCode.deleteMany({ where: { uid } })
   const expiresAt = new Date(Date.now() + PAIR_TTL_MS)
   for (let i = 0; i < 6; i++) {
-    const code = String(100000 + Math.floor(Math.random() * 900000))
+    const code = String(randomInt(100000, 1000000))
     try {
       await db.pairCode.create({ data: { code, uid, expiresAt } })
       return { code, expiresAt: expiresAt.toISOString() }
@@ -111,8 +112,33 @@ export async function createPairCode(uid: string): Promise<{ code: string; expir
 export async function consumePairCode(code: string): Promise<string | null> {
   const row = await db.pairCode.findUnique({ where: { code } })
   if (!row || row.usedAt || row.expiresAt.getTime() <= Date.now()) return null
-  await db.pairCode.update({ where: { code }, data: { usedAt: new Date() } })
-  return row.uid
+  // 条件更新原子核销：并发 claim 同一码只有一个能把 usedAt 从 null 改掉
+  const out = await db.pairCode.updateMany({
+    where: { code, usedAt: null, expiresAt: { gt: new Date() } },
+    data: { usedAt: new Date() },
+  })
+  return out.count === 1 ? row.uid : null
+}
+
+// 绑定码猜测限速（单实例内存口径，与登录限速同级）：同 IP 10 分钟内失败 10 次锁 10 分钟。
+// 6 位码只有 90 万空间，无限速可在线爆破接管任意活跃绑定码的账号——这是硬门槛不是优化。
+const claimFails = new Map<string, { n: number; until: number }>()
+export function claimLocked(ip: string): boolean {
+  const e = claimFails.get(ip)
+  return !!e && e.until > Date.now()
+}
+export function noteClaimFail(ip: string) {
+  if (claimFails.size > 5000) claimFails.clear() // 防海量 IP 撑内存（粗粒度足够）
+  const e = claimFails.get(ip) || { n: 0, until: 0 }
+  e.n += 1
+  if (e.n >= 10) {
+    e.until = Date.now() + 10 * 60 * 1000
+    e.n = 0
+  }
+  claimFails.set(ip, e)
+}
+export function noteClaimOk(ip: string) {
+  claimFails.delete(ip)
 }
 
 // ---------- 网页登录账号（用户名 + 密码，可选） ----------
@@ -190,7 +216,13 @@ export async function setWebCredentials(uid: string, username: string, password:
 export async function webLogin(username: string, password: string): Promise<{ uid: string } | 'bad'> {
   if (loginLocked(username)) return 'bad'
   const p = await db.player.findUnique({ where: { username } })
-  if (!p || !p.passwordHash || !verifyPassword(password, p.passwordHash)) {
+  if (!p || !p.passwordHash) {
+    // 用户不存在也跑一次等价 scrypt，抹平响应时延防用户名枚举
+    scryptSync(password, randomBytes(16), SCRYPT_KEYLEN)
+    noteLoginFail(username)
+    return 'bad'
+  }
+  if (!verifyPassword(password, p.passwordHash)) {
     noteLoginFail(username)
     return 'bad'
   }
@@ -219,7 +251,7 @@ export function saveDataOk(state: unknown): string | null {
   if (!state || typeof state !== 'object' || Array.isArray(state)) return null
   try {
     const data = JSON.stringify(state)
-    if (data.length > SAVE_MAX_BYTES) return null
+    if (Buffer.byteLength(data, 'utf8') > SAVE_MAX_BYTES) return null // 按字节计，中文字符数口径会放行约 3 倍
     return data
   } catch (e) {
     return null
@@ -282,8 +314,12 @@ export async function confirmQrLogin(token: string, uid: string): Promise<'ok' |
   const row = await db.qrLogin.findUnique({ where: { token } })
   if (!row || row.status !== 'pending') return 'invalid'
   if (row.expiresAt.getTime() <= Date.now()) return 'expired'
-  await db.qrLogin.update({ where: { token }, data: { uid, status: 'confirmed', confirmedAt: new Date() } })
-  return 'ok'
+  // 条件更新原子确认：两个账号并发扫同一码只有一个成功
+  const out = await db.qrLogin.updateMany({
+    where: { token, status: 'pending', expiresAt: { gt: new Date() } },
+    data: { uid, status: 'confirmed', confirmedAt: new Date() },
+  })
+  return out.count === 1 ? 'ok' : 'invalid'
 }
 
 // 网页端轮询：pending → { status: 'pending' }；
@@ -297,10 +333,15 @@ export async function pollQrLogin(token: string): Promise<{
 }> {
   const row = await db.qrLogin.findUnique({ where: { token } })
   if (!row) return { status: 'expired' }
-  if (row.status === 'pending' && row.expiresAt.getTime() <= Date.now()) return { status: 'expired' }
+  if (row.expiresAt.getTime() <= Date.now()) return { status: 'expired' } // confirmed 同样过期，不永久有效
   if (row.status !== 'confirmed' || !row.uid) return { status: row.status === 'used' ? 'expired' : 'pending' }
+  // 先原子核销再发令牌：并发轮询只有一个能领到令牌
+  const out = await db.qrLogin.updateMany({
+    where: { token, status: 'confirmed', expiresAt: { gt: new Date() } },
+    data: { status: 'used' },
+  })
+  if (out.count !== 1) return { status: 'expired' }
   const webToken = await issueToken(row.uid, 'web')
-  await db.qrLogin.update({ where: { token }, data: { status: 'used' } })
   return { status: 'confirmed', uid: row.uid, token: webToken, profile: await publicProfile(row.uid) }
 }
 

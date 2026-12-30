@@ -5,7 +5,7 @@ import ts from 'typescript'
 import { readFileSync } from 'fs'
 import path from 'path'
 
-const ROOT = '/home/z/my-project/ibook-web'
+const ROOT = path.resolve(import.meta.dirname, '..')
 const groupsArg = process.argv.slice(2).find((a) => a.startsWith('--groups='))
 const GROUPS = groupsArg
   ? groupsArg.slice('--groups='.length).split('|').map((s) => s.split(',').map((x) => x.trim()).filter(Boolean)).filter((g) => g.length)

@@ -5,6 +5,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import {
   adminCookieHeader,
+  adminSecretReady,
   adminLoginLocked,
   dbNotReady,
   issueSessionValue,
@@ -24,6 +25,12 @@ export async function POST(req: NextRequest) {
   const password = body ? passwordOk(body.password) : null
   if (!username || !password) return NextResponse.json({ error: 'bad_request' }, { status: 400 })
   if (adminLoginLocked(username)) return NextResponse.json({ error: 'bad_credentials' }, { status: 401 })
+  if (!adminSecretReady()) {
+    return NextResponse.json(
+      { error: 'admin_secret_missing', hint: '生产环境未配置 ADMIN_SESSION_SECRET，后台已拒绝登录；请在部署环境变量中设置随机密钥后重启' },
+      { status: 503 }
+    )
+  }
 
   // 库未就绪（未跑 db push/seed、连不上库）→ 503 + 明确提示，而非 500 被前端误报成密码错误
   let user: Awaited<ReturnType<typeof db.adminUser.findUnique>>

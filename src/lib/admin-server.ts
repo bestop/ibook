@@ -24,6 +24,7 @@ export interface AdminSession {
   id: string
   username: string
   role: AdminRole
+  mustChange: boolean
 }
 
 // ---------- 数据库未就绪识别 ----------
@@ -40,9 +41,15 @@ export function dbNotReady(e: unknown): boolean {
 
 // ---------- 会话签发与校验 ----------
 
-function secret(): string {
-  // 生产未配置时宁可降级也不抛错（家庭自用产品口径），但默认值公开在注释里仅防明文令牌伪造
-  return process.env.ADMIN_SESSION_SECRET || 'tx-adventure-admin-dev-secret'
+function secret(): string | null {
+  if (process.env.ADMIN_SESSION_SECRET) return process.env.ADMIN_SESSION_SECRET
+  // 生产未配置密钥时 fail-closed：不签发、不认任何会话（登录入口返回 503 提示配置），
+  // 绝不用源码里的公开默认值签会话；本地开发才用内置值图省事
+  return process.env.NODE_ENV === 'production' ? null : 'tx-adventure-admin-dev-secret'
+}
+
+export function adminSecretReady(): boolean {
+  return secret() !== null
 }
 
 function b64url(input: string | Buffer): string {
@@ -50,7 +57,9 @@ function b64url(input: string | Buffer): string {
 }
 
 function sign(payload: string): string {
-  return createHmac('sha256', secret()).update(payload).digest('base64url')
+  const s = secret()
+  if (!s) throw new Error('ADMIN_SESSION_SECRET not configured')
+  return createHmac('sha256', s).update(payload).digest('base64url')
 }
 
 // 会话值：<payload b64url>.<sig b64url>，payload 为 JSON {id, u, r, sv, exp}
@@ -62,7 +71,7 @@ export function issueSessionValue(s: { id: string; username: string; role: Admin
 
 // 校验签名与格式并解出载荷（未查库）：无效 → null（签名不符/过期/字段缺失 → null）
 function parseSessionValue(value: string | undefined): { id: string; u: string; r: AdminRole; sv: number } | null {
-  if (!value) return null
+  if (!value || !secret()) return null
   const dot = value.lastIndexOf('.')
   if (dot <= 0) return null
   const payload = value.slice(0, dot)
@@ -94,21 +103,32 @@ function parseSessionValue(value: string | undefined): { id: string; u: string; 
 export async function adminSession(req: NextRequest): Promise<AdminSession | null> {
   const p = parseSessionValue(req.cookies.get(ADMIN_COOKIE)?.value)
   if (!p) return null
-  let row: { username: string; role: string; sessVersion: number } | null
+  let row: { username: string; role: string; sessVersion: number; mustChange: boolean } | null
   try {
-    row = await db.adminUser.findUnique({ where: { id: p.id }, select: { username: true, role: true, sessVersion: true } })
+    row = await db.adminUser.findUnique({
+      where: { id: p.id },
+      select: { username: true, role: true, sessVersion: true, mustChange: true },
+    })
   } catch (e) {
     if (dbNotReady(e)) return null
     throw e
   }
   if (!row || row.sessVersion !== p.sv) return null
-  return { id: p.id, username: row.username, role: row.role === 'admin' ? 'admin' : 'staff' }
+  return { id: p.id, username: row.username, role: row.role === 'admin' ? 'admin' : 'staff', mustChange: row.mustChange }
 }
 
-// 路由守卫：无有效会话 → 401 响应；有 → 返回会话
-export async function requireAdmin(req: NextRequest): Promise<{ session: AdminSession } | { denied: NextResponse }> {
+// 路由守卫：无有效会话 → 401；mustChange（初始/重置密码未改）默认全拒 403，
+// 仅改密与会话查询入口传 allowMustChange 放行——首登改密必须服务端强制，
+// 不能只靠前端弹窗（默认口令直调 API 即可绕过 UI 拿全部后台权限）
+export async function requireAdmin(
+  req: NextRequest,
+  opts?: { allowMustChange?: boolean }
+): Promise<{ session: AdminSession } | { denied: NextResponse }> {
   const s = await adminSession(req)
   if (!s) return { denied: NextResponse.json({ error: 'unauthorized' }, { status: 401 }) }
+  if (s.mustChange && !opts?.allowMustChange) {
+    return { denied: NextResponse.json({ error: 'must_change_password' }, { status: 403 }) }
+  }
   return { session: s }
 }
 

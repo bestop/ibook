@@ -103,7 +103,7 @@ export const UNITS: Unit[] = [
 
 export const QUESTIONS: Record<string, Question[]> = {
   kl1: [
-    { id: 'kl1-1', type: 'choice', q: '圆柱有几个面？', options: ['3 个', '2 个', '1 个', '4 个'], answer: 0, explain: '圆柱有 2 个底面（圆）+ 1 个侧面（曲面），共 3 个面。', tag: '圆柱认识' },
+    { id: 'kl1-1', type: 'choice', q: '数一数：圆柱一共有几个面？', options: ['3 个', '2 个', '1 个', '4 个'], answer: 0, explain: '圆柱有 2 个底面（圆）+ 1 个侧面（曲面），共 3 个面。', tag: '圆柱认识' },
     { id: 'kl1-2', type: 'choice', q: '圆柱的侧面沿高展开是：', options: ['长方形（或正方形）', '圆', '三角形', '梯形'], answer: 0, explain: '沿高剪开侧面，展开是长方形；底面周长 = 长，高 = 宽。', tag: '侧面展开图' },
     { id: 'kl1-3', type: 'choice', q: '圆柱底面半径 2 厘米、高 5 厘米，侧面积是多少？', options: ['62.8 平方厘米', '31.4 平方厘米', '20 平方厘米', '125.6 平方厘米'], answer: 0, explain: '侧面积 = 底面周长 × 高 = 2 × 3.14 × 2 × 5 = 62.8（平方厘米）。', tag: '圆柱侧面积' },
     { id: 'kl1-4', type: 'choice', q: '圆柱的体积公式是：', options: ['V = Sh（底面积 × 高）', 'V = 1/3 Sh', 'V = πr', 'V = 2πr'], answer: 0, explain: '圆柱体积 = 底面积 × 高。', tag: '圆柱体积' },
@@ -177,7 +177,7 @@ export const QUESTIONS: Record<string, Question[]> = {
     { id: 'kl4-6', type: 'choice', q: '长方形面积是 24 平方厘米（一定），长和宽：', options: ['成反比例', '成正比例', '不成比例', '都增长'], answer: 0, explain: '长 × 宽 = 24（一定），乘积一定，成反比例。', tag: '反比例判断' },
     { id: 'kl4-7', type: 'choice', q: '一个人的年龄和身高：', options: ['不成比例', '成正比例', '成反比例', '相等'], answer: 0, explain: '年龄增长身高不按固定比值或乘积增长，比值和乘积都不一定，不成比例。', tag: '不成比例判断' },
     { id: 'kl4-8', type: 'choice', q: '圆的面积与半径：', options: ['不成比例', '成正比例', '成反比例', '相等'], answer: 0, explain: '面积 ÷ 半径 = πr，随半径变化，比值不一定，不成比例。', tag: '不成比例判断' },
-    { id: 'kl4-9', type: 'judge', q: '圆的面积与半径成正比例。', options: ['√ 对', '✗ 错'], answer: 1, explain: '错啦：面积 ÷ 半径 = πr，不一定，不成比例；周长 ÷ 直径 = π 才是正比例。', tag: '正比例判断' },
+    { id: 'kl4-9', type: 'judge', q: '半径变大时圆的面积也变大，所以圆的面积与半径成正比例。', options: ['√ 对', '✗ 错'], answer: 1, explain: '错啦：面积 ÷ 半径 = πr，不一定，不成比例；周长 ÷ 直径 = π 才是正比例。', tag: '正比例判断' },
     { id: 'kl4-10', type: 'judge', q: '正比例的两个量同时扩大或缩小，反比例的两个量一个扩大另一个缩小。', options: ['√ 对', '✗ 错'], answer: 0, explain: '对，这是两种比例变化方向的基本特征。', tag: '比例变化特征' },
     { id: 'kl4-11', type: 'choice', q: '正方形的面积与边长成什么比例？', options: ['成正比例', '成反比例', '不成比例', '一定'], answer: 2, explain: '面积 ÷ 边长 = 边长（在变），乘积也在变，比值和乘积都不一定：不成比例。', tag: '不成比例判断' },
     { id: 'kl4-12', type: 'choice', q: '总产量一定，每公顷产量和公顷数成什么比例？', options: ['成正比例', '不成比例', '成反比例', '无法确定'], answer: 2, explain: '每公顷产量 × 公顷数 = 总产量（一定），乘积一定，成反比例。', tag: '反比例判断' },

@@ -2,7 +2,6 @@
 // 造 8 个玩家（三种来源各若干）+ 活跃/吊销令牌 + 两份云端存档，让管理后台表格不空。
 // uid 必须符合服务端 UID_RE（wu_/w1_ 后 40 位 hex，gid- 后 4-48 位 [0-9a-z-]）。
 // 用法：node prisma/seed-demo.mjs（幂等：按演示 uid 清理后重建，含旧版非法 uid 清残留）
-import { PrismaClient } from '@prisma/client'
 import { randomBytes, scryptSync } from 'crypto'
 
 function hashPassword(pw) {
@@ -11,6 +10,13 @@ function hashPassword(pw) {
   return 's2$' + salt.toString('hex') + '$' + key.toString('hex')
 }
 
+// 硬护栏：本脚本会把 admin 复位为已知口令并造演示玩家，生产/远程库绝不允许误跑
+if (process.env.NODE_ENV === 'production' || process.env.ALLOW_DEMO_SEED !== '1') {
+  console.error('[seed-demo] 已拒绝执行：仅本地演示可用，且需显式 ALLOW_DEMO_SEED=1（例：ALLOW_DEMO_SEED=1 node prisma/seed-demo.mjs）')
+  process.exit(1)
+}
+
+const { PrismaClient } = await import('@prisma/client')
 const prisma = new PrismaClient()
 // wu_/w1_ 后 40 位 hex（36 个 0 + d001/d002/d003），gid- 后 [0-9a-z-]
 const DEMO_UIDS = [

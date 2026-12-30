@@ -38,3 +38,4 @@ const covered = new Set(perSubject.map(p => p.id))
 const notCovered = SUBJECTS.filter(s => !covered.has(s.id)).map(s => s.id)
 console.log(`\n无数据科目 ${notCovered.length} 个:`)
 console.log(notCovered.join(' '))
+if (problems > 0) process.exit(1) // 可作 CI 门禁：有结构问题必须红

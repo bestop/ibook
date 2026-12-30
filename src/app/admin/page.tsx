@@ -1039,9 +1039,14 @@ export default function AdminPage() {
 
   const loadMe = useCallback(async () => {
     try {
-      const s = await api<Session & { id: string }>('/api/admin/me')
+      const s = await api<Session & { id: string; mustChange?: boolean }>('/api/admin/me')
       setSession({ username: s.username, role: s.role })
       setMeId(s.id)
+      // 刷新恢复会话时同样强制改密（与登录入口一致，服务端亦已拦截其余接口）
+      if (s.mustChange) {
+        setMustChange(true)
+        setPwOpen(true)
+      }
       setPhase('ready')
     } catch (e) {
       if (e instanceof ApiErr && e.status === 401) {
