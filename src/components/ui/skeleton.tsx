@@ -1,13 +1,3 @@
-import { cn } from "@/lib/utils"
-
-function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="skeleton"
-      className={cn("bg-accent animate-pulse rounded-md", className)}
-      {...props}
-    />
-  )
-}
-
-export { Skeleton }
+// 已清理：此 shadcn 脚手架组件无任何引用（2026-12-30 依赖瘦身轮置空）。
+// 文件本身待删除包移除（推送通道不能删文件）；如需恢复，从 git 历史取回并装回对应依赖。
+export {}

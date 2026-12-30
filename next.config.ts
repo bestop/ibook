@@ -12,9 +12,7 @@ const nextConfig: NextConfig = {
   },
   // 关闭开发模式左下角 N 角标（视觉核验时是黑色浮层干扰，用户不可见生产环境也无此物）
   devIndicators: false,
-  typescript: {
-    ignoreBuildErrors: true,
-  },
+  // 类型错误直接让构建失败（2026-12-30 依赖瘦身后 tsc 全绿，移除 ignoreBuildErrors）
   reactStrictMode: false,
 };
 

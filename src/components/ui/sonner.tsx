@@ -1,25 +1,3 @@
-"use client"
-
-import { useTheme } from "next-themes"
-import { Toaster as Sonner, ToasterProps } from "sonner"
-
-const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme()
-
-  return (
-    <Sonner
-      theme={theme as ToasterProps["theme"]}
-      className="toaster group"
-      style={
-        {
-          "--normal-bg": "var(--popover)",
-          "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
-        } as React.CSSProperties
-      }
-      {...props}
-    />
-  )
-}
-
-export { Toaster }
+// 已清理：此 shadcn 脚手架组件无任何引用（2026-12-30 依赖瘦身轮置空）。
+// 文件本身待删除包移除（推送通道不能删文件）；如需恢复，从 git 历史取回并装回对应依赖。
+export {}
