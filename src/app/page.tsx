@@ -307,12 +307,12 @@ export default function Home() {
       <div className={`flex min-h-screen w-full flex-1 flex-col ${view.name !== 'quiz' ? 'lg:pl-60' : ''}`}>
       {/* 顶部资源栏 */}
       {view.name !== 'quiz' && (
-        <header className="sticky top-0 z-40 border-b border-[#e5e5e5] bg-white/85 backdrop-blur">
+        <header className="sticky top-0 z-40 border-b border-[#E3EAF3] bg-[#F5F8FC]/90 backdrop-blur">
           {/* Task 50-R5 宽度统一：顶栏内宽与所有页内容列同为 max-w-5xl，右缘不再随页面切换跳动 */}
           <div className="mx-auto flex w-full items-center justify-between gap-1 px-3 py-2.5 sm:px-5 max-w-5xl lg:px-6">
             <div className="flex items-center gap-1.5">
               <IconChip tone="sky" size="sm" round>🏝️</IconChip>
-              <h1 className="hidden text-lg font-black tracking-tight text-[#3c3c3c] sm:block">童学冒险岛</h1>
+              <h1 className="hidden text-lg font-black tracking-tight text-[#3E4A5C] sm:block">童学冒险岛</h1>
               {/* 首页已内嵌参考图筛选药丸（年级/册别/版本），顶栏不再重复展示 */}
               {view.name !== 'home' && <TextbookPicker />}
             </div>
@@ -320,13 +320,13 @@ export default function Home() {
               {/* 首页金币/星星/连签已收进「今日 20 分钟」胶囊卡，顶栏不再重复展示 */}
               {view.name !== 'home' && (
                 <>
-                  <span className="dl-sticker gloss-pill shrink-0 whitespace-nowrap rounded-full px-1.5 py-1 text-xs font-black text-[#3c3c3c] sm:px-2" title="金币（各岛通用，可在礼物屋兑换亲子奖励）">
+                  <span className="dl-sticker gloss-pill shrink-0 whitespace-nowrap rounded-full px-1.5 py-1 text-xs font-black text-[#3E4A5C] sm:px-2" title="金币（各岛通用，可在礼物屋兑换亲子奖励）">
                     🪙 {coins}
                   </span>
-                  <span className="dl-sticker gloss-pill shrink-0 whitespace-nowrap rounded-full px-1.5 py-1 text-xs font-black text-[#3c3c3c] sm:px-2" title="星星总数（所有科目）">
+                  <span className="dl-sticker gloss-pill shrink-0 whitespace-nowrap rounded-full px-1.5 py-1 text-xs font-black text-[#3E4A5C] sm:px-2" title="星星总数（所有科目）">
                     ⭐ {stars}
                   </span>
-                  <span className="dl-sticker gloss-pill shrink-0 whitespace-nowrap rounded-full px-1.5 py-1 text-xs font-black text-[#3c3c3c] sm:px-2" title="连续签到">
+                  <span className="dl-sticker gloss-pill shrink-0 whitespace-nowrap rounded-full px-1.5 py-1 text-xs font-black text-[#3E4A5C] sm:px-2" title="连续签到">
                     🔥 {streak}天
                   </span>
                 </>
@@ -346,7 +346,7 @@ export default function Home() {
                 }}
                 aria-label="账号与云端同步"
                 title="账号与云端同步"
-                className="dl-sticker shrink-0 max-w-[6rem] truncate rounded-full px-1.5 py-1 text-xs font-black text-[#3c3c3c] transition-transform active:scale-90 sm:px-2"
+                className="dl-sticker shrink-0 max-w-[6rem] truncate rounded-full px-1.5 py-1 text-xs font-black text-[#3E4A5C] transition-transform active:scale-90 sm:px-2"
               >
                 {cloudUser ? `${cloudUser.avatarEmoji || '🧒'} ${cloudUser.nickname || '我的账号'}` : '🧒 登录'}
               </button>
@@ -481,7 +481,7 @@ export default function Home() {
       {/* 底部导航（窄屏；桌面端由左侧导航栏接管） */}
       {showTabBar && (
         <nav
-          className="sticky bottom-0 z-40 border-t-2 border-[#e5e5e5] bg-white/95 backdrop-blur lg:hidden"
+          className="sticky bottom-0 z-40 border-t-2 border-[#E3EAF3] bg-white/95 backdrop-blur lg:hidden"
           style={{ paddingBottom: 'max(0.25rem, env(safe-area-inset-bottom))' }}
         >
           <div className="mx-auto grid w-full max-w-5xl grid-cols-6">
@@ -495,7 +495,7 @@ export default function Home() {
                     setView({ name: tab.key } as View)
                   }}
                   className={`relative flex flex-col items-center gap-0.5 py-3 text-xs font-black transition-colors ${
-                    active ? 'text-[#58a700]' : 'text-gray-400 hover:text-gray-600'
+                    active ? 'text-[#3A5266]' : 'text-gray-400 hover:text-gray-600'
                   }`}
                 >
                   <span className="relative transition-transform">
@@ -509,7 +509,7 @@ export default function Home() {
                     )}
                   </span>
                   {tab.label}
-                  {active && <span className="absolute inset-x-4 top-0 h-0.5 rounded-full bg-[#58cc02]" />}
+                  {active && <span className="absolute inset-x-4 top-0 h-0.5 rounded-full bg-[#6B8DAB]" />}
                 </button>
               )
             })}
@@ -549,7 +549,7 @@ export default function Home() {
                   sfx.coin()
                   markSeen()
                 }}
-                className="mt-4 w-full rounded-2xl bg-[#58cc02] py-3 font-black text-white shadow-[0_4px_0_0_#58a700] hover:bg-[#61d904]"
+                className="mt-4 w-full rounded-2xl bg-[#6B8DAB] py-3 font-black text-white shadow-[0_4px_0_0_#3A5266] hover:bg-[#89ACC7]"
               >
                 太棒了！收下 🪙
               </Button>
