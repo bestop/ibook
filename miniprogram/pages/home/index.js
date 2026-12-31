@@ -159,11 +159,21 @@ Page({
       if (publisher === 'rj') return s.publisherKey === 'rj' || s.publisherKey === 'rj54'
       return s.publisherKey === publisher
     }).map(function (s) {
+      // 瘦身：只传 wxml 实际渲染字段，整科对象（含 units 元数据数组）不进 data；
       // 学科岛图标随科目 emoji 裸直出（全站去芯片后无需按学科派发色调类）
-      return Object.assign({}, s)
+      return {
+        id: s.id,
+        name: s.name,
+        grade: s.grade,
+        emoji: s.emoji,
+        badge: s.badge || '',
+        publisher: s.publisher || '',
+        tagline: s.tagline || '',
+      }
     })
+    // 不再顺带 refreshStats：筛选变化不改变金币/星星等统计，onShow 已统一刷新一次，
+    // 旧实现 onShow 里 applyFilter+refreshStats 叠加调用、统计 setData 两遍
     this.setData({ gradeIndex: gi, termIndex: ti, pubIndex: pi, subjects: subjects })
-    this.refreshStats()
   },
 
   openSubject(e) {

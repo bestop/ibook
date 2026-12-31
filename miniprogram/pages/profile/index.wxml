@@ -141,6 +141,7 @@
       </view>
       <switch checked="{{soundOn}}" bindchange="onSoundToggle" color="#2bb3f5" />
     </view>
+    <view wx:if="{{saveError}}" class="save-error">{{saveError}}</view>
     <view class="reset-link" hover-class="row-hover" bindtap="doReset">🗑️ 家长专区 · 重置全部进度</view>
   </view>
 

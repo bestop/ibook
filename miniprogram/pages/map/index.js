@@ -8,7 +8,7 @@ Page({
   data: {
     loading: true,
     error: '',
-    subject: null,
+    subject: null, // 瘦身后仅 { emoji, badge }（wxml 实际渲染字段），整科对象含 units 不入 data
     levels: [], // { id, name, title, emoji, stars, unlocked, completed, index }
     stats: { completed: 0, stars: 0, total: 0 },
     statsPct: 0,
@@ -17,8 +17,13 @@ Page({
   },
 
   onLoad(options) {
+    this._gone = false
     this.subjectId = options.subjectId || ''
     this.setData({ subjectName: decodeURIComponent(options.name || '') })
+  },
+
+  onUnload() {
+    this._gone = true
   },
 
   onShow() {
@@ -37,15 +42,19 @@ Page({
       this.setData({ loading: false, error: '未找到该科目岛' })
       return
     }
-    this.setData({ loading: true, error: '', subject: subject })
+    // subject 瘦身：wxml 只用 emoji/badge，整科对象（含全部 units 元数据）不进 data，
+    // 逻辑侧继续用闭包里的 subject 原对象
+    this.setData({ loading: true, error: '', subject: { emoji: subject.emoji, badge: subject.badge || '' } })
     api
       .getBank(subject.id, subject.version || manifest.version)
       .then(function (bank) {
+        if (that._gone) return // 卸载守卫：题库晚到时页面已销毁，不再 setData
         that.bank = bank
         that.renderLevels(subject)
         that.setData({ loading: false })
       })
       .catch(function (err) {
+        if (that._gone) return
         that.setData({ loading: false, error: err.message || '题库加载失败' })
       })
   },

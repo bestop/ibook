@@ -122,6 +122,7 @@
         </view>
       </view>
     </view>
+    <view wx:if="{{hasMore}}" class="empty-tip">下拉加载更多错题…</view>
   </block>
 
   <view class="tabbar-space"></view>

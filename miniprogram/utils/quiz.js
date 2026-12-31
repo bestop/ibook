@@ -91,8 +91,18 @@ function prepare(q, subjectId, unitId) {
 //   0 = 薄弱（有作答且正确率 < 80%，答过的错题优先回炉）
 //   1 = 未练（没有作答记录，探新）
 //   2 = 已稳（正确率 ≥ 80%，让熟练考点保持存在感但不占大头）
-function riskOf(q, kpStats) {
-  const k = q && q.tag && kpStats ? kpStats[q.tag] : null
+// kpStats 双查：新键 `subjectId:tag` 优先；旧裸键（网页版仍写裸键经云同步进来）
+// 仅当其 s 字段与当前科目一致才采信，避免同名考点跨科目串扰（如各年级都有「加法」）
+function kpLookup(kpStats, subjectId, tag) {
+  if (!kpStats || !tag) return null
+  if (subjectId && kpStats[subjectId + ':' + tag]) return kpStats[subjectId + ':' + tag]
+  const bare = kpStats[tag]
+  if (bare && subjectId && bare.s === subjectId) return bare
+  return null
+}
+
+function riskOf(q, kpStats, subjectId) {
+  const k = q && q.tag ? kpLookup(kpStats, subjectId || q.subjectId, q.tag) : null
   if (!k) return 1
   const c = Number(k.c) || 0
   const w = Number(k.w) || 0
@@ -104,10 +114,10 @@ function riskOf(q, kpStats) {
 // 薄弱考点优先排序：先整体打散，再按风险分档稳定归并——
 // 同档内保持随机（每次重玩侧重不同），档间保证薄弱题在前。
 // 重玩同一关时，上次答错的考点会自动排到最前面回炉，把「重玩」变成「薄弱专项」
-function weakFirstOrder(pool, kpStats) {
+function weakFirstOrder(pool, kpStats, subjectId) {
   const buckets = [[], [], []]
   shuffle(pool).forEach(function (q) {
-    buckets[riskOf(q, kpStats)].push(q)
+    buckets[riskOf(q, kpStats, subjectId)].push(q)
   })
   return buckets[0].concat(buckets[1]).concat(buckets[2])
 }
@@ -120,22 +130,22 @@ function weightedSample(pool, weightOf, n) {
     const w = Math.max(1, Math.min(4, weightOf(it) || 1))
     for (let i = 0; i < w; i++) expanded.push(it)
   })
-  shuffle(expanded)
+  const shuffled = shuffle(expanded) // shuffle 返回新数组，丢弃返回值会让每日挑战固定抽前 10 题
   const picked = []
   const used = {}
-  for (let i = 0; i < expanded.length && picked.length < n; i++) {
-    const key = expanded[i].q ? expanded[i].q.id : expanded[i].id
+  for (let i = 0; i < shuffled.length && picked.length < n; i++) {
+    const key = shuffled[i].q ? shuffled[i].q.id : shuffled[i].id
     if (used[key]) continue
     used[key] = true
-    picked.push(expanded[i])
+    picked.push(shuffled[i])
   }
   return picked
 }
 
 // 每日挑战抽题权重：薄弱考点 ×3 / 未练 ×2 / 已稳 ×1——
 // 每天 10 题自动打在最需要练的知识点上，而不是纯随机撒网
-function dailyWeightOf(q, kpStats) {
-  const r = riskOf(q, kpStats)
+function dailyWeightOf(q, kpStats, subjectId) {
+  const r = riskOf(q, kpStats, subjectId)
   return r === 0 ? 3 : r === 1 ? 2 : 1
 }
 
@@ -160,7 +170,7 @@ function buildLevelQuestions(bank, unitId, kpStats, replay) {
     picked = shuffle(picked)
   }
   if (replay && kpStats && picked.length > 1) {
-    picked = weakFirstOrder(picked, kpStats)
+    picked = weakFirstOrder(picked, kpStats, bank.subjectId)
   }
   return picked.map(function (q) { return prepare(q, bank.subjectId, unitId) })
 }
@@ -186,7 +196,7 @@ function buildDailyQuestions(bank, unlockedUnitIds, kpStats) {
   const withUnit = pool.map(function (q) { return { q: q, unitId: unitOfQid[q.id] || q.id } })
   const picked = withUnit.length <= QUESTIONS_PER_LEVEL
     ? shuffle(withUnit).slice(0, QUESTIONS_PER_LEVEL)
-    : weightedSample(withUnit, function (it) { return dailyWeightOf(it.q, stats) }, QUESTIONS_PER_LEVEL)
+    : weightedSample(withUnit, function (it) { return dailyWeightOf(it.q, stats, bank.subjectId) }, QUESTIONS_PER_LEVEL)
   return picked.map(function (it) {
     return prepare(it.q, bank.subjectId, it.unitId) // 真实单元 id（反查表缺失时退回题目 id 兜底）
   })
@@ -221,7 +231,9 @@ function buildReviewQuestions(snaps) {
     delete it._nextReviewAt
     delete it._lastWrongAt
     delete it._count
-    return it
+    // 选择题复习时重洗选项（复用 prepare）：快照里是上次答错时的选项顺序，
+    // 不重洗孩子容易靠位置记忆蒙对；判断题 prepare 保持原序
+    return prepare(it, it.subjectId, it.unitId)
   })
 }
 
@@ -234,6 +246,7 @@ module.exports = {
   srsPromote: srsPromote,
   srsSortList: srsSortList,
   prepare: prepare,
+  kpLookup: kpLookup,
   riskOf: riskOf,
   weakFirstOrder: weakFirstOrder,
   weightedSample: weightedSample,

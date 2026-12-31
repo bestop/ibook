@@ -62,12 +62,12 @@ function defaultState() {
     petJustEvolved: null, // 跨成长阶段瞬态标记（宠物页播进化光效用，不随云档恢复）
     dayStats: {}, // 'YYYY-MM-DD' -> 当日学习秒数（本周报告柱状图，借鉴聪聪学堂 WeeklyReportCard）
     dayAccuracy: {}, // 'YYYY-MM-DD' -> { c, w, s: { subjectId: { c, w } } }（学情分析：近四周正确率/学科正确率）
-    kpStats: {}, // 考点 -> { c, w, s: subjectId, u: unitId }（知识地图/薄弱点，封顶 300 考点）
+    kpStats: {}, // `subjectId:考点` -> { c, w, s: subjectId, u: unitId }（知识地图/薄弱点，封顶 300 考点；旧裸键兼容双查）
   }
 }
 
 let state = null
-let subjectsRef = [] // manifest 注入，用于成就计算
+let subjectsRef = [] // manifest 注入（成就已改累计口径不再依赖科目表，保留注入接口兼容调用方）
 
 // —— 变更订阅（云端自动上传的数据源） ——
 // utils/cloud 在 app 启动时订阅：save() 落盘后逐个通知，订阅者异常互不影响
@@ -118,12 +118,46 @@ function load() {
   return state
 }
 
-function save() {
+// 落盘防抖：答题一局内 recordAnswer/grantPetExp/refreshAchievements 等会连环 save()，
+// 每次都全量同步序列化整个 state（含最多 300 条错题快照）写盘，慢机上肉眼可见卡顿。
+// 改为 300ms 尾随合并：窗口内多次 save 只写一次盘；关键节点（结算/退后台/重置/云档替换）
+// 传 save(true) 或 flushSave() 立即落盘。云上传通知不进防抖：notifyChange 仍每次即时触发，
+// cloud 侧自有节流+dirty 补传，防抖只合并本地写盘、吞不掉上传。
+let saveTimer = null
+let lastSaveError = null // 最近一次写盘失败（超 1MB 单键上限等），profile 页小字提示用
+function persistNow() {
+  if (saveTimer) {
+    clearTimeout(saveTimer)
+    saveTimer = null
+  }
   if (!state) return
   try {
     wx.setStorageSync(STORAGE_KEY, state)
-  } catch (e) {}
-  notifyChange() // 落盘后通知订阅者（云端节流上传）；内存已变更，写盘失败也照常通知
+    lastSaveError = null
+  } catch (e) {
+    // 写失败不再静默：留痕供 profile 展示，内存态与云上传不受影响（重启前仍可恢复）
+    lastSaveError = { at: Date.now(), message: (e && e.errMsg) || (e && e.message) || String(e) }
+    console.error('[store] 进度落盘失败', lastSaveError.message)
+  }
+}
+function save(force) {
+  if (!state) return
+  notifyChange() // 即时通知订阅者（云端节流上传）；内存已变更，写盘成败都照常通知
+  if (force) {
+    persistNow()
+    return
+  }
+  if (saveTimer) clearTimeout(saveTimer)
+  saveTimer = setTimeout(function () {
+    saveTimer = null
+    persistNow()
+  }, 300)
+}
+function flushSave() {
+  persistNow()
+}
+function getLastSaveError() {
+  return lastSaveError
 }
 
 function ensureToday() {
@@ -231,8 +265,6 @@ function daysBetween(from, to) {
 // 通用里程碑成就：只统计累计闯关、满星、答题量、金币、连签等全局进度，
 // 不绑定具体年级/科目（科目会持续新增，绑定后很快过时失效）
 function buildAchievements() {
-  const subjects = subjectsRef
-  const totalLevels = subjects.reduce(function (n, s) { return n + s.levelCount }, 0)
   const list = [
     { id: 'first_win', emoji: '🎉', name: '初出茅庐', desc: '第一次通过一关' },
     { id: 'win4', emoji: '📚', name: '渐入佳境', desc: '累计通过 4 个关卡' },
@@ -241,14 +273,15 @@ function buildAchievements() {
     { id: 'win32', emoji: '🚀', name: '闯关小将', desc: '累计通过 32 个关卡' },
     { id: 'win64', emoji: '🌏', name: '闯关大将', desc: '累计通过 64 个关卡' },
     { id: 'win128', emoji: '🛳️', name: '闯关舰队', desc: '累计通过 128 个关卡' },
+    // 顶档改累计口径：旧「全部 98 科 821 关通关/全三星」含全部年级与教材版本，实际不可达；
+    // id 沿用 win_all/star3_all，已解锁徽章不消失，门槛降到长期坚持可达的累计数
+    { id: 'win_all', emoji: '👑', name: '全能大满贯', desc: '累计通过 300 个关卡' },
   ]
-  if (totalLevels > 0) {
-    list.push({ id: 'win_all', emoji: '👑', name: '全能大满贯', desc: '通过全部 ' + totalLevels + ' 个关卡' })
-    list.push({ id: 'star3_all', emoji: '🌟', name: '全星霸主', desc: '全部 ' + totalLevels + ' 关拿到 3 星' })
-  }
   list.push(
     { id: 'star3_any', emoji: '⭐', name: '三星大将', desc: '任意一关拿到 3 颗星' },
     { id: 'star3_10', emoji: '✨', name: '摘星少年', desc: '10 个关卡拿到 3 颗星' },
+    { id: 'star3_50', emoji: '💫', name: '星河漫步', desc: '50 个关卡拿到 3 颗星' },
+    { id: 'star3_all', emoji: '🌟', name: '全星霸主', desc: '累计 150 个关卡拿到 3 星' },
     { id: 'correct100', emoji: '✏️', name: '百题小达人', desc: '累计答对 100 道题' },
     { id: 'correct500', emoji: '🎓', name: '答题小博士', desc: '累计答对 500 道题' },
     { id: 'rich300', emoji: '💰', name: '小富翁', desc: '累计攒到 300 金币' },
@@ -262,25 +295,21 @@ function buildAchievements() {
   return list
 }
 
-function completedCount(state, subject) {
-  let n = 0
-  subject.units.forEach(function (u) {
-    const p = state.levels[subject.id + ':' + u.id]
-    if (p && p.completed) n++
-  })
-  return n
-}
-
-function checkAchievement(state, id) {
-  const subjects = subjectsRef
-  const totalLevels = subjects.reduce(function (n, s) { return n + s.levelCount }, 0)
-  const doneList = subjects.filter(function (s) { return completedCount(state, s) >= s.levelCount }).length
+// 成就判定所需的累计数一次遍历算好：refreshAchievements 逐个成就调用 checkAchievement 时
+// 复用同一份 stats，避免每个成就都全表扫描 levels（旧实现还逐科扫 units，O(成就×科目×关卡)）
+function achievementStats(state) {
   let completed = 0
   let fullStars = 0
   Object.keys(state.levels).forEach(function (k) {
     if (state.levels[k].completed) completed++
     if (state.levels[k].stars >= 3) fullStars++
   })
+  return { completed: completed, fullStars: fullStars }
+}
+
+function checkAchievement(state, id, stats) {
+  const completed = stats.completed
+  const fullStars = stats.fullStars
   switch (id) {
     case 'first_win': return completed >= 1
     case 'win4': return completed >= 4
@@ -289,10 +318,11 @@ function checkAchievement(state, id) {
     case 'win32': return completed >= 32
     case 'win64': return completed >= 64
     case 'win128': return completed >= 128
-    case 'win_all': return totalLevels > 0 && doneList >= subjects.length
+    case 'win_all': return completed >= 300
     case 'star3_any': return fullStars >= 1
     case 'star3_10': return fullStars >= 10
-    case 'star3_all': return totalLevels > 0 && fullStars >= totalLevels
+    case 'star3_50': return fullStars >= 50
+    case 'star3_all': return fullStars >= 150
     case 'correct100': return state.totalCorrect >= 100
     case 'correct500': return state.totalCorrect >= 500
     case 'rich300': return state.coins >= 300
@@ -312,8 +342,9 @@ function checkAchievement(state, id) {
 function refreshAchievements() {
   const s = load()
   const newly = []
+  const stats = achievementStats(s)
   buildAchievements().forEach(function (a) {
-    if (s.achievements.indexOf(a.id) < 0 && checkAchievement(s, a.id)) newly.push(a)
+    if (s.achievements.indexOf(a.id) < 0 && checkAchievement(s, a.id, stats)) newly.push(a)
   })
   if (newly.length) {
     s.achievements = s.achievements.concat(newly.map(function (a) { return a.id }))
@@ -364,6 +395,22 @@ function finishLevel(levelKey, stars) {
     completed: prev.completed || stars > 0,
     plays: prev.plays + 1,
   }
+  let taskCoins = 0
+  if (!s.dailyDone.level) {
+    s.dailyDone.level = true
+    s.coins += TASK_REWARDS.level
+    taskCoins = TASK_REWARDS.level
+  }
+  save()
+  const newly = refreshAchievements()
+  return { taskCoins: taskCoins, newly: newly, allDone: allTasksDone(s) }
+}
+
+// 每日挑战完成：计入「闯关」每日任务（与 finishLevel 同口径发任务金币，只是不写关卡进度）。
+// 此前每日挑战完成不计任何任务、taskCoins 恒 0，与关卡/复习/变式不一致，孩子打完没任务反馈
+function finishDaily() {
+  ensureToday()
+  const s = load()
   let taskCoins = 0
   if (!s.dailyDone.level) {
     s.dailyDone.level = true
@@ -473,12 +520,25 @@ function recordLearnStats(s, question, correct) {
   s.dayAccuracy[t] = day
   const tag = question && question.tag
   if (tag) {
-    const kp = s.kpStats[tag] || { c: 0, w: 0, s: sid, u: (question && question.unitId) || '' }
+    // 键带科目：同名考点跨科目（各年级都有「加法」）不再互相污染。
+    // 旧裸键（本机历史/网页版经云同步写回）若 s 与当前科目一致，首次写入时合并迁移到新键；
+    // s 属于其他科目则原样保留，等那个科目答题时再迁移
+    const key = sid ? sid + ':' + tag : tag
+    let kp = s.kpStats[key]
+    if (!kp) {
+      const bare = sid ? s.kpStats[tag] : null
+      if (bare && bare.s === sid) {
+        kp = { c: Number(bare.c) || 0, w: Number(bare.w) || 0, s: sid, u: bare.u || '' }
+        delete s.kpStats[tag]
+      } else {
+        kp = { c: 0, w: 0, s: sid, u: (question && question.unitId) || '' }
+      }
+    }
     if (correct) kp.c += 1
     else kp.w += 1
     if (sid) kp.s = sid
     if (question && question.unitId) kp.u = question.unitId
-    s.kpStats[tag] = kp
+    s.kpStats[key] = kp
   }
   pruneKpStats(s)
 }
@@ -718,7 +778,7 @@ function clearPetJustEvolved() {
 
 function resetAll() {
   state = defaultState()
-  save()
+  save(true) // 重置是关键节点：立即落盘，防防抖窗口内杀进程后旧档复活
 }
 
 // ---------- 云端恢复：白名单消毒重建（与网页端 cloud.ts applyCanonical 同构） ----------
@@ -829,10 +889,11 @@ function replaceState(dirty) {
       next.dayAccuracy[k] = day
     })
 
-  // 考点统计：键长 ≤16、封顶 300；c/w 钳非负，subjectId/unitId 字符串化
+  // 考点统计：键长 ≤48（新键 `subjectId:考点` 比旧裸键长）、封顶 300；c/w 钳非负，subjectId/unitId 字符串化。
+  // 裸键原样保留（网页版仍写裸键经云同步进来），读取侧双查兼容，不在恢复时强行迁移
   const kps = restoreObj(st.kpStats)
   Object.keys(kps)
-    .filter(function (k) { return typeof k === 'string' && k.length > 0 && k.length <= 16 })
+    .filter(function (k) { return typeof k === 'string' && k.length > 0 && k.length <= 48 })
     .slice(0, KP_STATS_LIMIT)
     .forEach(function (k) {
       const kp = restoreObj(kps[k])
@@ -940,7 +1001,7 @@ function replaceState(dirty) {
 
   // 整体替换 + 落盘 + 跨天归一化（昨日档重置今日任务）+ 成就重算（满星关补授星成就）
   state = next
-  save()
+  save(true) // 云档整体替换是关键节点：立即落盘，不等防抖窗口
   ensureToday()
   refreshAchievements()
   return state
@@ -979,6 +1040,14 @@ function starsForWrong(wrongCount) {
   return wrongCount === 0 ? 3 : wrongCount === 1 ? 2 : 1
 }
 
+// 复习结算星级按答对率定（不用 starsForWrong：复习卷题量不定，错 9 题也恒给 1 星且判通过，
+// 与「答对即掌握」叙事矛盾）。答对率 ≥90% 三星、≥70% 二星、≥50% 一星，其余 0 星未通过
+function starsForReview(correctCount, answeredCount) {
+  if (!answeredCount || correctCount <= 0) return 0
+  const ratio = correctCount / answeredCount
+  return ratio >= 0.9 ? 3 : ratio >= 0.7 ? 2 : ratio >= 0.5 ? 1 : 0
+}
+
 function coinForAnswer(combo) {
   return 10 + (combo >= 3 ? 5 : 0)
 }
@@ -993,6 +1062,8 @@ module.exports = {
   TASK_REWARDS: TASK_REWARDS,
   getState: load,
   save: save,
+  flushSave: flushSave,
+  getLastSaveError: getLastSaveError,
   ensureToday: ensureToday,
   onChange: onChange,
   replaceState: replaceState,
@@ -1001,6 +1072,7 @@ module.exports = {
   signIn: signIn,
   addTodaySeconds: addTodaySeconds,
   finishLevel: finishLevel,
+  finishDaily: finishDaily,
   recordAnswer: recordAnswer,
   recordPracticeAnswer: recordPracticeAnswer,
   finishVariant: finishVariant,
@@ -1028,6 +1100,7 @@ module.exports = {
   totalStars: totalStars,
   isUnitUnlocked: isUnitUnlocked,
   starsForWrong: starsForWrong,
+  starsForReview: starsForReview,
   coinForAnswer: coinForAnswer,
   coinForLevel: coinForLevel,
 }

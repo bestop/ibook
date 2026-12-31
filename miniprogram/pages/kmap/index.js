@@ -24,7 +24,12 @@ Page({
   },
 
   onLoad() {
+    this._gone = false
     this.banks = {} // 科目 id -> bank（会话内缓存，切学科不重复请求）
+  },
+
+  onUnload() {
+    this._gone = true
   },
 
   onShow() {
@@ -52,7 +57,12 @@ Page({
       return
     }
     const activeIndex = Math.min(Math.max(0, this.data.activeIndex), tabs.length - 1)
-    this.setData({ subjects: tabs, activeIndex: activeIndex })
+    // 瘦身：整科对象（含 units）只存实例变量供逻辑用，data.subjects 只传页签渲染字段
+    this._tabs = tabs
+    this.setData({
+      subjects: tabs.map(function (sub) { return { id: sub.id, name: sub.name, emoji: sub.emoji } }),
+      activeIndex: activeIndex,
+    })
     this.loadBank(tabs[activeIndex])
   },
 
@@ -62,7 +72,9 @@ Page({
     // 请求序号：每次加载（含命中缓存的同步渲染）都推进，慢响应回来时序号已过期则丢弃——
     // 否则快速切页签时旧科目的题库晚到，会把新页签的标题下渲染成旧科目的知识树
     const seq = (this._loadSeq = (this._loadSeq || 0) + 1)
-    this.setData({ loading: true, error: '', subject: subject, units: [] })
+    this._subject = subject
+    // data.subject 瘦身为 wxml 渲染字段（grade/name），整科对象走 this._subject
+    this.setData({ loading: true, error: '', subject: { id: subject.id, grade: subject.grade, name: subject.name }, units: [] })
     const manifest = getApp().globalData.manifest
     if (this.banks[subject.id]) {
       this.render(subject, this.banks[subject.id])
@@ -71,19 +83,19 @@ Page({
     api
       .getBank(subject.id, subject.version || manifest.version)
       .then(function (bank) {
-        if (seq !== that._loadSeq) return
+        if (that._gone || seq !== that._loadSeq) return // 卸载/慢响应守卫
         that.banks[subject.id] = bank
         that.render(subject, bank)
       })
       .catch(function (err) {
-        if (seq !== that._loadSeq) return
+        if (that._gone || seq !== that._loadSeq) return
         that.setData({ loading: false, error: err.message || '题库加载失败' })
       })
   },
 
   render(subject, bank) {
     const s = store.getState()
-    const units = insight.buildKmap(bank, s.kpStats)
+    const units = insight.buildKmap(bank, s.kpStats, subject.id)
     // 已解锁的最远单元下标：AI 推荐只挑已解锁单元里的薄弱点
     let unlockedIndex = 0
     units.forEach(function (u, i) {
@@ -124,12 +136,12 @@ Page({
     if (index === this.data.activeIndex) return
     sfx.click()
     this.setData({ activeIndex: index })
-    this.loadBank(this.data.subjects[index])
+    this.loadBank((this._tabs || [])[index])
   },
 
   // 点考点 / 点「练习本单元」/ AI 推荐按钮统一走这里：校验关卡解锁后进入该单元闯关
   startUnitByIndex(index, unitId) {
-    const subject = this.data.subject
+    const subject = this._subject
     if (!subject) return
     if (!store.isUnitUnlocked(subject, index)) {
       wx.showToast({ title: '先通过上一关，才能练这个单元哦', icon: 'none' })

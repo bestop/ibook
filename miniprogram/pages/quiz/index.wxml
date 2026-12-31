@@ -54,13 +54,13 @@
       <view class="option-list">
         <view
           wx:for="{{options}}"
-          wx:key="*this"
+          wx:key="i"
           class="option {{answered && index === question.answer ? 'option-correct' : ''}} {{answered && picked === index && !isCorrect ? 'option-wrong' : ''}} {{answered && picked !== index && index !== question.answer ? 'option-dim' : ''}}"
           data-idx="{{index}}"
           bindtap="pick"
         >
           <text class="option-key">{{['A','B','C','D'][index]}}</text>
-          <text class="option-text">{{item}}</text>
+          <text class="option-text">{{item.text}}</text>
         </view>
       </view>
     </block>
@@ -75,6 +75,12 @@
       </button>
     </view>
   </block>
+
+  <!-- 加载态：题库下载/组卷中（无错误且未就绪），避免白屏让孩子以为卡死 -->
+  <view wx:else class="card error-box">
+    <view class="error-emoji">⏳</view>
+    <view class="error-text">题目准备中…</view>
+  </view>
 
   <view class="tabbar-space"></view>
 

@@ -543,7 +543,7 @@ export function applyCanonical(payload: CloudSavePayload): boolean {
   Object.keys(kpRaw)
     .slice(0, 300)
     .forEach((tag) => {
-      if (typeof tag !== 'string' || !tag || tag.length > 32) return
+      if (typeof tag !== 'string' || !tag || tag.length > 48) return // 48：subjectId:tag 新键（与小程序消毒口径一致）
       const k = recOr(kpRaw[tag])
       kpStats[tag] = {
         c: intOr(k.c, 0, 99999),

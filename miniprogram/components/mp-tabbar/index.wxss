@@ -71,7 +71,7 @@
   mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDEyLjZhNC44IDQuOCAwIDEgMCAwLTkuNmE0LjggNC44IDAgMCAwIDAgOS42ek0xMiAxNC40Yy00LjIgMC03LjYgMi41LTcuNiA1LjYgMCAuNTUuNDUgMSAxIDFoMTMuMmMuNTUgMCAxLS40NSAxLTEgMC0zLjEtMy40LTUuNi03LjYtNS42eiIvPjwvc3ZnPg==");
 }
 .tab-label {
-  font-size: 20rpx;
+  font-size: 22rpx;
   font-weight: 600;
   margin-top: 6rpx;
   letter-spacing: 1rpx;
@@ -104,7 +104,7 @@
   background: #ff5c7a;
   border: 3rpx solid #fff;
   border-radius: 999rpx;
-  font-size: 18rpx;
+  font-size: 20rpx;
   font-weight: 800;
   color: #fff;
   box-shadow: 0 4rpx 8rpx rgba(240, 62, 107, 0.25);

@@ -18,7 +18,7 @@ page {
   --dl-swan: #e5e5e5;
   --dl-ink: #3c3c3c;
   --dl-ink-soft: #777777;
-  --dl-ink-mute: #afafaf;
+  --dl-ink-mute: #8a8a8a; /* 加深一档：旧 #afafaf 白底对比不足 */
   --dl-depth: 8rpx; /* 3D 底边厚度（4px） */
 
   background-color: #eaf8ff;
@@ -163,24 +163,6 @@ button.btn-sun::after {
   box-shadow: 0 4rpx 0 rgba(240, 164, 0, 0.16);
 }
 
-.badge-row {
-  display: flex;
-  gap: 14rpx;
-}
-.badge {
-  display: flex;
-  align-items: center;
-  gap: 6rpx;
-  padding: 8rpx 20rpx;
-  border-radius: 999rpx;
-  font-size: 24rpx;
-  font-weight: 800;
-  white-space: nowrap;
-}
-.badge.gold { background: #fff1bf; color: #a16207; }
-.badge.orange { background: #ffe3ee; color: #e0407f; }
-.badge.green { background: var(--dl-owl-green-pale); color: var(--dl-owl-green-deep); }
-
 /* ===== 标题：蛋仔糖果标签（白描边胶囊 + 微倾斜） ===== */
 .section-title {
   display: inline-block;
@@ -200,7 +182,7 @@ button.btn-sun::after {
 
 .empty-tip {
   text-align: center;
-  color: #8a87b8;
+  color: #6d6aa3;
   font-weight: 800;
   padding: 60rpx 0;
 }
@@ -249,17 +231,7 @@ button.btn-sun::after {
   0%, 100% { transform: scale(1) rotate(-2deg); }
   50% { transform: scale(1.1) rotate(2deg); }
 }
-/* 底部导航圆形底座弹跳 */
-@keyframes tab-bounce {
-  0%, 100% { transform: translateY(0) scale(1.18); }
-  50% { transform: translateY(-6rpx) scale(1.24); }
-}
-
 /* ===== 图标体系：裸 emoji 直出 =====
    小程序全站图标已去除彩色芯片气泡（图标芯片样式体系于本轮整体移除），
    emoji 一律随文案裸直出，与我的页/地图/闯关页统一；网页端仍保留 IconChip 组件。
    注释内禁止出现星号+斜杠连续序列（wxss 注释完整性约定） */
-/* 通用光泽材质：任意彩色胶囊加顶部高光 + 底部收影（不动布局与字色） */
-.gloss-pill {
-  box-shadow: inset 0 4rpx 0 rgba(255, 255, 255, 0.5), inset 0 -4rpx 0 rgba(0, 0, 0, 0.06);
-}

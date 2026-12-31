@@ -22,7 +22,9 @@ Page({
     const rewards = store.DEFAULT_REWARDS.concat(s.customRewards).map(function (r) {
       return Object.assign({}, r, { affordable: s.coins >= r.cost })
     })
-    const redeemLog = s.redeemLog.map(function (r) {
+    // 券包只渲染最近 20 条（新兑换在前）：兑换记录长期累积，全量 setData 无意义；
+    // store 内记录不删，仅展示截断
+    const redeemLog = s.redeemLog.slice(0, 20).map(function (r) { // store unshift 入队，队首即最新
       const d = new Date(r.at)
       return Object.assign({}, r, {
         timeText:
@@ -61,12 +63,25 @@ Page({
     })
   },
 
+  // 标记兑现需家长确认：此前孩子点一下就自助标记「已兑现」，与指南「家长兑现后点」矛盾。
+  // 二次确认弹窗明示家长操作（长按在按钮上易误触/难发现，弹窗更明确）
   fulfill(e) {
     const id = e.currentTarget.dataset.id
-    store.markRedeemFulfilled(id)
-    wx.showToast({ title: '已标记兑现 🎉', icon: 'success' })
-    sfx.coin()
-    this.refresh()
+    const name = e.currentTarget.dataset.name || '这个奖励'
+    const that = this
+    wx.showModal({
+      title: '家长确认兑现',
+      content: '请爸爸妈妈确认：「' + name + '」已经兑现了吗？',
+      confirmText: '已兑现',
+      cancelText: '还没呢',
+      success(res) {
+        if (!res.confirm) return
+        store.markRedeemFulfilled(id)
+        wx.showToast({ title: '已标记兑现 🎉', icon: 'success' })
+        sfx.coin()
+        that.refresh()
+      },
+    })
   },
 
   toggleForm() {

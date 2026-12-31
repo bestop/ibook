@@ -77,11 +77,6 @@ function petStageOf(level) {
   return stage
 }
 
-function petEmoji(kind, level) {
-  const stage = petStageOf(level)
-  return kind === 'dog' ? stage.dogEmoji : stage.catEmoji
-}
-
 // 全身形象（静帧 PNG + CSS 动效）：阶段序号 1-4 → /images/pet/{kind}-s{n}.png
 // 源 GIF（200×200×16帧）保留在仓库，经 project.config.json packOptions.ignore 后缀排除，
 // 不入小程序代码包（微信代码质量检查：图片+音频资源总和 ≤ 200K）；未来若有自有 CDN 可改回动画引用
@@ -315,7 +310,6 @@ module.exports = {
   petLevelOf: petLevelOf,
   petLevelProgress: petLevelProgress,
   petStageOf: petStageOf,
-  petEmoji: petEmoji,
   petStageIndex: petStageIndex,
   petImage: petImage,
   petDaysOf: petDaysOf,

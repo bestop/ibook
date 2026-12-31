@@ -144,8 +144,17 @@ Page({
   //   daily/review：仅考点行；薄弱考点前加 ⚠️，告诉孩子这关重点盯哪里
   buildTipLines(tags) {
     const kp = store.getState().kpStats || {}
+    // 考点所属科目（复习模式题目跨科目，逐题溯源；其余模式即本页科目）
+    const subjectOfTag = {}
+    this.items.forEach(function (it) {
+      if (it.tag && !(it.tag in subjectOfTag)) subjectOfTag[it.tag] = it.subjectId || ''
+    })
+    const pageSubjectId = this.subjectId
     function markWeak(tag) {
-      const k = kp[tag]
+      // 双查：新键 `subjectId:tag` 优先，旧裸键仅当 s 与该考点科目一致才采信
+      const sid = subjectOfTag[tag] || pageSubjectId
+      const bare = kp[tag]
+      const k = (sid && kp[sid + ':' + tag]) || (bare && sid && bare.s === sid ? bare : null)
       if (!k) return tag
       const total = (Number(k.c) || 0) + (Number(k.w) || 0)
       if (total <= 0) return tag
@@ -206,7 +215,19 @@ Page({
   },
 
   toggleTip() {
-    this.setData({ tipOpen: !this.data.tipOpen })
+    const open = !this.data.tipOpen
+    this.setData({ tipOpen: open })
+    // 学习卡展开时暂停首题倒计时（读卡不该吃答题时间），收起后恢复；
+    // 仅首题未作答时生效，其余题的学习卡不展示、toggle 不可达
+    if (this.data.index === 1 && !this.data.answered && !this._finishing) {
+      if (open) {
+        this.pauseTimer() // 冻结剩余时间，读卡期间不计时
+        this._tipPaused = true
+      } else if (this._tipPaused) {
+        this._tipPaused = false
+        this.startTimer() // 按冻结的剩余毫秒续表
+      }
+    }
   },
 
   // 小 toast 队列：wx 同屏只保留一个 toast，任务达成/成就解锁可能同帧连发互相覆盖
@@ -258,7 +279,8 @@ Page({
     this.setData({
       index: i + 1,
       question: q,
-      options: q.options,
+      // 选项包成 { i, text }：wx:key 用下标 i，选项文本重复时不撞 key（旧 *this 以文本为 key）
+      options: (q.options || []).map(function (t, i) { return { i: i, text: t } }),
       answered: false,
       picked: -1,
       isCorrect: false,
@@ -268,6 +290,15 @@ Page({
       feedbackTitle: '',
       petCheerText: '',
     })
+    // 首题学习卡默认展开：先读卡，收起时 toggleTip 再启动倒计时
+    if (i === 0 && this.data.tipOpen && this.data.tipLines && this.data.tipLines.length > 0) {
+      this._tipPaused = true
+      this._remainMs = this.timePerQuestion * 1000
+      this._deadline = null
+      return
+    }
+    this._tipPaused = false
+    this._remainMs = null
     this.startTimer()
   },
 
@@ -289,9 +320,15 @@ Page({
     }, 500)
   },
 
+  // 倒计时以 deadline 时间戳为准（旧实现 interval 逐秒 -1：慢机/弹窗漂移，
+  // 切后台停表回来还能无限暂停思考）。切后台只停 interval 不停 deadline，
+  // 回前台按真实流逝扣减、已超时直接判超时；学习卡暂停走 pauseTimer 冻结剩余，不计流逝
   startTimer() {
     const that = this
-    this.stopTimer()
+    this.stopInterval()
+    const remainMs = this._remainMs != null ? this._remainMs : this.timePerQuestion * 1000
+    this._remainMs = null
+    this._deadline = Date.now() + remainMs
     this.secondTick = 0
     this.timer = setInterval(function () {
       // 学习时长：每秒累计（每 5 秒落一次盘）；任务达成时及时反馈
@@ -306,22 +343,45 @@ Page({
         }
       }
       if (that.secondTick % 5 === 0) store.save()
-      const left = that.data.timeLeft - 1
-      if (left <= 0) {
-        that.setData({ timeLeft: 0, timePct: 0 })
-        that.timeout()
-      } else {
-        that.setData({ timeLeft: left, timePct: Math.round((left / that.timePerQuestion) * 100) })
-        if (left <= 7) sfx.tick() // 最后 7 秒滴答提示（与网页版一致）
-      }
+      that.tickDeadline()
     }, 1000)
   },
 
-  stopTimer() {
+  // 按 deadline 刷新剩余秒数；到期判超时。onShow 回前台也走这里立即校准
+  tickDeadline() {
+    if (!this._deadline || this.data.answered) return
+    const leftMs = this._deadline - Date.now()
+    if (leftMs <= 0) {
+      this.setData({ timeLeft: 0, timePct: 0 })
+      this.timeout()
+      return
+    }
+    const left = Math.ceil(leftMs / 1000)
+    if (left !== this.data.timeLeft) {
+      this.setData({ timeLeft: left, timePct: Math.round((left / this.timePerQuestion) * 100) })
+      if (left <= 7) sfx.tick() // 最后 7 秒滴答提示（与网页版一致）
+    }
+  },
+
+  stopInterval() {
     if (this.timer) {
       clearInterval(this.timer)
       this.timer = null
     }
+  },
+
+  // 彻底停表（作答/超时/结算/卸载）：deadline 一并作废
+  stopTimer() {
+    this.stopInterval()
+    this._deadline = null
+    this._remainMs = null
+  },
+
+  // 学习卡暂停：冻结剩余毫秒，恢复时 startTimer 按剩余续表（暂停期间不计流逝）
+  pauseTimer() {
+    if (this._deadline) this._remainMs = Math.max(0, this._deadline - Date.now())
+    this.stopInterval()
+    this._deadline = null
   },
 
   onUnload() {
@@ -336,13 +396,13 @@ Page({
       clearTimeout(this._shakeTimer)
       this._shakeTimer = null
     }
-    store.save()
+    store.flushSave()
   },
 
   onHide() {
-    // 切后台先停表：部分安卓机型回前台后 interval 会补偿性连跳，
-    // 瞬间扣光剩余时间；改为回前台后从剩余秒数继续
-    this.stopTimer()
+    // 切后台只停 interval 防补偿连跳，deadline 不停：回前台按真实流逝校准（见 onShow），
+    // 不能靠切后台无限暂停思考
+    this.stopInterval()
     this.clearToastQueue()
     if (this._comboTimer) {
       clearTimeout(this._comboTimer)
@@ -352,12 +412,24 @@ Page({
       clearTimeout(this._shakeTimer)
       this._shakeTimer = null
     }
-    store.save()
+    store.flushSave() // 退后台关键节点：防抖窗口内的进度立即落盘
   },
 
   onShow() {
-    // 仅在答题中恢复倒计时（onLoad 后首次 onShow 时 ready 尚为 false，已作答/结算态无需计时）
-    if (this.data.ready && !this.data.answered && !this.timer) this.startTimer()
+    // 仅在答题中恢复倒计时（onLoad 后首次 onShow 时 ready 尚为 false，已作答/结算态无需计时；
+    // 学习卡暂停中/结算跳转中不续表，避免后台切回把已暂停或已结束的倒计时复活）
+    if (!this.data.ready || this.data.answered || this.timer || this._finishing || this._tipPaused) return
+    if (this._deadline) {
+      // 后台流逝真实扣减：先校准一次（可能直接超时），未超时再按剩余续 interval
+      const remainMs = this._deadline - Date.now()
+      if (remainMs <= 0) {
+        this.setData({ timeLeft: 0, timePct: 0 })
+        this.timeout()
+        return
+      }
+      this._remainMs = remainMs
+    }
+    this.startTimer()
   },
 
   // 本局答错考点去重记录（结算页薄弱回顾用；超时同样算答错）
@@ -498,11 +570,21 @@ Page({
       // 挑战失败：本局答题金币减半后入账
       finalCoins = Math.floor(this.data.coinsEarned / 2)
       s.coins += finalCoins
+    } else if (this.mode === 'review') {
+      // 复习按答对率定星（错多 0 星未通过），不用 starsForWrong 的恒 ≥1 星口径
+      stars = store.starsForReview(correctCount, correctCount + this.data.wrongCount)
+      finalCoins = this.data.coinsEarned
     } else {
       stars = store.starsForWrong(this.data.wrongCount)
       if (this.mode === 'level') {
         levelBonus = store.coinForLevel(stars)
         const r = store.finishLevel(this.subjectId + ':' + this.unitId, stars) // 内部已加每日任务金币
+        taskCoins = r.taskCoins
+        newly = r.newly || []
+        allDone = r.allDone
+      } else if (this.mode === 'daily') {
+        // 每日挑战完成计入「闯关」每日任务（此前不计任务、taskCoins 恒 0）
+        const r = store.finishDaily()
         taskCoins = r.taskCoins
         newly = r.newly || []
         allDone = r.allDone
@@ -521,11 +603,15 @@ Page({
       if (dead) petExp = this.mode === 'review' ? 0 : pet.PET_EXP.failComfort
       else if (this.mode === 'level') petExp = pet.petExpForLevelStars(stars)
       else if (this.mode === 'daily') petExp = pet.PET_EXP.daily
-      else if (this.mode === 'review') petExp = pet.PET_EXP.review
+      else if (this.mode === 'review') {
+        // 复习宠物经验按答对率比例发放（全对满额，错多只给零头，0 答对不发）
+        const answered = correctCount + this.data.wrongCount
+        petExp = answered > 0 ? Math.round((pet.PET_EXP.review * correctCount) / answered) : 0
+      }
     }
     if (petExp > 0) store.grantPetExp(petExp)
 
-    store.save()
+    store.flushSave() // 结算关键节点：金币/星级/任务立即落盘，不等防抖窗口
 
     // 金币入账后再补一次成就检查：finishLevel 内的检查发生在金币入账前，
     // 本局攒金类成就（小富翁/大富翁）可能恰好达标，不补查要等下一次动作才解锁；
@@ -565,7 +651,12 @@ Page({
         '&name=' +
         encodeURIComponent(this.data.subjectName) +
         '&unit=' +
-        encodeURIComponent((this.data.question && this.data.question.tag) || this.titles[this.mode] || '') +
+        // 真实单元名（旧实现传最后一题的考点 tag，结算页副标题张冠李戴）
+        encodeURIComponent(
+          this.mode === 'level'
+            ? (this.unitMeta && (this.unitMeta.name || this.unitMeta.title)) || (this.titles || {})[this.mode] || ''
+            : (this.titles || {})[this.mode] || ''
+        ) +
         '&wrongTags=' +
         encodeURIComponent(this.wrongTags.slice(0, 3).join('、')) +
         '&newly=' +

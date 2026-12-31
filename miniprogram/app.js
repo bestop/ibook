@@ -2,6 +2,7 @@
 // 教材与闯关内容从数据域名（https://lx.hikid.vip，备用 www.hikid.org）获取，本地仅存学习进度。
 const api = require('./utils/api')
 const cloud = require('./utils/cloud')
+const store = require('./utils/store')
 
 App({
   globalData: {
@@ -10,12 +11,25 @@ App({
   },
 
   onLaunch() {
+    // manifest SWR：getManifest 有缓存先返回缓存、后台刷新；刷新落地后更新
+    // globalData 并让当前首页按新清单重渲染（科目/版本变化即时生效，不等下次冷启动）
+    api.onManifestUpdated((manifest) => {
+      this.globalData.manifest = manifest
+      this.globalData.manifestError = null
+      store.setSubjects(manifest.subjects)
+      try {
+        const pages = typeof getCurrentPages === 'function' ? getCurrentPages() : []
+        const cur = pages[pages.length - 1]
+        if (cur && cur.route === 'pages/home/index' && typeof cur.applyFilter === 'function') cur.applyFilter()
+      } catch (e) {}
+    })
     this.loadManifest()
     cloud.init() // 云端同步：订阅 store 变更（节流自动上传）+ 启动对齐（均静默，不影响游戏本体）
   },
 
   // 退到后台：节流窗口内未上传的变更立即兜底补传（fire-and-forget）
   onHide() {
+    store.flushSave() // 落盘防抖窗口内的进度先写盘，再兜底上传
     cloud.flushUpload()
   },
 

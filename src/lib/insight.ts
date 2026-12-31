@@ -17,7 +17,7 @@ export interface DayAccuracyEntry {
 }
 export type DayAccuracy = Record<string, DayAccuracyEntry>
 
-// kpStats[考点] = { c, w, s: subjectId, u: unitId }
+// kpStats['subjectId:考点'] = { c, w, s: subjectId, u: unitId }（旧裸键双查兼容，见 kpLookup）
 export interface KpStat {
   c: number
   w: number
@@ -25,6 +25,16 @@ export interface KpStat {
   u: string
 }
 export type KpStats = Record<string, KpStat>
+
+// kpStats 双查（与小程序 kpLookup 同口径）：新键 subjectId:tag 优先；
+// 旧裸键仅当其 s 与当前科目一致才采信，防同名考点跨科串扰
+export function kpLookup(kpStats: KpStats | undefined, subjectId: string, tag: string): KpStat | null {
+  if (!kpStats || !tag) return null
+  if (subjectId && kpStats[`${subjectId}:${tag}`]) return kpStats[`${subjectId}:${tag}`]
+  const bare = kpStats[tag]
+  if (bare && subjectId && bare.s === subjectId) return bare
+  return null
+}
 
 // 错题快照（举一反三/AI 分析用）：与小程序 wrongSnaps 条目同构；网页端按需从
 // wrongBook + 题库常驻内存合成，不单独落库（见 wrongSnapOf / wrongSnapsFromState）
@@ -248,15 +258,35 @@ export interface WeakPoint {
 
 // 薄弱知识点：按正确率升序 → 作答次数降序，取 Top N；无 kpStats 时回退到错题本 tag 频次
 export function weakPoints(kpStats: KpStats | undefined, snaps: Record<string, WrongSnap> | undefined, limit = 3): WeakPoint[] {
-  const list = Object.keys(kpStats || {})
-    .map((tag) => {
-      const k = (kpStats as KpStats)[tag] || { c: 0, w: 0, s: '', u: '' }
-      const c = Number(k.c) || 0
-      const w = Number(k.w) || 0
-      return { tag, c, w, total: c + w, pct: accuracyPct(c, w), subjectId: k.s || '', unitId: k.u || '' }
-    })
-    .filter((x) => x.total > 0)
-  if (list.length > 0) {
+  // 新旧键按（科目，考点）去重、新键优先（与小程序同口径）；只报 pct<80 且样本>=2 的真薄弱点
+  const byKey: Record<string, WeakPoint & { _newKey?: boolean }> = {}
+  Object.keys(kpStats || {}).forEach((key) => {
+    const k = (kpStats as KpStats)[key] || { c: 0, w: 0, s: '', u: '' }
+    const colon = key.indexOf(':')
+    const isNewKey = colon > 0
+    const tag = isNewKey ? key.slice(colon + 1) : key
+    const subjectId = k.s || (isNewKey ? key.slice(0, colon) : '')
+    const dedupeKey = `${subjectId}:${tag}`
+    if (byKey[dedupeKey] && byKey[dedupeKey]._newKey) return // 新键已占位，裸键不再覆盖
+    const c = Number(k.c) || 0
+    const w = Number(k.w) || 0
+    byKey[dedupeKey] = {
+      tag,
+      c,
+      w,
+      total: c + w,
+      pct: accuracyPct(c, w),
+      subjectId,
+      unitId: k.u || '',
+      _newKey: isNewKey,
+    }
+  })
+  const all = Object.keys(byKey).map((k) => byKey[k])
+  const list = all
+    .filter((x) => x.total >= 2 && x.pct !== null && x.pct < 80)
+    .map(({ _newKey, ...rest }) => rest)
+  // 有 kpStats 记录（哪怕无薄弱点）就走主路径返回空，不回退错题频次（与小程序同口径）
+  if (all.length > 0) {
     list.sort((a, b) => {
       if (a.pct !== b.pct) return (a.pct as number) - (b.pct as number)
       return b.total - a.total
@@ -328,7 +358,7 @@ export function buildKmap(bank: LoadedSubject, kpStats: KpStats | undefined): Km
       if (q && q.tag && tags.indexOf(q.tag) < 0) tags.push(q.tag)
     }
     const tagList: KmapTag[] = tags.map((tag) => {
-      const k = stats[tag] || { c: 0, w: 0 }
+      const k = kpLookup(stats, bank.id, tag) || { c: 0, w: 0 }
       const c = Number(k.c) || 0
       const w = Number(k.w) || 0
       const total = c + w

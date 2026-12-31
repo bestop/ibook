@@ -26,6 +26,9 @@ Page({
     }
     if (!token && options && options.token) token = options.token
     this.qrToken = TOKEN_RE.test(token) ? token : ''
+    // 首次进入必须主动 bootstrap：phase 初值 loading，而 onShow 对 loading 直接 return
+    // （防后台切回重置），不在此启动就绪流程会永久卡在加载态
+    this.bootstrap()
   },
 
   onShow() {

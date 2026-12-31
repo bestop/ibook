@@ -193,7 +193,7 @@ Page({
       coins: s.coins,
       // 底部导航错题角标（与错题本/我的/礼物屋页同源，否则在宠物页角标会消失）
       wrongCount: Object.keys(s.wrongBook).length,
-      feedLeft: pet.FEED_DAILY_LIMIT - p.feedCount,
+      feedLeft: Math.max(0, pet.FEED_DAILY_LIMIT - p.feedCount), // 云档 feedCount 超限时不为负
       fullLevel: fullLevel,
       days: pet.petDaysOf(p.adoptedAt),
       night: h >= 18 || h < 6,
@@ -290,7 +290,7 @@ Page({
     this._pid = (this._pid || 0) + 1
     for (let i = 0; i < n; i++) {
       list.push({
-        id: this._pid,
+        id: this._pid + '-' + i, // 同批粒子 id 唯一（旧实现共用 _pid，wx:key 撞键复用节点）
         emoji: pool[Math.floor(Math.random() * pool.length)],
         x: Math.round(Math.random() * 120 - 60),
       })
@@ -337,12 +337,25 @@ Page({
     }
   },
 
-  onUnload() {
+  // 清理全部动画定时器并复位瞬态：onHide/onUnload 共用。
+  // 旧实现只有 onUnload，切后台后气泡/进化/粒子定时器照常 setData
+  clearAnimTimers() {
     if (this._bounceTimer) clearTimeout(this._bounceTimer)
     if (this._bubbleTimer) clearTimeout(this._bubbleTimer)
     if (this._spinTimer) clearTimeout(this._spinTimer)
     if (this._evolveTimer) clearTimeout(this._evolveTimer)
     if (this._pTimers) this._pTimers.forEach(function (t) { clearTimeout(t) })
+    this._bounceTimer = this._bubbleTimer = this._spinTimer = this._evolveTimer = null
+    this._pTimers = []
+  },
+
+  onHide() {
+    this.clearAnimTimers()
+    this.setData({ bouncing: false, bubble: '', spinning: false, evolving: false, particles: [] })
+  },
+
+  onUnload() {
+    this.clearAnimTimers()
   },
 
   feed() {

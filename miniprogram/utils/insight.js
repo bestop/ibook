@@ -171,26 +171,41 @@ function causeDistribution(snaps) {
   }).filter(function (c) { return c.n > 0 })
 }
 
-// 薄弱知识点：按正确率升序 → 作答次数降序，取 Top N；无 kpStats 时回退到错题本 tag 频次
+// 薄弱知识点：按正确率升序 → 作答次数降序，取 Top N；无 kpStats 时回退到错题本 tag 频次。
+// kpStats 新键 `subjectId:tag` 与旧裸键（网页版经云同步写回）并存时按 (科目,考点) 去重、
+// 新键优先，避免同一薄弱点在列表里出现两次。只报真薄弱：正确率 <80% 且作答 ≥2 次——
+// 已稳考点（≥80%）或只答过 1 次的样本不算薄弱，无薄弱时返回空，advice 走继续闯关分支
 function weakPoints(kpStats, snaps, limit) {
   const n = limit || 3
-  const list = Object.keys(kpStats || {})
-    .map(function (tag) {
-      const k = kpStats[tag] || {}
-      const c = Number(k.c) || 0
-      const w = Number(k.w) || 0
-      return {
-        tag: tag,
-        c: c,
-        w: w,
-        total: c + w,
-        pct: accuracyPct(c, w),
-        subjectId: k.s || '',
-        unitId: k.u || '',
-      }
-    })
-    .filter(function (x) { return x.total > 0 })
-  if (list.length > 0) {
+  const byKey = {}
+  Object.keys(kpStats || {}).forEach(function (key) {
+    const k = kpStats[key] || {}
+    const colon = key.indexOf(':')
+    const isNewKey = colon > 0
+    const tag = isNewKey ? key.slice(colon + 1) : key
+    const subjectId = k.s || (isNewKey ? key.slice(0, colon) : '')
+    const dedupeKey = subjectId + ':' + tag
+    if (byKey[dedupeKey] && byKey[dedupeKey]._newKey) return // 新键已占位，裸键不再覆盖
+    const c = Number(k.c) || 0
+    const w = Number(k.w) || 0
+    byKey[dedupeKey] = {
+      tag: tag,
+      c: c,
+      w: w,
+      total: c + w,
+      pct: accuracyPct(c, w),
+      subjectId: subjectId,
+      unitId: k.u || '',
+      _newKey: isNewKey,
+    }
+  })
+  const all = Object.keys(byKey).map(function (k) {
+    const x = byKey[k]
+    delete x._newKey
+    return x
+  })
+  const list = all.filter(function (x) { return x.total >= 2 && x.pct !== null && x.pct < 80 })
+  if (all.length > 0) {
     list.sort(function (a, b) {
       if (a.pct !== b.pct) return a.pct - b.pct
       return b.total - a.total
@@ -279,15 +294,18 @@ function reviewPlan(snaps, today, nameMap) {
 }
 
 // 知识地图：题库单元 → 考点树 + 掌握状态（已掌握 / 待加强 / 待学习）
-function buildKmap(bank, kpStats) {
+function buildKmap(bank, kpStats, subjectId) {
   const stats = kpStats && typeof kpStats === 'object' ? kpStats : {}
+  const sid = subjectId || (bank && bank.subjectId) || ''
   return ((bank && bank.units) || []).map(function (u, i) {
     const tags = []
     ;(u.questions || []).forEach(function (q) {
       if (q && q.tag && tags.indexOf(q.tag) < 0) tags.push(q.tag)
     })
     const tagList = tags.map(function (tag) {
-      const k = stats[tag] || {}
+      // 双查：新键 `subjectId:tag` 优先；旧裸键仅当其 s 与当前科目一致才采信（防同名考点串科）
+      const bare = stats[tag]
+      const k = (sid && stats[sid + ':' + tag]) || (bare && sid && bare.s === sid ? bare : {})
       const c = Number(k.c) || 0
       const w = Number(k.w) || 0
       const total = c + w
@@ -427,6 +445,13 @@ function pickVariantQuestions(bank, snap, qid) {
   })
   const used = {}
   if (qid) used[qid] = true
+  // 候选先整体打散再按档位取题：否则每次举一反三都固定抽中题库顺序最靠前的同档题
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    const t = pool[i]
+    pool[i] = pool[j]
+    pool[j] = t
+  }
   function take(pred) {
     for (let i = 0; i < pool.length; i++) {
       const it = pool[i]

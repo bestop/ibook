@@ -29,7 +29,8 @@ export interface DailyDone {
 
 // 学情分析数据源（与小程序 store.dayAccuracy/kpStats 同构，Task 38 移植）：
 // dayAccuracy['YYYY-MM-DD'] = { c, w, s: { subjectId: { c, w } } }，保尾 28 天；
-// kpStats[考点] = { c, w, s: subjectId, u: unitId }，封顶 300 个考点（低频旧考点让位）；
+// kpStats['subjectId:考点'] = { c, w, s: subjectId, u: unitId }，封顶 300 个考点（低频旧考点让位）；
+// 键带科目防同名考点跨科串扰（与小程序 tx2 同口径），旧裸键读取双查、写入时迁移；
 // wrongCause[questionId] = 错因四分类（calc/read/concept/other，学情页错因分布数据源）
 export interface DayAccuracyEntry {
   c: number
@@ -329,12 +330,24 @@ function recordLearnStats(
   const kpStats: KpStats = { ...(s.kpStats || {}) }
   const tag = q && q.tag
   if (tag) {
-    const kp = kpStats[tag] || { c: 0, w: 0, s: sid, u: (q && q.unitId) || '' }
+    // 新键 subjectId:tag（与小程序同口径）；旧裸键若 s 与当前科目一致，首次写入合并迁移，
+    // s 属其他科目则原样保留，等那个科目答题时再迁移
+    const key = sid ? `${sid}:${tag}` : tag
+    let kp = kpStats[key] ? { ...kpStats[key] } : null
+    if (!kp) {
+      const bare = sid ? kpStats[tag] : null
+      if (bare && bare.s === sid) {
+        kp = { c: Number(bare.c) || 0, w: Number(bare.w) || 0, s: sid, u: bare.u || '' }
+        delete kpStats[tag]
+      } else {
+        kp = { c: 0, w: 0, s: sid, u: (q && q.unitId) || '' }
+      }
+    }
     if (correct) kp.c += 1
     else kp.w += 1
     if (sid) kp.s = sid
     if (q && q.unitId) kp.u = q.unitId
-    kpStats[tag] = kp
+    kpStats[key] = kp
   }
   return { dayAccuracy: pruneDayAccuracy(dayAccuracy), kpStats: pruneKpStats(kpStats) }
 }

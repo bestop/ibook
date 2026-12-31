@@ -24,7 +24,8 @@ Page({
     unlockedCount: 0,
     taskRewards: store.TASK_REWARDS,
     soundOn: true,
-    weekReport: null, // 本周报告（每日分钟柱状图 + 与上周对比，借鉴聪聪学堂 WeeklyReportCard）
+    weekReport: null,
+    saveError: '', // 最近一次本地落盘失败提示（store.getLastSaveError，空=正常） // 本周报告（每日分钟柱状图 + 与上周对比，借鉴聪聪学堂 WeeklyReportCard）
     // 用户系统（微信登录）：user=已登录展示数据 / profileFormOpen=完善资料表单展开 / 草稿头像昵称
     user: null,
     profileFormOpen: false,
@@ -52,14 +53,29 @@ Page({
     const today = new Date()
     const t =
       today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0')
+    // 通过关卡数按「学科族」去重：同一学科多个出版社版本各有一份进度键，
+    // 同一单元在人教/沪教各通关一次只算一关（旧口径逐科累加会跨版本重复计数）。
+    // 一次遍历 levels 完成：科目 id → 族键（年级+学科+册别）映射后按 族:单元 去重
     const subjects = getApp().globalData.manifest ? getApp().globalData.manifest.subjects : []
-    let totalCompleted = 0
+    const familyOf = {}
     subjects.forEach(function (sub) {
-      Object.keys(s.levels).forEach(function (k) {
-        if (k.indexOf(sub.id + ':') === 0 && s.levels[k].completed) totalCompleted++
-      })
+      familyOf[sub.id] = (sub.gradeNum || sub.grade || '') + '|' + (sub.name || '') + '|' + (sub.term || '')
     })
-    const list = this.buildAchievementList(s)
+    const doneSet = {}
+    let completed = 0
+    let fullStars = 0
+    Object.keys(s.levels).forEach(function (k) {
+      const lv = s.levels[k]
+      if (lv.stars >= 3) fullStars++
+      if (!lv.completed) return
+      completed++
+      const sep = k.indexOf(':')
+      const sid = sep >= 0 ? k.slice(0, sep) : k
+      const uid = sep >= 0 ? k.slice(sep + 1) : ''
+      doneSet[(familyOf[sid] || sid) + ':' + uid] = true
+    })
+    const totalCompleted = Object.keys(doneSet).length
+    const list = this.buildAchievementList(s, completed, fullStars)
     // 本周报告（每日学习分钟柱状图 + 与上周对比，借鉴聪聪学堂 WeeklyReportCard，与网页版同构）
     const report = week.weekReport(s.dayStats, t)
     this.setData({
@@ -78,6 +94,7 @@ Page({
       unlockedCount: list.filter(function (a) { return a.unlocked }).length,
       wrongCount: Object.keys(s.wrongBook).length,
       weekReport: report,
+      saveError: store.getLastSaveError() ? '⚠️ 本地进度保存失败，请清理手机空间（云端同步不受影响）' : '',
       soundOn: sfx.isEnabled(),
       // 用户卡（微信登录身份，utils/user 身份层）
       user: this.buildUserCard(),
@@ -98,24 +115,8 @@ Page({
   },
 
   // 成就墙（与 store 内置规则一致，本地计算解锁状态与进度文本）
-  buildAchievementList(s) {
-    const subjects = getApp().globalData.manifest ? getApp().globalData.manifest.subjects : []
-    let completed = 0
-    let fullStars = 0
-    Object.keys(s.levels).forEach(function (k) {
-      if (s.levels[k].completed) completed++
-      if (s.levels[k].stars >= 3) fullStars++
-    })
-    let totalLevels = 0
-    let doneSubjects = 0
-    subjects.forEach(function (sub) {
-      totalLevels += sub.levelCount
-      let n = 0
-      Object.keys(s.levels).forEach(function (k) {
-        if (k.indexOf(sub.id + ':') === 0 && s.levels[k].completed) n++
-      })
-      if (n >= sub.levelCount) doneSubjects++
-    })
+  buildAchievementList(s, completed, fullStars) {
+    // 累计数由 refresh 一次遍历 levels 预计算传入（旧实现这里再逐科扫一遍，与 refresh 双重循环）
     const pg = function (cur, goal) { return Math.min(cur, goal) + '/' + goal }
     const defs = [
       { id: 'first_win', emoji: '🎉', name: '初出茅庐', ok: completed >= 1, prog: pg(completed, 1) },
@@ -125,10 +126,12 @@ Page({
       { id: 'win32', emoji: '🚀', name: '闯关小将', ok: completed >= 32, prog: pg(completed, 32) },
       { id: 'win64', emoji: '🌏', name: '闯关大将', ok: completed >= 64, prog: pg(completed, 64) },
       { id: 'win128', emoji: '🛳️', name: '闯关舰队', ok: completed >= 128, prog: pg(completed, 128) },
-      { id: 'win_all', emoji: '👑', name: '全能大满贯', ok: subjects.length > 0 && totalLevels > 0 && doneSubjects >= subjects.length, prog: pg(doneSubjects, Math.max(subjects.length, 1)) },
+      // 顶档累计口径（旧「98 科全通关」不可达）：id 沿用，已解锁徽章保留
+      { id: 'win_all', emoji: '👑', name: '全能大满贯', ok: completed >= 300, prog: pg(completed, 300) },
       { id: 'star3_any', emoji: '⭐', name: '三星大将', ok: fullStars >= 1, prog: pg(fullStars, 1) },
       { id: 'star3_10', emoji: '✨', name: '摘星少年', ok: fullStars >= 10, prog: pg(fullStars, 10) },
-      { id: 'star3_all', emoji: '🌟', name: '全星霸主', ok: totalLevels > 0 && fullStars >= totalLevels, prog: pg(fullStars, Math.max(totalLevels, 1)) },
+      { id: 'star3_50', emoji: '💫', name: '星河漫步', ok: fullStars >= 50, prog: pg(fullStars, 50) },
+      { id: 'star3_all', emoji: '🌟', name: '全星霸主', ok: fullStars >= 150, prog: pg(fullStars, 150) },
       { id: 'correct100', emoji: '✏️', name: '百题小达人', ok: s.totalCorrect >= 100, prog: pg(s.totalCorrect, 100) },
       { id: 'correct500', emoji: '🎓', name: '答题小博士', ok: s.totalCorrect >= 500, prog: pg(s.totalCorrect, 500) },
       { id: 'rich300', emoji: '💰', name: '小富翁', ok: s.coins >= 300, prog: pg(s.coins, 300) },
@@ -140,7 +143,8 @@ Page({
       { id: 'clear10', emoji: '🎯', name: '错题克星', ok: (s.clearedTotal || 0) >= 10, prog: pg(s.clearedTotal || 0, 10) },
     ]
     return defs.map(function (d) {
-      return { id: d.id, emoji: d.emoji, name: d.name, progress: d.prog, unlocked: d.ok && s.achievements.indexOf(d.id) >= 0 }
+      // 已解锁过的不因口径调整消失：achievements 里有 id 即展示已解锁（进度文本照常）
+      return { id: d.id, emoji: d.emoji, name: d.name, progress: d.prog, unlocked: s.achievements.indexOf(d.id) >= 0 }
     })
   },
 

@@ -10,9 +10,12 @@ const insight = require('../../utils/insight')
 const week = require('../../utils/week')
 const sfx = require('../../utils/sfx')
 
+const PAGE_SIZE = 30 // 错题本每页渲染条数
+
 Page({
   data: {
-    items: [], // { qid, q, count, subjectId, subjectLabel, answerText, explain, tag, due, dueLabel, cause }
+    items: [], // 当前已渲染页（分页追加）：{ qid, q, count, subjectId, subjectLabel, answerText, explain, tag, due, dueLabel, cause }
+    hasMore: false, // 是否还有下一页（onReachBottom 追加）
     wrongCount: 0,
     weakTags: [], // 薄弱考点 Top3：{ tag, n }（聚合错题 tag 频次，与网页版同构）
     plan: { dueToday: 0, total: 0, due1: 0, due3: 0, due7: 0, bySubject: [], lastAccuracy: null },
@@ -107,8 +110,14 @@ Page({
     const calendar = report.days.map(function (d) {
       return { label: d.label, isToday: d.isToday, active: d.minutes > 0 }
     })
+    // 分页渲染：全量排序结果存实例变量，首屏只 setData 前 30 条（错题上百时全量含
+    // explain/aiAnalysis 一次传视图层首屏明显卡顿），触底 onReachBottom 逐页追加。
+    // refresh 即筛选/排序口径变化，分页从头重置
+    this._allItems = items
+    this._page = 1
     this.setData({
-      items: items,
+      items: items.slice(0, PAGE_SIZE),
+      hasMore: items.length > PAGE_SIZE,
       wrongCount: items.length,
       weakTags: weakTags,
       plan: plan,
@@ -122,7 +131,22 @@ Page({
     wx.navigateTo({ url: '/pages/quiz/index?mode=review' })
   },
 
-  // 标记错因：四类里点一个，写入快照（学情分析「错因分布」聚合用）
+  // 触底加载下一页：只追加新一页条目（路径 setData 逐项写入，不重传已渲染部分）
+  onReachBottom() {
+    const all = this._allItems || []
+    if (this.data.items.length >= all.length) return
+    const start = this.data.items.length
+    const next = all.slice(start, start + PAGE_SIZE)
+    const patch = { hasMore: start + next.length < all.length }
+    next.forEach(function (it, i) {
+      patch['items[' + (start + i) + ']'] = it
+    })
+    this._page = (this._page || 1) + 1
+    this.setData(patch)
+  },
+
+  // 标记错因：四类里点一个，写入快照（学情分析「错因分布」聚合用）。
+  // 只路径更新该条的 cause/aiAnalysis，不再全量 refresh 重建整表（分页位置也得以保留）
   pickCause(e) {
     const qid = e.currentTarget.dataset.qid
     const cause = e.currentTarget.dataset.cause
@@ -130,7 +154,26 @@ Page({
     sfx.click()
     const label = insight.causeLabel(cause)
     wx.showToast({ title: '已标记：' + label, icon: 'none' })
-    this.refresh()
+    const idx = this.data.items.findIndex(function (it) { return it.qid === qid })
+    if (idx < 0) return
+    const item = this.data.items[idx]
+    const causeText = {
+      calc: '计算时进位、退位或符号出了错',
+      read: '题目条件没有读清',
+      concept: '概念理解有偏差',
+      other: '这个知识点还不够熟练',
+    }[cause] || '这个知识点还需要再巩固'
+    const patch = {}
+    patch['items[' + idx + '].cause'] = cause
+    patch['items[' + idx + '].aiAnalysis'] =
+      'AI 错因分析：' + causeText + (item.tag ? '，建议重点复习「' + item.tag + '」。' : '。')
+    this.setData(patch)
+    // 同步实例变量全量表，翻页回来不丢标记
+    const allIdx = (this._allItems || []).findIndex(function (it) { return it.qid === qid })
+    if (allIdx >= 0) {
+      this._allItems[allIdx].cause = cause
+      this._allItems[allIdx].aiAnalysis = patch['items[' + idx + '].aiAnalysis']
+    }
   },
 
   // 举一反三：带上错题 qid，进入变式训练

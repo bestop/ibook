@@ -70,7 +70,7 @@
         </view>
       </view>
       <view wx:if="{{item.fulfilled}}" class="coupon-ok">✅ 已兑现</view>
-      <button hover-class="none" wx:else class="btn-ghost coupon-btn" data-id="{{item.id}}" bindtap="fulfill">已兑现</button>
+      <button hover-class="none" wx:else class="btn-ghost coupon-btn" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="fulfill">家长确认兑现</button>
     </view>
   </view>
 

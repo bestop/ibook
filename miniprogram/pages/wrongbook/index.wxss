@@ -392,10 +392,10 @@
 }
 .cause-label {
   flex-shrink: 0;
-  font-size: 20rpx;
+  font-size: 22rpx;
   font-weight: 800;
-  color: #8a87b8;
-  line-height: 40rpx;
+  color: #6d6aa3;
+  line-height: 52rpx;
 }
 .cause-chips {
   flex: 1;
@@ -404,13 +404,13 @@
   gap: 8rpx;
 }
 .cause-chip {
-  font-size: 19rpx;
+  font-size: 22rpx;
   font-weight: 800;
-  color: #8a87b8;
+  color: #6d6aa3;
   background: #f6f7fb;
   border: 2rpx solid #fff;
   border-radius: 999rpx;
-  padding: 8rpx 16rpx;
+  padding: 16rpx 24rpx; /* 触控区达标（旧 8rpx 纵向约 18px，孩子点不准） */
   box-shadow: 0 3rpx 0 rgba(93, 74, 156, 0.06);
 }
 .cause-chip-on {
@@ -423,7 +423,7 @@
   margin-top: 14rpx;
   padding: 10rpx 22rpx;
   border-radius: 999rpx;
-  font-size: 21rpx;
+  font-size: 22rpx;
   font-weight: 900;
   color: #1cb0f6;
   background: #eaf8ff;

@@ -36,10 +36,24 @@ Page({
     this.subjectId = options.subjectId || ''
     this.unitId = options.unitId || ''
     this._recorded = false
+    this._gone = false
     this.boot()
   },
 
+  onUnload() {
+    this._gone = true
+    if (this._achTimer) {
+      clearTimeout(this._achTimer)
+      this._achTimer = null
+    }
+  },
+
   boot() {
+    // 重进/重试（retry 调 boot）必须重置记录与提交态：否则第二轮练习
+    // _recorded 残留 true 不再记学情、submitted 残留 true 无法再提交
+    this._recorded = false
+    this._gone = false
+    if (this.data.submitted) this.setData({ submitted: false })
     const s = store.getState()
     let snap = this.qid ? s.wrongSnaps[this.qid] : null
     let fromWrong = !!snap
@@ -118,9 +132,11 @@ Page({
     api
       .getBank(subjectId, (sub && sub.version) || manifest.version)
       .then(function (bank) {
+        if (that._gone) return // 卸载后晚到响应丢弃，不对已销毁页面 setData
         that.render(snap, bank, subjectId, fromWrong)
       })
       .catch(function (err) {
+        if (that._gone) return
         // 题库失败：若已有错题原题，仍展示原题 + AI 分析（不展示练习题）
         if (snap) {
           that.setData({
@@ -334,7 +350,11 @@ Page({
     else sfx.wrong()
     wx.showToast({ title: this.data.resultText, icon: 'none', duration: 2500 })
     if (ret.newly && ret.newly.length) {
-      setTimeout(function () {
+      const that = this
+      if (this._achTimer) clearTimeout(this._achTimer)
+      this._achTimer = setTimeout(function () {
+        that._achTimer = null
+        if (that._gone) return
         wx.showToast({ title: '🏆 解锁成就：' + ret.newly[0].name, icon: 'none' })
       }, 2600)
     }

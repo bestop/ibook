@@ -21,6 +21,20 @@ const NICK_MAX = 12
 
 const api = require('./api')
 
+// 通知 cloud 层身份/令牌变化。cloud 反向 require 本模块读身份，顶层互引会循环依赖，
+// 故在调用时懒加载：此时两模块都已完成初始化，拿到的是完整导出；
+// 加载失败退回直接写 storage（cloud 下次 getToken 仍能读到），登录永不因此失败
+function notifyCloud(token) {
+  try {
+    const cloud = require('./cloud')
+    if (token) cloud.setToken(token) // 同步 cloud 内存缓存 + 触发身份对齐检查
+    else cloud.notifyIdentityChanged()
+    return true
+  } catch (e) {
+    return false
+  }
+}
+
 // —— 内部工具 ——
 
 // 本机降级身份：首次生成后持久化，同设备恒定（退出重登保持一致）
@@ -91,8 +105,11 @@ function writeUser(u) {
 function login() {
   return new Promise((resolve) => {
     const prev = readUser()
-    const settle = (session) => {
+    const settle = (session, tokenNotified) => {
       writeUser({ session: session, profile: prev ? prev.profile : null, loginAt: todayStr() })
+      // 身份可能已变化（首次登录/换账号）：通知 cloud 重新对齐后再上传，
+      // 避免拿新账号令牌把本机档盲目覆盖到云端（带令牌的路径已在 setToken 时通知）
+      if (!tokenNotified) notifyCloud('')
       resolve(readUser())
     }
     wx.login({
@@ -101,15 +118,22 @@ function login() {
           api
             .exchangeLoginCode(res.code)
             .then((r) => {
-              // 服务端签发了统一账号令牌 → 落盘开通云端同步（utils/cloud 读取使用）
+              // 服务端签发了统一账号令牌 → 统一走 cloud.setToken 落盘 + 同步内存缓存，
+              // 身份写入后再通知对齐（settle 内 notifyCloud 触发，此时 uid 已落盘）
+              let notified = false
               if (r && r.token) {
-                try {
-                  wx.setStorageSync(CLOUD_TOKEN_KEY, r.token)
-                } catch (e) {
-                  /* 存储满时忽略：仅影响云同步，不影响登录身份 */
+                // 先落盘身份再写令牌：cloud 对齐检查读的是 storage 里的 uid
+                writeUser({ session: { uid: r.openid, source: 'server' }, profile: prev ? prev.profile : null, loginAt: todayStr() })
+                notified = notifyCloud(r.token)
+                if (!notified) {
+                  try {
+                    wx.setStorageSync(CLOUD_TOKEN_KEY, r.token)
+                  } catch (e) {
+                    /* 存储满时忽略：仅影响云同步，不影响登录身份 */
+                  }
                 }
               }
-              settle({ uid: r.openid, source: 'server' })
+              settle({ uid: r.openid, source: 'server' }, notified)
             })
             .catch(() => {
               settle({ uid: localUid(), source: 'local' })
